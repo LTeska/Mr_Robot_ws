@@ -1,0 +1,95 @@
+# Architecture decision register
+
+Revision 0.1.0 | 2026-11-28 | Owner: Master Architecture
+
+All twelve primary ADRs were accepted in the architecture discussion. The subdecisions below are recorded under their parent ADRs. Approval is of the stated direction, not of unvalidated details.
+
+## ADR-001 — Development platform | Accepted direction
+**Decision:** BART is the initial development/production workstation. Target Ubuntu 26.04 LTS, ROS 2 Lyrical, Gazebo Jetty, Blender with NVIDIA acceleration, Python/C++, FFmpeg, Git and VS Code. Repository root `~/Mr_Robot_ws`. Temporarily dual boot, preserving the Ubuntu 22.04/Humble academic environment; allocate approximately 250 GiB to the new Linux installation subject to safe partition feasibility. Do not touch the two NTFS drives without explicit authorization.
+
+**Rationale:** Separate the new system from the existing course environment; use current target tooling and existing hardware.
+
+**Open:** Platform Setup must verify installation, versions, driver, compatibility, GPU rendering, storage and safe migration. Blender exact release and dependency pins are pending. No new hardware is assumed.
+
+## ADR-002 — Original arm and studio rail | Accepted
+**Decision:** Create an original simulated articulated robotic arm mounted on a straight linear rail for canvas coverage and travel between named studio stations. Support a masterwork canvas of 2,000 × 1,500 mm and smaller canvases. Independently implement kinematics; original tool holder and exterior. A modular base and geometry-independent interfaces are the direction.
+
+**Rationale:** Artistic versatility and an expressive, commercially distinguishable character; avoids dependence on commercial robot graphics and teammate-authored designs. Rail doubles as studio mobility.
+
+**Open:** Six rotary joints plus one prismatic joint is the candidate, not frozen geometry. Optimize link lengths, joint axes/limits, rail length, base height, workstation offsets and tool orientation. Validate continuous strokes, reach, collision and clearance. Indexed travel with tool lifted is the initial strategy; coordinated rail motion is an extension unless needed to meet V1 coverage/continuity. No physical manufacture or certification required.
+
+## ADR-003 — Separate simulation and rendering | Accepted
+**Decision:** Gazebo executes mechanical interactions; record actual joint/object poses, tool contact, events and material state/deposition via authoritative simulation and material subsystems. Blender replays records for presentation, not motion or artwork correction; FFmpeg handles post-production. Renderer-independent records allow rerendering without resimulation.
+
+**Rationale:** Authentic artwork, reproducibility, independent optimization and high-quality offline rendering.
+
+**Open:** Record schema, sampling, interpolation and replay tolerances; benchmark fidelity.
+
+## ADR-004 — Expandable cinematic studio | Accepted
+**Decision:** Stylized animation leaning photorealistic, recognizably animated; believable light, surfaces, motion and materials. Functional V1 studio with adjustable/configurable canvas, basic tool storage, notepad, gallery and signature wig. Master studio includes future host corner/chair, paint, cleaning and other stations. Horizontal, inclined and vertical canvas orientations supported in the design; manual pre-episode configuration initially.
+
+**Rationale:** A recognizable evolving virtual home and show set, not a deceptive photorealistic presentation.
+
+**Open:** Dimensioned V1 and master layouts, precise canvas presets, orientation support and safe reach. Host corner, chair and dedicated host camera deferred under ADR-012.
+
+## ADR-005 — Human-directed art | Accepted
+**Decision:** Levels 1 (image reproduction) and 2 (interpretation) are the normal artwork modes; level 3 (composition from human brief) is maximum future autonomy. No level 4 autonomous selection of overall creative direction. V1 implements level 1, basic contours and lettering. Art plans are tool-independent intent, not the actual painted result.
+
+**Rationale:** Artistic growth with editorial control and repeatable production. Episodes need not be artworks; upgrades, tests and studio changes are legitimate subjects.
+
+**Open:** Algorithm choices and quality metrics; no fixed episode distribution. Level 2/3 implementation schedule is flexible.
+
+## ADR-006 — Hybrid wrist tools | Accepted
+**Decision:** Standardized original wrist coupling; precision attachments plus future gripper and very-long-term dexterous robotic hand. Tool descriptions support TCP, geometry, mass/inertia, joints, material compatibility, capabilities and limits. V1 pen and coupling; automatic changing deferred.
+
+**Rationale:** Precise artwork without sacrificing future object interaction. Avoid assuming tools have no moving joints.
+
+**Open:** Coupling geometry, power/data abstraction, tool calibration and attachment semantics.
+
+### ADR-006B — Material behavior | Accepted
+Use contact-driven geometric deposition for ink initially; approximate behavioral models for most future media (pressure, angle, speed, depletion, blending, drying); advanced physical models only when justified. Material engine owns actual surface state, Blender its appearance. No hidden source-image reveal or invented strokes.
+
+## ADR-007 — Persistent personality and LLM embodiment | Accepted
+**Decision:** Scripted and event-driven V1 character, persistent verified state, timestamps, gestures, notepad and captions. Optional local-first replaceable LLM in future, accessible independently for dialogue, comment replies and social drafts (YouTube, Instagram, TikTok, X and others). Voice-compatible interfaces now, optional synthetic voice or actor later. No social credentials, autonomous publication, unrestricted joint control or unapproved canon writes. Human editorial review.
+
+**Rationale:** Consistent character independent of body, model and platform; viewers see actual development.
+
+**Open:** Model, runtime, memory store/retrieval, voice, safeguards and character evaluation. GPU resource contention requires benchmarking.
+
+## ADR-008 — Automated production | Accepted
+**Decision:** Rule/event-driven automated direction and editing (level 2); AI-assisted level 3 optional if useful. Regular published output is the highest sustainable repeatable quality, not an intentionally inferior tier. Plan edit/cameras/speed before costly renders; retain manual overrides, resumability, captions/audio, Shorts, thumbnails, metadata and human approval.
+
+**Rationale:** Low operator labor without sacrificing visual presentation or authenticity.
+
+**Open:** Resolution, FPS, renderer settings and throughput budgets from benchmarks; native 4K/Cycles/OptiX are candidates, not mandatory release settings.
+
+## ADR-009 — Episode orchestration | Accepted
+**Decision:** V1 scripted and template-driven episodes (template primary); future optional AI-assisted scripting. Stage-based execution, validation, checkpoints, restartable outputs; CLI initially, graphical control center later. Support artwork and non-art episodes.
+
+**Rationale:** Repeatability, recovery and automation without imposing manual editing.
+
+**Open:** CLI, configuration schema, artifact layout, retry/recovery policies.
+
+## ADR-010 — Modular interfaces | Accepted
+**Decision:** Distinct domain ownership, versioned shared contracts, geometry-independent components not coupled unnecessarily to ROS/Gazebo/Blender, high-level validated robot actions, SI/right-handed frames, authoritative simulation clock mapped to final video timeline. Independent tests/mocks. See interface baseline.
+
+**Rationale:** Parallel development and replaceable implementations.
+
+**Open:** ICDs, exact serialization, transport decisions, transforms, time semantics, compatibility and integration tests.
+
+## ADR-011 — Development standards | Accepted
+**Decision:** Git root at workspace, main integration branch, dedicated branches/worktrees, file ownership, controlled changes, tests, Markdown documentation, Ruff, public Python type hints, clang-format, structured logs, dependency/version provenance, secrets excluded, integration review before main merge.
+
+**Rationale:** Avoid divergence across development chats and preserve reproducibility.
+
+**Open:** CI environment, dependency pins, actual ownership map and project scaffold.
+
+## ADR-012 — Release scope and work allocation | Accepted as revised
+**Decision:** V1 original arm/rail, ink, basic art, multiple canvas sizes/orientations, working studio, notepad, wig, captions, automated cinematic media production, verification, manual publication. Host corner and chair explicitly deferred; dedicated host camera also deferred in accepted revised scope. Defer tool exchange, advanced media, LLM and other enhancements. Master plan reserves future space. Establish repository documentation, engineering schematics and mechanical/interface baseline before geometry-dependent implementation. Independent work may be authorized when contracts permit.
+
+**Rationale:** Deliver an original functioning character without requiring a finished studio or expert artistic abilities. Growth is content.
+
+### ADR-012A — Artistic imperfection vs technical correctness | Accepted
+Artistic plans may be aesthetically immature or suboptimal yet valid; all subsystems must execute their specified functions correctly. No deliberate bugs, invalid commands, hidden retouching, or artificial degradation. Preserve genuine outcomes, lessons and versioned artistic methods. Technical failures are diagnosed and fixed, not excused as character development.
+
+**Open:** Final release tolerances, design/verification evidence, actual task allocation and operator review. No zero-defect guarantee is implied; known release-blocking defects must be resolved.

@@ -1,0 +1,29 @@
+# Mr. Robot — engineering documentation
+
+**Baseline:** SRR-001 / revision 0.1.0 · 2026-11-28
+
+**Status:** Architecture decisions approved in Master Architecture; documentation is a first transcription for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
+
+## Reading order
+
+| Document | Purpose |
+|---|---|
+| [Architecture decisions](decisions/ADR-register.md) | Approved direction, rationale and open implementation choices |
+| [System architecture](architecture/system-architecture.md) | Subsystem boundaries, authorities and data flow |
+| [System requirements](requirements/system-requirements.md) | Traceable, testable system obligations |
+| [Interface baseline](interfaces/interface-baseline.md) | Initial common conventions and ICD worklist |
+| [Character Bible](character/character-bible.md) | Identity, language, behavior and canon |
+| [Product roadmap](development/product-roadmap.md) | V1.0 scope, later capabilities and content strategy |
+| [Development standards](development/development-standards.md) | Git, quality, ownership and handoff rules |
+| [Engineering design plan](mechanical/engineering-design-plan.md) | Workstation and robot schematic deliverables; validation gates |
+| [V1.0 acceptance](requirements/v1-acceptance.md) | Release verification and evidence |
+| [Commercial asset policy](development/commercial-asset-policy.md) | Rights, provenance and review |
+| [Project status](development/project-status.md) | Current phase, blockers and next actions |
+
+## Authority and status
+
+- Accepted ADRs establish architectural intent; later owner-approved revisions supersede older discussion. Formal requirements implement this intent; derived verification methods and numeric thresholds are not automatically approved by the ADRs.
+- **V1** = required for initial release; **EXT** = architecture must accommodate the capability, implementation deferred; **RULE** = applies whenever relevant; **TBD** = not yet decided or validated.
+- No preliminary sketch, example API, provisional dimension, estimate or proposed file format constitutes a validated engineering specification.
+- Resolve contradictions through Master Architecture before implementing; never silently reinterpret a shared contract. Keep approved documents in Git; chats are not authoritative after incorporation.
+- This package contains documents only. It does not alter application code, dependencies, Git history, or the original academic project.
