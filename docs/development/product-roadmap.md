@@ -1,10 +1,10 @@
 # Product roadmap
 
-Revision 0.1.0 | Scope accepted; ordering of future upgrades is provisional.
+Revision 0.6.0 | Scope accepted; ordering of future upgrades is provisional.
 
 ## V1.0 — First public appearance
 
-A technically reliable, originally designed robotic artist with developing artistic skills. Original arm/rail, standardized coupling and black ink pen, contour drawing and lettering, multiple canvas sizes/orientations including masterwork, actual contact-based ink deposition, functional studio with gallery, tool storage, notepad and wig, basic character gestures/captions/state, Gazebo recording and recovery, Blender cinematic replay, automated rule-based direction and FFmpeg assembly. Scripted and template-based episodes. Full episode, Shorts, thumbnail, artwork and metadata. Highest sustainable verified production quality; manual public release. No requirement for artistic excellence, robotic voice, AI services or host corner/chair.
+A technically reliable, originally designed robotic artist with developing artistic skills. Original arm and straight working rail, standardized coupling and black ink pen, contour drawing and lettering, multiple canvas sizes/orientations including masterwork, actual contact-based ink deposition, functional studio with gallery, tool storage and wig, basic character gestures/captions/state, Gazebo recording and recovery, Blender cinematic replay, automated rule-based direction and FFmpeg assembly. Scripted and template-based episodes. Full episode, Shorts, thumbnail, artwork and metadata. Highest sustainable verified production quality; manual public release. No requirement for artistic excellence, robotic voice, AI services or host corner/chair.
 
 ## Future capability groups
 

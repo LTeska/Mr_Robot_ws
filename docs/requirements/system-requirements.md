@@ -1,6 +1,6 @@
 # System requirements specification
 
-Revision 0.1.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Numerical tolerances remain TBD until design review.
+Revision 0.6.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Numerical tolerances remain TBD until design review.
 
 | ID | Scope | Requirement | Source | Verification |
 |---|---|---|---|---|
@@ -8,14 +8,14 @@ Revision 0.1.0 | Derived from approved ADRs; requirement IDs and verification me
 | SYS-002 | RULE | Code and artwork shall have documented authorized commercial provenance. | 002,011 | Asset audit |
 | SYS-003 | V1 | Approved platform shall be installed and validated on BART, preserving academic environment during transition. | 001 | Setup report |
 | SYS-004 | RULE | System shall separate simulation, art state, rendering and final media. | 003,010 | Architecture + replay test |
-| ROB-001 | V1 | Original articulated arm shall travel on a straight linear rail, execute validated trajectories and reach required stations. | 002 | Workspace + motion test |
+| ROB-001 | V1 | Original articulated arm shall travel on a straight V1 working rail, execute validated trajectories and reach required stations. | 002 | Workspace + motion test |
 | ROB-002 | V1 | Kinematics shall be independently implemented and validated with FK/IK, limits, collision and singularity handling. | 002,012 | Numerical + simulation tests |
-| ROB-003 | V1 | Arm shall support usable coverage of a 2,000 × 1,500 mm masterwork canvas and smaller canvases with required tool orientations. | 002,004 | Coverage analysis + demonstration |
+| ROB-003 | V1 | Arm shall support usable coverage of a 2,000 × 1,500 mm masterwork canvas and smaller canvases with required tool orientations, in portrait/landscape and all required tilts, using only the straight working rail (no perimeter loop). | 002,004 | Coverage analysis + demonstration |
 | ROB-004 | V1 | Motion shall meet approved tracking/contact tolerances, reject infeasible requests and report faults explicitly. | 002,012A | Fault injection + tracking test |
-| ROB-005 | EXT | Interfaces shall accommodate coordinated arm/rail motion, alternative arm geometry and additional tool joints. | 002,006,010 | Interface/design review |
-| STD-001 | V1 | Studio shall contain main artwork station, notepad, basic tool storage, gallery and original robot with signature wig. | 004,012 | Inspection + interaction test |
+| ROB-005 | EXT | Interfaces shall accommodate coordinated arm/rail motion, curved and branched rail networks, perimeter loop, alternative arm geometry and additional tool joints. | 002,006,010 | Interface/design review |
+| STD-001 | V1 | Studio shall contain main artwork station, basic tool storage, gallery and original robot with signature wig. | 004,012 | Inspection + interaction test |
 | STD-002 | V1 | Canvas setup shall support multiple sizes, portrait/landscape and horizontal, inclined and vertical orientations, configured before execution. | 004,012 | Geometry and configuration tests |
-| STD-003 | EXT | Master studio shall reserve feasible expansion for host corner/chair, tool exchange, paint mixing, cleaning and other stations. | 004,012 | Layout review |
+| STD-003 | EXT | Master studio shall reserve feasible expansion for corner host chair with rail docking, gallery travel, perimeter loop, lever-operated turnouts, tool exchange, paint mixing, cleaning and other stations. | 004,012 | Layout review |
 | STD-004 | V1 | Named stations shall expose frames, travel range, permitted operations and approach/retreat constraints. | 002,010 | Station contract test |
 | STD-005 | V1 | Studio shall appear intentionally animated with convincing materials, lighting and mechanical motion. | 004 | Human visual review |
 | ART-001 | V1 | Planner shall accept authorized source imagery and produce valid black-ink contour and basic lettering plans. | 005,012 | Fixture tests + demo |
@@ -27,7 +27,7 @@ Revision 0.1.0 | Derived from approved ADRs; requirement IDs and verification me
 | MAT-001 | V1 | Ink shall be deposited from executed contact and motion; no marks from pre-rendered source reveal. | 003,006B | Contact/deposition tests |
 | MAT-002 | EXT | Material model shall support future pressure, speed, angle, depletion, mixing, drying and removal behavior as appropriate. | 006B | Interface review |
 | MAT-003 | V1 | Material engine shall provide authoritative replayable artwork state independent of visual renderer. | 003,006B | Replay equivalence test |
-| PER-001 | V1 | Character shall express a consistent nonhuman identity, simplified English, gestures, captions and physical notepad. | 007,012 | Character and episode review |
+| PER-001 | V1 | Character shall express a consistent nonhuman identity, simplified English, gestures and captions; no physical writing required for communication. | 007,012 | Character and episode review |
 | PER-002 | V1 | Dialogue and meaningful reactions shall be timestamped; character history shall persist across episodes with approved canon. | 007 | State and timing tests |
 | PER-003 | EXT | Character subsystem shall support replaceable optional local LLM and optional voice independent of simulation. | 007 | Interface review |
 | PER-004 | RULE | LLM shall not have social credentials, direct raw joint control or autonomous publication; drafts and canon updates require appropriate human approval. | 007 | Access and approval tests when implemented |

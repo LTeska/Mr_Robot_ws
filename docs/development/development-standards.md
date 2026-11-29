@@ -29,3 +29,7 @@ Exact package names and ownership TBD. Earlier proposed names include `mr_robot_
 ## Handoff checklist
 
 Every workstream report: baseline commit/branch, scope, changed paths, tests run with actual results, interface version, design assumptions, dependency changes, known limitations/blockers, reproduction instructions, requested decisions and next actions. Master Architecture owns accepted ADRs and contract changes; integration verifies compatibility before main merge. The repo is the source of truth after owner review. No parallel implementation is implicitly authorized by this document.
+
+## Documentation patch delivery
+
+Deliver large, reviewed documentation milestones as incremental binary-capable Git patches against the owner-provided commit or exact preceding patch tree. Include prerequisite order, suggested commit message and `git apply --check --index` verification. Preserve history and unrelated files; no blind ZIP replacement. DOC-001 updates architecture; DOC-002 adds preliminary mechanical evidence and linked draft ICDs; DOC-003 freezes approved interfaces; DOC-004 records CDR and explicit handoffs. A patch containing drafts does not approve them. Confirm applied baseline before further changes.

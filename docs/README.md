@@ -1,8 +1,8 @@
 # Mr. Robot — engineering documentation
 
-**Baseline:** SRR-001 / revision 0.1.0 · 2026-11-28
+**Baseline:** PDR-007 / revision 0.7.0 · 2026-11-28
 
-**Status:** Architecture decisions approved in Master Architecture; documentation is a first transcription for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
+**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture scope; the mechanical evidence and draft ICDs follow in DOC-002 for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
 
 ## Reading order
 
@@ -27,3 +27,5 @@
 - No preliminary sketch, example API, provisional dimension, estimate or proposed file format constitutes a validated engineering specification.
 - Resolve contradictions through Master Architecture before implementing; never silently reinterpret a shared contract. Keep approved documents in Git; chats are not authoritative after incorporation.
 - This package contains documents only. It does not alter application code, dependencies, Git history, or the original academic project.
+
+Current scope supersedes archived notes: notepad removed, straight V1 rail sufficient, future branched perimeter network and corner chair docking. Refer to the ADR register; DOC-002 adds the mechanical evidence.

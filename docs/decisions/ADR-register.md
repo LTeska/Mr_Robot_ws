@@ -1,6 +1,6 @@
 # Architecture decision register
 
-Revision 0.1.0 | 2026-11-28 | Owner: Master Architecture
+Revision 0.6.0 | 2026-11-28 | Owner: Master Architecture
 
 All twelve primary ADRs were accepted in the architecture discussion. The subdecisions below are recorded under their parent ADRs. Approval is of the stated direction, not of unvalidated details.
 
@@ -12,11 +12,11 @@ All twelve primary ADRs were accepted in the architecture discussion. The subdec
 **Open:** Platform Setup must verify installation, versions, driver, compatibility, GPU rendering, storage and safe migration. Blender exact release and dependency pins are pending. No new hardware is assumed.
 
 ## ADR-002 — Original arm and studio rail | Accepted
-**Decision:** Create an original simulated articulated robotic arm mounted on a straight linear rail for canvas coverage and travel between named studio stations. Support a masterwork canvas of 2,000 × 1,500 mm and smaller canvases. Independently implement kinematics; original tool holder and exterior. A modular base and geometry-independent interfaces are the direction.
+**Decision:** Create an original simulated articulated robotic arm mounted on a straight V1 working rail, with an expandable future curved/branched network and full perimeter workstation loop. Full one-sided coverage is required without the loop. Future gallery travel, chair-integrated corner docking and physically operated junction levers are supported. Automatic switching is proposed, not mandatory. Support a masterwork canvas of 2,000 × 1,500 mm and smaller canvases. Independently implement kinematics; original tool holder and exterior. A modular base and geometry-independent interfaces are the direction.
 
 **Rationale:** Artistic versatility and an expressive, commercially distinguishable character; avoids dependence on commercial robot graphics and teammate-authored designs. Rail doubles as studio mobility.
 
-**Open:** Six rotary joints plus one prismatic joint is the candidate, not frozen geometry. Optimize link lengths, joint axes/limits, rail length, base height, workstation offsets and tool orientation. Validate continuous strokes, reach, collision and clearance. Indexed travel with tool lifted is the initial strategy; coordinated rail motion is an extension unless needed to meet V1 coverage/continuity. No physical manufacture or certification required.
+**Open:** Six rotary joints plus independent carriage mobility is the candidate, not frozen geometry. V1 is a straight translation; future mobility is a graph of path-constrained segments, not a single global prismatic joint. Optimize link lengths, joint axes/limits, rail length, base height, workstation offsets and tool orientation. Validate continuous strokes, reach, collision and clearance. Indexed travel with tool lifted is the initial strategy; coordinated rail motion is an extension unless needed to meet V1 coverage/continuity. No physical manufacture or certification required.
 
 ## ADR-003 — Separate simulation and rendering | Accepted
 **Decision:** Gazebo executes mechanical interactions; record actual joint/object poses, tool contact, events and material state/deposition via authoritative simulation and material subsystems. Blender replays records for presentation, not motion or artwork correction; FFmpeg handles post-production. Renderer-independent records allow rerendering without resimulation.
@@ -26,7 +26,7 @@ All twelve primary ADRs were accepted in the architecture discussion. The subdec
 **Open:** Record schema, sampling, interpolation and replay tolerances; benchmark fidelity.
 
 ## ADR-004 — Expandable cinematic studio | Accepted
-**Decision:** Stylized animation leaning photorealistic, recognizably animated; believable light, surfaces, motion and materials. Functional V1 studio with adjustable/configurable canvas, basic tool storage, notepad, gallery and signature wig. Master studio includes future host corner/chair, paint, cleaning and other stations. Horizontal, inclined and vertical canvas orientations supported in the design; manual pre-episode configuration initially.
+**Decision:** Stylized animation leaning photorealistic, recognizably animated; believable light, surfaces, motion and materials. Functional V1 studio with adjustable/configurable canvas, basic tool storage, gallery and signature wig. The studio aesthetic is warm, intimate, traditional and homely. Master studio includes future corner host chair with rail docking, perimeter loop, gallery travel, paint, cleaning and other stations. Horizontal, inclined and vertical canvas orientations supported in the design; manual pre-episode configuration initially.
 
 **Rationale:** A recognizable evolving virtual home and show set, not a deceptive photorealistic presentation.
 
@@ -50,7 +50,7 @@ All twelve primary ADRs were accepted in the architecture discussion. The subdec
 Use contact-driven geometric deposition for ink initially; approximate behavioral models for most future media (pressure, angle, speed, depletion, blending, drying); advanced physical models only when justified. Material engine owns actual surface state, Blender its appearance. No hidden source-image reveal or invented strokes.
 
 ## ADR-007 — Persistent personality and LLM embodiment | Accepted
-**Decision:** Scripted and event-driven V1 character, persistent verified state, timestamps, gestures, notepad and captions. Optional local-first replaceable LLM in future, accessible independently for dialogue, comment replies and social drafts (YouTube, Instagram, TikTok, X and others). Voice-compatible interfaces now, optional synthetic voice or actor later. No social credentials, autonomous publication, unrestricted joint control or unapproved canon writes. Human editorial review.
+**Decision:** Scripted and event-driven V1 character, persistent verified state, timestamps, gestures and primary on-screen captions. No physical notepad requirement. Optional local-first replaceable LLM in future, accessible independently for dialogue, comment replies and social drafts (YouTube, Instagram, TikTok, X and others). Voice-compatible interfaces now, optional synthetic voice or actor later. No social credentials, autonomous publication, unrestricted joint control or unapproved canon writes. Human editorial review.
 
 **Rationale:** Consistent character independent of body, model and platform; viewers see actual development.
 
@@ -85,7 +85,7 @@ Use contact-driven geometric deposition for ink initially; approximate behaviora
 **Open:** CI environment, dependency pins, actual ownership map and project scaffold.
 
 ## ADR-012 — Release scope and work allocation | Accepted as revised
-**Decision:** V1 original arm/rail, ink, basic art, multiple canvas sizes/orientations, working studio, notepad, wig, captions, automated cinematic media production, verification, manual publication. Host corner and chair explicitly deferred; dedicated host camera also deferred in accepted revised scope. Defer tool exchange, advanced media, LLM and other enhancements. Master plan reserves future space. Establish repository documentation, engineering schematics and mechanical/interface baseline before geometry-dependent implementation. Independent work may be authorized when contracts permit.
+**Decision:** V1 original arm/rail, ink, basic art, multiple canvas sizes/orientations, working studio, wig, captions, automated cinematic media production, verification, manual publication. Host corner and chair explicitly deferred; dedicated host camera also deferred in accepted revised scope. Defer tool exchange, advanced media, LLM and other enhancements. Master plan reserves future space. Establish repository documentation, engineering schematics and mechanical/interface baseline before geometry-dependent implementation. Independent work may be authorized when contracts permit.
 
 **Rationale:** Deliver an original functioning character without requiring a finished studio or expert artistic abilities. Growth is content.
 

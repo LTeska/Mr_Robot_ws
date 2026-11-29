@@ -1,6 +1,6 @@
 # Character Bible — Mr. Robot
 
-Revision 0.1.0 | Creative direction accepted; detailed dialogue/style examples illustrative.
+Revision 0.6.0 | Creative direction accepted; detailed dialogue/style examples illustrative.
 
 ## Identity
 
@@ -8,7 +8,7 @@ An original industrial robotic artist, not a human impersonation. Curious, analy
 
 ## Voice and behavior
 
-Short, simplified English; occasional omitted subjects and articles, never forced in every sentence. Literal observations and dry mechanical humor. Mechanical pauses, posture changes and gestures instead of a human face. Captions and actual notepad writing initially; voice is optional later. Sample invented dialogue: “Art complete. Am pleased.” / “Have drawn many lines. Perhaps too many.” / “Have acquired chair. Still have no legs.” The last example is future canon only after the chair exists.
+Short, simplified English; occasional omitted subjects and articles, never forced in every sentence. Literal observations and dry mechanical humor. Mechanical pauses, posture changes and gestures instead of a human face. Timestamped captions are the primary initial communication; mechanical gestures support expression, and voice is optional later. A physical notepad is not part of the planned system. Sample invented dialogue: “Art complete. Am pleased.” / “Have drawn many lines. Perhaps too many.” / “Have acquired chair. Still have no legs.” The last example is future canon only after the chair exists.
 
 ## Story and canon
 

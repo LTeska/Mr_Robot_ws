@@ -1,15 +1,15 @@
 # V1.0 acceptance and verification plan
 
-Revision 0.1.0 | Proposed verification mapping; scope accepted. All evidence pending. Artistic excellence is not a release blocker; technical correctness is mandatory within approved specifications.
+Revision 0.7.0 | Proposed verification mapping; scope accepted. All evidence pending. Artistic excellence is not a release blocker; technical correctness is mandatory within approved specifications.
 
 | Test | Requirements | Acceptance evidence |
 |---|---|---|
 | V-01 Platform | SYS-003 | Setup report, version/driver tests, ROS/Gazebo/Blender/FFmpeg smoke tests, preserved course environment |
-| V-02 Mechanical baseline | ROB-001–003, STD-002–004, TOL-001, INT-002 | Approved drawings, full coverage analysis, limits and frame alignment, tool calibration, cross-model consistency |
+| V-02 Mechanical baseline | ROB-001–003, STD-002–004, TOL-001, INT-002 | Approved drawings, one-sided straight-rail coverage analysis without perimeter assistance, limits and frame alignment, tool calibration, cross-model consistency |
 | V-03 Motion reliability | ROB-002–004 | FK/IK and trajectory tests, collision rejection, station transitions, continuous stroke tracking, infeasible command tests |
 | V-04 Masterwork demo | ROB-003, ART-001, MAT-001 | Completed representative 2 × 1.5 m drawing without manual motion intervention; smaller and orientation fixtures verified |
 | V-05 Art integrity | ART-002, ART-004, MAT-001, MAT-003, QA-002 | Compare intended plan, measured contact/pose and actual marks; no source reveal, invisible retouch or unintended deposition; replay matches authoritative state within approved tolerance |
-| V-06 Character and studio | STD-001, STD-005, PER-001–002 | Wig, gallery, notepad, basic gestures and captions; approved persistent history; correct station interactions |
+| V-06 Character and studio | STD-001, STD-005, PER-001–002 | Wig, gallery, basic gestures and captions; approved persistent history; correct station interactions |
 | V-07 Recording | REC-001–002, SYS-004 | Complete valid record with timestamps and actual states; independent Blender replay, aligned material and pose history |
 | V-08 Director and render | PRD-001–002 | Automated edit plan, shot coverage, varied pacing, manual override, representative benchmark and resume test; human visual quality review |
 | V-09 Export | PRD-003 | Playable full episode and vertical Short; captions, thumbnail, artwork and metadata; audio levels and sync checked |
@@ -28,3 +28,4 @@ For each test: ID, baseline commit, config/asset versions, environment, procedur
 ## Review gates
 
 SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). No gate after SRR has passed.
+
