@@ -1,0 +1,50 @@
+revision: 0.3.0
+status: preferred_kinematic_candidate_not_frozen
+source: PDR-002-layout-D.yaml revision 0.2.0
+units: m, rad internally; joint limits below in degrees
+study_frame:
+  origin: V1 rail centre at floor, x-world 5.60 m
+  world_from_study: '[5.6 + y, 4.35 - x, z]'
+  axes: '+x toward artwork, +y along world +X, +z up'
+arm:
+  model: MR-01
+  shoulder_height_m: 1.15
+  shoulder_horizontal_offset_m: 0.0
+  upper_arm_m: 1.35
+  forearm_m: 1.60
+  wrist_center_to_pen_tip_m: 0.32
+  nominal_wrist_center_max_m: 2.95
+  nominal_wrist_center_min_m: 0.25
+  nominal_shoulder_to_tip_max_m: 3.27
+  rotary_axes: 6
+  axes_in_successive_parent_frames: ['+Z','-Y','-Y','+X','+Y','+X']
+  axis_sequence: 'Rz(q1) Ry(-q2) Ry(-q3) Rx(q4) Ry(q5) Rx(q6)'
+  joint_limits_deg: [[-180,180],[-115,150],[-165,165],[-180,180],[-125,125],[-180,180]]
+  tool_tip_axis: +X of final wrist frame
+  tool_roll_assumption: tool +Y parallel to study +Y
+  wrist: ideal intersecting axes; no joint or housing offsets yet
+rail:
+  usable_study_y_m: [-1.3,1.3]
+  sampled_fixed_stations_m: [0,-0.25,0.25,-0.5,0.5,-0.8,0.8,-1.1,1.1,-1.3,1.3]
+  perimeter_loop_required: false
+screen:
+  canvas_center_x_m: 1.7
+  canvas_center_z_formula: '1 + 0.45*sin(tilt_rad)'
+  approach_lift_m: 0.1
+  basic_tilts_deg: [0,15,30,45,60,75,90]
+  basic_grid: [11,11]
+  masterwork_refined_tilt_step_deg: 5
+  masterwork_refined_grid: [21,21]
+  min_joint_limit_margin_deg: 3
+  min_elbow_singularity_angle_deg: 10
+  min_wrist_singularity_angle_deg: 5
+  min_horizontal_wrist_radius_m: 0.1
+  max_adjacent_joint_step_deg: 10
+  upper_arm_capsule_radius_m: 0.10
+  forearm_capsule_radius_m: 0.09
+  capsule_sample_points: 21
+  additional_clearance_m: 0.01
+  canvas_panel_thickness_m: 0.03
+  provisional_pedestal_box_m: [[-0.20,-0.20,0.40],[0.20,0.20,1.0]]
+  tool_tip_contact_exemption_m: 0.05
+limitations: [ideal axes, assumed link radii, partial collision proxies, finite sampled poses and strokes, no Jacobian conditioning study, no supports or clamps, no full station geometry, no dynamics, no rail relocation paths, no tool hardware or costume validation]

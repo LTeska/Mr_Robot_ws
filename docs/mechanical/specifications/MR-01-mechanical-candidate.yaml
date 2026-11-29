@@ -1,0 +1,319 @@
+revision: 0.6.0
+status: preferred_design_candidate_not_frozen
+units: SI unless field explicitly labels degrees; geometry is not manufacturing CAD
+coordinate_conventions:
+  world:
+    origin: front_left_floor
+    x: right
+    y: towards_rear
+    z: up
+  plan:
+    origin: rear_left_floor
+    x: right
+    d: towards_front
+    z: up
+    world_transform: '[x, 8.2-d, z]'
+    note: Layout plan fields use x,d; study coordinates explicitly labeled; world
+      is right-handed.
+  study:
+    origin: V1 rail centre at floor, x-world 5.60 m
+    world_from_study: '[5.6 + y, 4.35 - x, z]'
+    axes: +x toward artwork, +y along world +X, +z up
+room:
+  width: 9.0
+  depth: 8.2
+  height: 4.5
+workstation:
+  canvas_center_z_formula: 1.0 + 0.45*sin(tilt_rad)
+  tilt_deg:
+  - 0
+  - 90
+  face_normal_world: '[0,+sin(tilt),cos(tilt)]'
+  support: Open tilting cradle; mechanical details not frozen.
+  storage_bounds_plan_xd:
+  - 6.67
+  - 4.62
+  - 6.92
+  - 4.97
+  bounds_plan_xd:
+  - 4.25
+  - 4.45
+  - 6.95
+  - 6.65
+  canvas_center_plan_xd:
+  - 5.6
+  - 5.55
+  tools_bounds_plan_xd:
+  - 4.28
+  - 4.62
+  - 4.53
+  - 5.27
+v1_track:
+  physical_x:
+  - 3.9
+  - 7.3
+  usable_center_x:
+  - 4.3
+  - 6.9
+  end_module_each: 0.4
+  mount_top_z: 0.15
+  centerline_plan_d: 3.85
+rail_assembly:
+  v1_physical_length: 3.4
+  v1_usable_travel: 2.6
+  mount_top_z: 0.15
+  candidate_bed_width: 0.48
+  guide_center_spacing: 0.28
+  carriage_xyz:
+  - 0.65
+  - 0.65
+  - 0.25
+  carriage_top_z: 0.4
+  guide_pivot_spacing: 0.42
+  future_min_candidate_curve_radius: 0.75
+  guide_mechanics: unresolved
+  turnouts: unresolved
+future_network:
+  future_loop:
+    bounds_xy:
+    - 3.55
+    - 3.85
+    - 7.65
+    - 7.25
+    corner_radius: 0.75
+    length_m: 13.712389
+    junction_geometry: TBD; reserve upper-left tangent merge; verify routes and replaceable
+      V1 end modules
+  future_gallery:
+    rail_y: 1.2
+    rail_x:
+    - 3.25
+    - 8.35
+    display_bounds_xy:
+    - 3.45
+    - 0.15
+    - 8.35
+    - 0.55
+  future_host:
+    bay_bounds_xy:
+    - 0.3
+    - 0.25
+    - 1.95
+    - 2.05
+    dock_xy:
+    - 0.95
+    - 1.45
+    branch_radius: 0.85
+    junction_nominal_xy:
+    - 2.35
+    - 2.3
+  future_trunk:
+    vertical_x: 2.35
+    arc_radius: 0.9
+  future_service_reservations:
+    paint_bounds_xy:
+    - 8.2
+    - 4.3
+    - 8.85
+    - 5.35
+    cleaning_bounds_xy:
+    - 8.2
+    - 5.6
+    - 8.85
+    - 6.65
+  coordinate_note: All layout *_xy and *_y entries in this future_network section
+    use plan x,d coordinates, not world XY.
+arm:
+  model: MR-01
+  shoulder_height_m: 1.15
+  shoulder_horizontal_offset_m: 0.0
+  upper_arm_m: 1.35
+  forearm_m: 1.6
+  wrist_center_to_pen_tip_m: 0.32
+  nominal_wrist_center_max_m: 2.95
+  nominal_wrist_center_min_m: 0.25
+  nominal_shoulder_to_tip_max_m: 3.27
+  rotary_axes: 6
+  axes_in_successive_parent_frames:
+  - +Z
+  - -Y
+  - -Y
+  - +X
+  - +Y
+  - +X
+  axis_sequence: Rz(q1) Ry(-q2) Ry(-q3) Rx(q4) Ry(q5) Rx(q6)
+  joint_limits_deg:
+  - - -180
+    - 180
+  - - -115
+    - 150
+  - - -165
+    - 165
+  - - -180
+    - 180
+  - - -125
+    - 125
+  - - -180
+    - 180
+  tool_tip_axis: +X of final wrist frame
+  tool_roll_assumption: tool +Y parallel to study +Y
+  wrist: ideal intersecting axes; real hardware packaging unresolved
+  housing_radii_m:
+    shoulder: 0.14
+    elbow: 0.13
+    wrist: 0.11
+  link_radii_m:
+  - 0.1
+  - 0.09
+  pedestal_box_study_at_s0_m:
+  - - -0.2
+    - -0.2
+    - 0.4
+  - - 0.2
+    - 0.2
+    - 1.0
+  upper_pedestal_transition:
+    status: schematic_only
+    z_range:
+    - 1.0
+    - 1.15
+wrist:
+  axis: +X of final wrist frame
+  wrist_center_to_flange: 0.1
+  coupling_length: 0.035
+  coupling_diameter: 0.11
+  holder_length: 0.13
+  holder_max_diameter: 0.07
+  exposed_pen_length: 0.055
+  pen_max_diameter: 0.018
+  wrist_center_to_tip: 0.32
+  lock_key_power_data: future detailed design
+  initial_attachment: preconfigured; automatic exchange deferred
+cradle:
+  bounds_study_xy:
+  - 0.6
+  - -1.35
+  - 2.8
+  - 1.35
+  center_xy:
+  - 1.7
+  - 0.0
+  center_z: 1.00 + 0.45*sin(tilt_rad)
+  tilt_deg:
+  - 0
+  - 90
+  panel_outer_margin: 0.05
+  back_depth: 0.08
+  post_centers_xy:
+  - - 1.7
+    - -1.2
+  - - 1.7
+    - 1.2
+  post_cross_section_xy:
+  - 0.2
+  - 0.14
+  post_bottom_z: 0.12
+  foot_size_xyz:
+  - 0.5
+  - 0.26
+  - 0.12
+  tool_pod_box:
+  - - 0.77
+    - -1.32
+    - 0.12
+  - - 1.42
+    - -1.07
+    - 0.55
+  trunnion_extensions_clamps_actuators: trunnions and clips proxy-screened in PDR-005;
+    actual hardware and actuators unresolved
+  storage_pod_box:
+  - - 0.77
+    - 1.07
+    - 0.12
+  - - 1.12
+    - 1.32
+    - 0.55
+canvas_presets:
+  miniature:
+  - 0.15
+  - 0.15
+  small:
+  - 0.4
+  - 0.3
+  standard:
+  - 0.8
+  - 0.6
+  large:
+  - 1.2
+  - 1
+  masterwork:
+  - 2
+  - 1.5
+wig:
+  mount: elbow housing upper-arm-side local frame
+  mount_plate_width_m: 0.16
+  proxy_box_m:
+  - 0.36
+  - 0.3
+  - 0.22
+  center_offset_from_elbow_upper_arm_local_m:
+  - 0
+  - 0
+  - 0.265
+  status: proxy screened only
+extra_collision_proxies:
+  trunnion_box_half_width_xz:
+  - 0.06
+  - 0.06
+  trunnion_extent_y: panel outer width to post center
+  clips: four 40 x 80 mm footprints in panel U,V coordinates, from -80 to +15 mm normal;
+    centers U=±(width/2+0.025), V=±(depth/2-0.08)
+travel:
+  joint_deg:
+  - 0
+  - 120
+  - -135
+  - 0
+  - -90
+  - 0
+  candidate_radial_proxy_m: 1.2133034165
+  minimum_sample_proxy_clearance_m: 0.08796875
+  station_samples: 27
+  canvas_tilts_deg:
+  - 0
+  - 30
+  - 60
+  - 90
+  note: Historical candidate sampled with stand (now removed). Entry/exit, continuous
+    collision, guide mechanics and dynamics unverified.
+virtual_camera_anchors_study:
+  wide:
+  - -2.65
+  - -2.4
+  - 2.5
+  detail:
+  - -0.8
+  - 2.4
+  - 2.1
+  overhead:
+  - 1.7
+  - 0
+  - 4.2
+  note: Candidate anchors only; no visibility test.
+scope:
+  v1: straight rail, one-sided masterwork coverage, basic tool storage and gallery
+    display, captions and gestures
+  future: curved branched network with perimeter loop, physical lever switches, chair
+    docking, gallery travel
+  automatic_switching: proposed, not mandated
+  physical_notepad: removed; no stand or dedicated camera; former pod is storage
+validation:
+  historical: PDR-003 through 005; current drawings retain arm and cradle proxies;
+    stand deletion relaxes obstacle set but is not a fresh collision run
+  pending:
+  - full detailed collision and transition paths
+  - dynamic and contact validation
+  - camera visibility
+  - tool rack real hardware
+  - mechanical turnout and loop tangent design
+  - CDR and interface approval

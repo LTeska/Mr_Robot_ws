@@ -1,0 +1,147 @@
+revision: 0.2.0
+status: candidate_not_validated
+units: m unless explicitly marked
+world:
+  origin: front_left_floor
+  x: right
+  y: towards_rear
+  z: up
+plan_coordinates:
+  origin: rear_left_floor
+  x: right
+  d: towards_front
+  z: up
+  world_transform: '[x, 8.2-d, z]'
+  note: All XY fields below denote plan x,d, not right-handed world x,y.
+room:
+  width: 9.0
+  depth: 8.2
+  height: 4.5
+workstation:
+  bounds_xy:
+  - 4.25
+  - 4.45
+  - 6.95
+  - 6.65
+  canvas_center_xy:
+  - 5.6
+  - 5.55
+  canvas_center_z_formula: 1.0 + 0.45*sin(tilt_rad)
+  tilt_deg:
+  - 0
+  - 90
+  face_normal_world: '[0,+sin(tilt),cos(tilt)]'
+  tools_bounds_xy:
+  - 4.28
+  - 4.62
+  - 4.53
+  - 5.27
+  notepad_bounds_xy:
+  - 6.67
+  - 4.62
+  - 6.92
+  - 4.97
+  support: open tilting cradle, not full tabletop; TBD
+v1_track:
+  centerline_y: 3.85
+  physical_x:
+  - 3.9
+  - 7.3
+  usable_center_x:
+  - 4.3
+  - 6.9
+  end_module_each: 0.4
+  mount_top_z: 0.15
+future_loop:
+  bounds_xy:
+  - 3.55
+  - 3.85
+  - 7.65
+  - 7.25
+  corner_radius: 0.75
+  length_m: 13.712389
+  junction_geometry: TBD; reserve upper-left tangent merge; verify routes and replaceable
+    V1 end modules
+future_gallery:
+  rail_y: 1.2
+  rail_x:
+  - 3.25
+  - 8.35
+  display_bounds_xy:
+  - 3.45
+  - 0.15
+  - 8.35
+  - 0.55
+future_host:
+  bay_bounds_xy:
+  - 0.3
+  - 0.25
+  - 1.95
+  - 2.05
+  dock_xy:
+  - 0.95
+  - 1.45
+  branch_radius: 0.85
+  junction_nominal_xy:
+  - 2.35
+  - 2.3
+future_trunk:
+  vertical_x: 2.35
+  arc_radius: 0.9
+future_service_reservations:
+  paint_bounds_xy:
+  - 8.2
+  - 4.3
+  - 8.85
+  - 5.35
+  cleaning_bounds_xy:
+  - 8.2
+  - 5.6
+  - 8.85
+  - 6.65
+carriage:
+  footprint_xy:
+  - 0.65
+  - 0.65
+  top_z: 0.4
+arm_screen:
+  shoulder_z: 1.15
+  shoulder_xy_offset: 0.0
+  upper_arm: 1.45
+  forearm: 1.5
+  wrist_center_to_tip: 0.32
+  approach_lift: 0.1
+  wrist_center_max_reach: 2.95
+  nominal_max_tcp_reach: 3.27
+  joint_arrangement: candidate 6R spherical wrist; axes/limits not defined
+canvas_presets:
+  miniature:
+  - 0.15
+  - 0.15
+  small:
+  - 0.4
+  - 0.3
+  standard:
+  - 0.8
+  - 0.6
+  large:
+  - 1.2
+  - 1
+  masterwork:
+  - 2
+  - 1.5
+validation:
+  sample_grid:
+  - 41
+  - 41
+  tilt_step_deg: 1
+  tool_normal_offsets:
+  - 0.32
+  - 0.42
+  limitations:
+  - no full IK
+  - no joint limits
+  - no collisions
+  - no continuous paths
+  - no switch geometry
+  - no dynamic validation

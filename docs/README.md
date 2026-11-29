@@ -2,7 +2,7 @@
 
 **Baseline:** PDR-007 / revision 0.7.0 · 2026-11-28
 
-**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture scope; the mechanical evidence and draft ICDs follow in DOC-002 for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
+**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture and PDR-001–007 with current candidate geometry for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
 
 ## Reading order
 
@@ -16,6 +16,9 @@
 | [Product roadmap](development/product-roadmap.md) | V1.0 scope, later capabilities and content strategy |
 | [Development standards](development/development-standards.md) | Git, quality, ownership and handoff rules |
 | [Engineering design plan](mechanical/engineering-design-plan.md) | Workstation and robot schematic deliverables; validation gates |
+| [Current mechanical baseline](mechanical/PDR-007.md) | Candidate authority, dynamics seed and CDR blockers |
+| [Current mechanical parameters](mechanical/specifications/MR-01-mechanical-candidate.yaml) | Single candidate geometry input |
+| [Historical studies](mechanical/history/README.md) | Preserved earlier packages; superseded scope, not authoritative |
 | [V1.0 acceptance](requirements/v1-acceptance.md) | Release verification and evidence |
 | [Commercial asset policy](development/commercial-asset-policy.md) | Rights, provenance and review |
 | [Project status](development/project-status.md) | Current phase, blockers and next actions |
@@ -28,4 +31,4 @@
 - Resolve contradictions through Master Architecture before implementing; never silently reinterpret a shared contract. Keep approved documents in Git; chats are not authoritative after incorporation.
 - This package contains documents only. It does not alter application code, dependencies, Git history, or the original academic project.
 
-Current scope supersedes archived notes: notepad removed, straight V1 rail sufficient, future branched perimeter network and corner chair docking. Refer to the ADR register; DOC-002 adds the mechanical evidence.
+Current scope supersedes archived notes: notepad removed, straight V1 rail sufficient, future branched perimeter network and corner chair docking. Refer to current PDR-007 and ADR register first.

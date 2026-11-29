@@ -1,0 +1,43 @@
+revision: '0.1.0'
+status: preliminary_unvalidated
+units: m
+world_frame_candidate:
+  origin: rear_left_floor_corner
+  x: along_rail_left_to_right
+  y: rear_to_front
+  z: up
+room: {width_x: 8.4, depth_y: 5.4, height_z: 3.6}
+rail:
+  physical_x: [0.55, 7.85]
+  carriage_center_x_limits: [0.90, 7.50]
+  center_y: 1.20
+  assumed_carriage_footprint_xy: [0.50, 0.50]
+  elevation: null
+stations:
+  host_future: {x: [0.75, 2.15], y: [1.75, 3.50], release: future}
+  canvas_station: {x: [2.50, 4.90], y: [1.70, 3.85], release: v1}
+  notepad: {x: [5.05, 5.75], y: [1.75, 2.45], release: v1}
+  tool_rack: {x: [5.90, 6.65], y: [1.75, 2.45], release: v1}
+  paint_future: {x: [6.80, 7.40], y: [1.75, 2.60], release: future}
+  cleaning_future: {x: [7.50, 8.15], y: [1.75, 2.60], release: future}
+  gallery: {x: [0.75, 7.65], y: [0.0, 0.15], release: v1}
+  front_camera_zone: {x: [0.50, 7.90], y: [4.10, 5.20], release: v1}
+canvas:
+  presets_width_height: [[0.15,0.15],[0.40,0.30],[0.80,0.60],[1.20,1.00],[2.00,1.50]]
+  allow_portrait: true
+  candidate_tilt_deg: [0, 30, 90]
+  center_x: 3.70
+  master_landscape_horizontal_center: [3.70, 2.45, 0.95]
+  master_portrait_horizontal_center: [3.70, 2.70, 0.95]
+  master_tilted_landscape_center: [3.70, 2.45, 1.45]
+  master_tilted_portrait_center: [3.70, 2.70, 1.45]
+  rotation_about: world_positive_x
+  support_and_clamp_geometry: null
+  note: 'Setup-only repositioning; center moves between formats/orientations. Surface envelope excludes structural supports and clamp protrusions.'
+arm_candidates:
+  architecture: six_revolute_joints_plus_prismatic_rail_candidate
+  approximate_flange_reach_targets: [1.8, 2.3, 2.7]
+  shoulder_height: null
+  link_lengths: null
+  joint_axes_and_limits: null
+  note: 'Reach targets are study inputs, not validated flange or TCP envelopes.'

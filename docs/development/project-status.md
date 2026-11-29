@@ -5,7 +5,7 @@ As of 2026-11-28 | PDR-007 revision 0.7.0
 | Area | Status |
 |---|---|
 | Initial architecture | All 12 ADRs accepted in discussion, including 006B and 012A |
-| Documentation | Architecture update DOC-001; DOC-002 mechanical evidence and linked draft contracts follow |
+| Documentation | Original docs committed at 316e9c5 on initial-design; incremental DOC-001/002 for review |
 | Platform Setup | Separate workstream; no validated completion report available in Master Architecture |
 | Mechanical and studio design | PDR-001–005 candidate geometry and discrete proxy screening; PDR-006 consolidated candidate and dynamics seed; PDR-007 static checks and proposed verification thresholds; CDR pending |
 | Shared ICDs | 12 draft contracts; schema tests and approval pending |

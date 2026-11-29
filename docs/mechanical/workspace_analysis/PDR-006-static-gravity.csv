@@ -1,0 +1,7 @@
+joint,gravity_bound_Nm,note
+J1,0,vertical axis
+J2,1396.1145645000004,shoulder upper bound
+J3,443.9216295000001,elbow upper bound
+J4,3.8057895000000004,conservative wrist bound
+J5,3.8057895000000004,conservative wrist bound
+J6,0,axially symmetric tool only

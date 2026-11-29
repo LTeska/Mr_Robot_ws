@@ -1,0 +1,17 @@
+canvas_tilt_deg,accessory,task,path_samples,max_station_point_pass,continuous_sample_pass,station_m
+0,bare,notepad,215,143,False,
+0,bare,tool_inspection,61,61,True,0
+0,wig,notepad,215,143,False,
+0,wig,tool_inspection,61,61,True,0
+30,bare,notepad,215,187,False,
+30,bare,tool_inspection,61,61,True,0
+30,wig,notepad,215,187,False,
+30,wig,tool_inspection,61,61,True,0
+60,bare,notepad,215,215,True,0
+60,bare,tool_inspection,61,61,True,0
+60,wig,notepad,215,215,True,0
+60,wig,tool_inspection,61,61,True,0
+90,bare,notepad,215,215,True,0
+90,bare,tool_inspection,61,61,True,0
+90,wig,notepad,215,215,True,0
+90,wig,tool_inspection,61,61,True,0

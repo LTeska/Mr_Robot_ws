@@ -1,0 +1,94 @@
+revision: 0.6.0
+status: unvalidated_simulation_seed
+gravity_m_s2: 9.81
+note: Masses independently assumed as equivalent lumped bodies; not derived from material
+  densities or measured CAD. All inertia about body COM in primitive axes. Avoid double-counting
+  when splitting rigid bodies; aggregate with parallel-axis theorem.
+bodies:
+- name: carriage
+  shape: box
+  mass_kg: 35
+  dimensions_m:
+  - 0.65
+  - 0.65
+  - 0.25
+- name: pedestal
+  shape: box
+  mass_kg: 45
+  dimensions_m:
+  - 0.4
+  - 0.4
+  - 0.75
+- name: shoulder_housing
+  shape: sphere
+  mass_kg: 18
+  dimensions_m:
+  - 0.14
+- name: upper_arm
+  shape: cylinder_x
+  mass_kg: 32
+  dimensions_m:
+  - 1.35
+  - 0.1
+- name: elbow_housing
+  shape: sphere
+  mass_kg: 14
+  dimensions_m:
+  - 0.13
+- name: forearm
+  shape: cylinder_x
+  mass_kg: 27
+  dimensions_m:
+  - 1.6
+  - 0.09
+- name: wrist_assembly
+  shape: sphere
+  mass_kg: 12
+  dimensions_m:
+  - 0.11
+- name: coupling
+  shape: cylinder_x
+  mass_kg: 1.5
+  dimensions_m:
+  - 0.035
+  - 0.055
+- name: holder
+  shape: cylinder_x
+  mass_kg: 1.0
+  dimensions_m:
+  - 0.13
+  - 0.035
+- name: pen
+  shape: cylinder_x
+  mass_kg: 0.04
+  dimensions_m:
+  - 0.055
+  - 0.009
+- name: wig
+  shape: box
+  mass_kg: 0.3
+  dimensions_m:
+  - 0.36
+  - 0.3
+  - 0.22
+joint_velocity_limit_seed_deg_s:
+- 35
+- 30
+- 35
+- 60
+- 60
+- 80
+joint_acceleration_limit_seed_deg_s2:
+- 60
+- 50
+- 60
+- 120
+- 120
+- 160
+rail_velocity_seed_m_s: 0.35
+rail_acceleration_seed_m_s2: 0.3
+pen_contact_force_seed_N:
+- 0.2
+- 1.0
+note_limits: Trial values only, not approved requirements; controller gains, actuator
+  limits, jerk, contact force and tracking thresholds require tests.

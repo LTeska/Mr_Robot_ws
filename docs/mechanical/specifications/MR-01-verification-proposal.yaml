@@ -1,0 +1,32 @@
+revision: 0.7.0
+status: proposed_trial_criteria_not_approved_or_tested
+units: SI; explicitly labeled degree fields are UI values
+ink:
+  nominal_line_width_m: 0.001
+  tangential_tracking_rms_max_m: 0.00025
+  tangential_tracking_max_m: 0.0005
+  normal_alignment_max_deg: 2
+  actual_contact_sample_gap_max_m: 0.00025
+  trial_speed_m_s: 0.05
+  trial_recording_hz: 250
+  gap_policy: fail or explicitly segment only at legitimate contact boundaries; never invent marks
+compliance:
+  nominal_unloaded_wrist_to_nib_m: 0.32
+  trial_spring_N_m: 200
+  trial_max_compression_m: 0.006
+  trial_steady_force_range_N: [0.2, 1.0]
+  trial_target_force_N: 0.6
+  damping_and_preload: TBD from simulation
+  actual_tcp: measured nib pose with deflection applied
+collision:
+  proposed_nonexempt_min_clearance_m: 0.01
+  intentional_contact: designated nib and active surface only during valid drawing; separately define mechanical joint interfaces
+  validation: continuous swept-volume or conservative bounded subdivision, including transitions
+  prior_proxy_results: not equivalent to this detailed clearance criterion
+workspace:
+  straight_rail_only: true
+  refined_grid_per_format: [21, 21]
+  masterwork_tilt_increment_deg: 5
+  approach_height_m: 0.1
+  representative_strokes: 70
+  actual_dynamic_validation: pending

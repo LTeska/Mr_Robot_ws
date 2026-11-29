@@ -1,0 +1,41 @@
+revision: 0.5.0
+status: candidate_proxy_screened_not_frozen
+references: [PDR-002-layout-D.yaml, PDR-003-arm-E-ratio.yaml, PDR-004-assembly-E2.yaml]
+units: SI unless explicitly labeled
+notepad:
+  candidate_stand_study_center_xy: [-0.95, 0.85]
+  candidate_stand_world_center_xy: [6.45, 5.30]
+  footprint_study_xy: [0.35, 0.25]
+  support_box_z: [0.12, 0.85]
+  pad_size_study_xy: [0.24, 0.18]
+  pad_surface_z: 0.86
+  active_test_inset: 0.015
+  original_pod: retain_as_storage
+  result: {old_paths_pass: 11, new_paths_pass: 14, paths_total: 14}
+extra_proxies:
+  trunnion_box_half_width_xz: [0.06, 0.06]
+  trunnion_extent_y: 'panel outer width to post center'
+  clips: 'four 40 x 80 mm footprints in panel U,V coordinates, from -80 to +15 mm normal; centers U=±(width/2+0.025), V=±(depth/2-0.08)'
+  wig_box_upper_arm_local_xyz: [0.36, 0.30, 0.22]
+  wig_center_offset_from_elbow_upper_arm_local: [0,0,0.265]
+  wig_depth_assumed: true
+travel:
+  joint_deg: [0,120,-135,0,-90,0]
+  candidate_radial_proxy_m: 1.2133034165
+  minimum_sample_proxy_clearance_m: 0.08796875
+  station_samples: 27
+  canvas_tilts_deg: [0,30,60,90]
+  note: 'Fixed posture on straight rail only; entry/exit, continuous collision, guide mechanics and dynamics unverified.'
+virtual_camera_anchors_study:
+  wide: [-2.65,-2.4,2.5]
+  detail: [-0.8,2.4,2.1]
+  overhead: [1.7,0,4.2]
+  notepad: [-2.05,1.5,1.65]
+  note: 'Provisional anchors only, no physical camera collision models or tested visibility.'
+results:
+  artwork_poses: {pass: 3388, total: 3388}
+  artwork_strokes: {pass: 70, total: 70}
+  tool_inspection: {pass: 8, total: 8, note: 'Landscape, 4 tilts, with/without wig, before stand added; empty rack only.'}
+  travel_candidates: {pass: 189, total: 540, note: 'Includes singular parked wrists; 1 nonsingular candidate selected.'}
+  dynamics: pending
+  full_collision: pending

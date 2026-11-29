@@ -29,3 +29,4 @@ For each test: ID, baseline commit, config/asset versions, environment, procedur
 
 SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). No gate after SRR has passed.
 
+PDR-007 adds [proposed mechanical verification criteria](../mechanical/specifications/MR-01-verification-proposal.yaml) and [verification plan](../mechanical/PDR-007.md); these are not approved tolerances or passed runtime tests.

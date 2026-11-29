@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="475" viewBox="0 0 850 475">
+<rect width="850" height="475" fill="#fff"/><g font-family="sans-serif" fill="#213446"><text x="35" y="38" font-size="23" font-weight="bold">DWG-010-D | Passive tool storage</text><text x="35" y="64" font-size="14">Rev 0.7 • candidate • dimensions mm • plan view, 1 px/mm</text>
+<rect x="100" y="125" width="650" height="250" fill="#e3d1b7" stroke="#665444" stroke-width="2"/><rect x="135" y="155" width="580" height="190" fill="#f8f4e9" stroke="#526b7c" stroke-dasharray="6 4"/>
+<g fill="#d3e0e6" stroke="#526b7c"><rect x="155" y="185" width="250" height="130" rx="8"/><rect x="445" y="185" width="250" height="130" rx="8"/></g>
+<g font-size="14" text-anchor="middle"><text x="280" y="247">Spare pocket A</text><text x="280" y="267">250 × 130</text><text x="570" y="247">Spare pocket B</text><text x="570" y="267">250 × 130</text><text x="425" y="173">Internal tray 580 × 190</text><text x="425" y="104">650 exterior</text><text x="765" y="250" transform="rotate(90 765 250)">250 exterior</text></g>
+<g stroke="#42576a" fill="none"><path d="M100 114H750M100 108v12M750 108v12M760 125v250M754 125h12M754 375h12"/></g>
+<text x="35" y="408" font-size="14">Study bounds: X 770–1420; Y −1320–−1070; Z 120–550.</text><text x="35" y="430" font-size="14">Closed drawer envelope only. Pen preinstalled; no robotic docking or drawer opening in V1.</text><text x="35" y="452" font-size="13">Pockets are reservations, not validated docking fixtures. Internal retention hardware TBD.</text></g></svg>

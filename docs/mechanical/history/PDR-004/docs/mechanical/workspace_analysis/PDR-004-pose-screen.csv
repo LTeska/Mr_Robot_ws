@@ -1,0 +1,15 @@
+format,tilt_deg,targets,center_pass,any_station_pass
+landscape,0,242,242,242
+landscape,15,242,242,242
+landscape,30,242,241,242
+landscape,45,242,238,242
+landscape,60,242,238,242
+landscape,75,242,239,242
+landscape,90,242,242,242
+portrait,0,242,242,242
+portrait,15,242,242,242
+portrait,30,242,240,242
+portrait,45,242,240,242
+portrait,60,242,239,242
+portrait,75,242,240,242
+portrait,90,242,240,242

@@ -1,0 +1,71 @@
+revision: 0.4.0
+status: candidate_proxy_screened_not_frozen
+units: m unless otherwise noted
+references: [PDR-002-layout-D.yaml, PDR-003-arm-E-ratio.yaml]
+frame: 'PDR-003 study frame: world = [5.6+y, 4.35-x, z]'
+arm:
+  shoulder_z: 1.15
+  upper_arm_length: 1.35
+  forearm_length: 1.60
+  axes: ['+Z','-Y','-Y','+X','+Y','+X']
+  limits_deg: [[-180,180],[-115,150],[-165,165],[-180,180],[-125,125],[-180,180]]
+  link_radii: [0.10,0.09]
+  housing_radii: {shoulder: 0.14, elbow: 0.13, wrist: 0.11}
+  pedestal_box_local: [[-0.20,-0.20,0.40],[0.20,0.20,1.00]]
+  upper_pedestal_transition: {status: schematic_only, z_range: [1.00,1.15]}
+rail:
+  v1_physical_length: 3.40
+  v1_usable_travel: 2.60
+  mount_top_z: 0.15
+  candidate_bed_width: 0.48
+  guide_center_spacing: 0.28
+  carriage_xyz: [0.65,0.65,0.25]
+  carriage_top_z: 0.40
+  guide_pivot_spacing: 0.42
+  future_min_candidate_curve_radius: 0.75
+  guide_mechanics: unresolved
+  turnouts: unresolved
+wrist:
+  axis: '+X of final wrist frame'
+  wrist_center_to_flange: 0.100
+  coupling_length: 0.035
+  coupling_diameter: 0.110
+  holder_length: 0.130
+  holder_max_diameter: 0.070
+  exposed_pen_length: 0.055
+  pen_max_diameter: 0.018
+  wrist_center_to_tip: 0.320
+  lock_key_power_data: future detailed design
+  initial_attachment: preconfigured; automatic exchange deferred
+cradle:
+  bounds_study_xy: [0.60,-1.35,2.80,1.35]
+  center_xy: [1.70,0.0]
+  center_z: '1.00 + 0.45*sin(tilt_rad)'
+  tilt_deg: [0,90]
+  panel_outer_margin: 0.05
+  back_depth: 0.08
+  post_centers_xy: [[1.70,-1.20],[1.70,1.20]]
+  post_cross_section_xy: [0.20,0.14]
+  post_bottom_z: 0.12
+  foot_size_xyz: [0.50,0.26,0.12]
+  tool_pod_box: [[0.77,-1.32,0.12],[1.42,-1.07,0.55]]
+  notepad_pod_box: [[0.77,1.07,0.12],[1.12,1.32,0.55]]
+  trunnion_extensions_clamps_actuators: unresolved_not_screened
+wig:
+  mount: elbow housing upper-arm-side local frame
+  local_z_plate: [0.13,0.155]
+  candidate_plate_width: 0.16
+  envelope_width: 0.36
+  envelope_height: 0.22
+  envelope_center_local_z: 0.265
+  status: unscreened_concept
+screen:
+  grid: [11,11]
+  tilts_deg: [0,15,30,45,60,75,90]
+  stations_m: [0,-0.25,0.25,-0.5,0.5,-0.8,0.8,-1.1,1.1,-1.3,1.3]
+  contact_and_approach_m: [0,0.10]
+  inherited_pdr003_limits: true
+  extra_clearance_m: 0.01
+  raised_pods_result: {poses_pass: 3367, poses_total: 3388, strokes_pass: 62, strokes_total: 70}
+  lowered_pods_result: {poses_pass: 3388, poses_total: 3388, strokes_pass: 70, strokes_total: 70}
+  limitations: [discrete samples, simplified envelopes, no full self collision, no pedestal transition clearance, no clamps or trunnions, no wig, no actual dynamics, no rail transit, no auxiliary station interactions, no dense 5-degree rerun]
