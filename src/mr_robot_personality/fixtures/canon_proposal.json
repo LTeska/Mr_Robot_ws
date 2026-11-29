@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "canon_proposal",
+  "proposal_id": "mock-completion",
+  "character_id": "mr_robot",
+  "expected_revision": 1,
+  "statement": "Completed the synthetic test drawing.",
+  "provenance": "screen_history",
+  "source_ref": "mock-art-done",
+  "approval_state": "draft"
+}
