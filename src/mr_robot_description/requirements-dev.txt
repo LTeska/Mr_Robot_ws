@@ -1,0 +1,5 @@
+# Approved direct pins for the separate mechanical environment (MECH-DEP-001).
+# Do not install into the shared foundation environment.
+PyYAML==6.0.3
+pytest==9.0.2
+ruff==0.11.13
