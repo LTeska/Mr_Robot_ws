@@ -1,0 +1,48 @@
+{
+  "ICD-001": [
+    "frame_sample"
+  ],
+  "ICD-002": [
+    "robot_command",
+    "command_status",
+    "robot_telemetry"
+  ],
+  "ICD-003": [
+    "art_plan"
+  ],
+  "ICD-004": [
+    "tool_definition",
+    "tool_state"
+  ],
+  "ICD-005": [
+    "contact_sample",
+    "deposition_event",
+    "surface_checkpoint"
+  ],
+  "ICD-006": [
+    "studio_manifest",
+    "junction_state"
+  ],
+  "ICD-007": [
+    "personality_event"
+  ],
+  "ICD-008": [
+    "episode_manifest",
+    "stage_state"
+  ],
+  "ICD-009": [
+    "execution_manifest",
+    "discontinuity"
+  ],
+  "ICD-010": [
+    "edit_plan",
+    "render_job"
+  ],
+  "ICD-011": [
+    "character_state",
+    "canon_proposal"
+  ],
+  "ICD-012": [
+    "production_manifest"
+  ]
+}

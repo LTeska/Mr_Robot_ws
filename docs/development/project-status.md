@@ -1,14 +1,14 @@
 # Project status and work allocation
 
-As of 2026-11-28 | PDR-007 revision 0.7.0
+As of 2026-11-28 | DOC-003 revision 0.8.0
 
 | Area | Status |
 |---|---|
 | Initial architecture | All 12 ADRs accepted in discussion, including 006B and 012A |
-| Documentation | Original docs committed at 316e9c5 on initial-design; incremental DOC-001/002 for review |
+| Documentation | Original docs committed at 316e9c5 on initial-design; DOC-001/002 accepted in discussion; DOC-003 patch based on their resulting tree (live commit hashes unverified) |
 | Platform Setup | Separate workstream; no validated completion report available in Master Architecture |
 | Mechanical and studio design | PDR-001–005 candidate geometry and discrete proxy screening; PDR-006 consolidated candidate and dynamics seed; PDR-007 static checks and proposed verification thresholds; CDR pending |
-| Shared ICDs | 12 draft contracts; schema tests and approval pending |
+| Shared ICDs | 12 contract candidates, 22 record types; reference tests passed; CDR approval pending |
 | Application implementation | Not authorized by this baseline |
 | Integration/production | Not started/verified |
 
@@ -37,11 +37,13 @@ Role IDs and file ownership are provisional until handoff. Chats do not automati
 
 ## Open items and immediate sequence
 
-1. Owner reviews/applies DOC-001 and DOC-002 patches; agree baseline revision. Establish root scaffold and ignore policy separately.
+1. Owner applies DOC-003 after DOC-001 and DOC-002; verify baseline revision. Establish root scaffold and ignore policy separately.
 2. Collect Platform Setup report and confirm compatibility; no live results assumed.
 3. Review consolidated mechanical candidate and revised scope. Complete missing drawing details and quantitative collision/dynamic/interaction validation; approve geometry.
-4. Freeze relevant ICDs, schemas, test fixtures and measurable acceptance thresholds; review CDR.
+4. Review DOC-003 contracts and fixtures, approve or amend trial thresholds; review CDR.
 5. Authorize dependent chats with assigned paths, branch/worktree, baseline revision, acceptance criteria and handoffs. Geometry-independent work may be approved earlier if its contracts suffice.
 6. Integrate and verify; human reviews before release.
 
-Prior effort ranges were planning estimates only; schedule and budget must be re-estimated after design and benchmarks. Open blockers: no detailed CAD, continuous collision/transition and contact dynamics not validated; ICDs not frozen; platform report not received. No files on BART were modified by this documentation preparation.
+Prior effort ranges were planning estimates only; schedule and budget must be re-estimated after design and benchmarks. Open blockers: continuous collision/transition and contact dynamics not validated; ICD approval pending; platform report not received. No files on BART were modified by this documentation preparation.
+
+Scope clarification: virtual simulation and animation only; no actual robot build, manufacturing CAD, physical actuator sizing or certification. Detailed virtual collision geometry and runtime verification remain required.

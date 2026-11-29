@@ -1,10 +1,10 @@
 # System requirements specification
 
-Revision 0.6.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Numerical tolerances remain TBD until design review.
+Revision 0.8.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Numerical tolerances remain TBD until design review.
 
 | ID | Scope | Requirement | Source | Verification |
 |---|---|---|---|---|
-| SYS-001 | RULE | System shall be simulation-first, using human-directed creative objectives and human publication approval. | 003,005,008 | Inspection + workflow test |
+| SYS-001 | RULE | System shall be simulation/animation-only (no physical manufacture or hardware deployment), using human-directed creative objectives and human publication approval. | 003,005,008 | Inspection + workflow test |
 | SYS-002 | RULE | Code and artwork shall have documented authorized commercial provenance. | 002,011 | Asset audit |
 | SYS-003 | V1 | Approved platform shall be installed and validated on BART, preserving academic environment during transition. | 001 | Setup report |
 | SYS-004 | RULE | System shall separate simulation, art state, rendering and final media. | 003,010 | Architecture + replay test |
@@ -42,6 +42,7 @@ Revision 0.6.0 | Derived from approved ADRs; requirement IDs and verification me
 | ORC-002 | V1 | Validate configuration/assets, persist stage outputs, recover or restart from valid checkpoints; do not repeat successful upstream stages unnecessarily. | 009 | Fault injection |
 | ORC-003 | EXT | Support future graphical control center and AI-assisted scripting. | 009 | Interface review |
 | INT-001 | RULE | Version shared interfaces and use SI/right-handed coordinates; isolate implementation dependencies. | 010 | Contract tests + review |
+| SYS-005 | RULE | Mechanical abstraction shall target stable, believable virtual behavior and genuine contact-driven artwork; no manufacturing or physical certification deliverables. | 002,003,006B | Design review + simulation tests |
 | INT-002 | RULE | Mechanical design shall have one parametric authority for simulation and visual geometry. | 002,010 | Cross-model validation |
 | DEV-001 | RULE | Branch/worktree ownership, tests, code style, dependency pins, logs, provenance and review shall follow development standards. | 011 | Repository audit |
 | DEV-002 | RULE | Approve schematic and interface baselines before geometry-dependent implementation. | 012 | CDR evidence |

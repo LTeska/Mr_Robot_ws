@@ -47,3 +47,7 @@ All schematics require revision, scale or explicit not-to-scale label, dimension
 - Evidence: sample coverage by orientation, tool pose constraints, worst-case joint margins/conditioning, collision and path test results, rail travel/transition test, geometry agreement. Report assumptions and untested regions. Simulation accuracy is not proof of real-world manufacturability.
 
 Trial numeric thresholds are proposed in PDR-007; review before freezing and validate during implementation. No geometry-dependent work is authorized by this plan alone.
+
+## DOC-003 simulation-only scope clarification
+
+The owner confirmed the robot will not be physically built. Assembly schematics define virtual envelopes and interfaces, not manufacture. Real-world actuator selection, strength/fatigue calculations, electrical design, machining tolerances and certification are not deliverables. Use plausible virtual constraints, approximate inertia, and reliable simulation contact. Runtime verification remains mandatory for the actual virtual system.

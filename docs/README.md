@@ -1,8 +1,8 @@
 # Mr. Robot — engineering documentation
 
-**Baseline:** PDR-007 / revision 0.7.0 · 2026-11-28
+**Baseline:** DOC-003 / revision 0.8.0 · 2026-11-28
 
-**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture and PDR-001–007 with current candidate geometry for owner review, not a validated design or a production release. The project is a simulation-first robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
+**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture and PDR-001–007 with current candidate geometry for owner review, not a validated design or a production release. The project is a simulation-and-animation-only robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
 
 ## Reading order
 
@@ -11,7 +11,7 @@
 | [Architecture decisions](decisions/ADR-register.md) | Approved direction, rationale and open implementation choices |
 | [System architecture](architecture/system-architecture.md) | Subsystem boundaries, authorities and data flow |
 | [System requirements](requirements/system-requirements.md) | Traceable, testable system obligations |
-| [Interface baseline](interfaces/interface-baseline.md) | Initial common conventions and ICD worklist |
+| [Interface baseline](interfaces/interface-baseline.md) | Candidate interchange schema, rules, fixtures and ICDs |
 | [Character Bible](character/character-bible.md) | Identity, language, behavior and canon |
 | [Product roadmap](development/product-roadmap.md) | V1.0 scope, later capabilities and content strategy |
 | [Development standards](development/development-standards.md) | Git, quality, ownership and handoff rules |
@@ -29,6 +29,6 @@
 - **V1** = required for initial release; **EXT** = architecture must accommodate the capability, implementation deferred; **RULE** = applies whenever relevant; **TBD** = not yet decided or validated.
 - No preliminary sketch, example API, provisional dimension, estimate or proposed file format constitutes a validated engineering specification.
 - Resolve contradictions through Master Architecture before implementing; never silently reinterpret a shared contract. Keep approved documents in Git; chats are not authoritative after incorporation.
-- This package contains documents only. It does not alter application code, dependencies, Git history, or the original academic project.
+- This package contains documents and reference validation fixtures/scripts only. It does not alter application code, dependencies, Git history, or the original academic project.
 
 Current scope supersedes archived notes: notepad removed, straight V1 rail sufficient, future branched perimeter network and corner chair docking. Refer to current PDR-007 and ADR register first.

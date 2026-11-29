@@ -1,6 +1,6 @@
 # Architecture decision register
 
-Revision 0.6.0 | 2026-11-28 | Owner: Master Architecture
+Revision 0.8.0 | 2026-11-28 | Owner: Master Architecture
 
 All twelve primary ADRs were accepted in the architecture discussion. The subdecisions below are recorded under their parent ADRs. Approval is of the stated direction, not of unvalidated details.
 
@@ -17,6 +17,8 @@ All twelve primary ADRs were accepted in the architecture discussion. The subdec
 **Rationale:** Artistic versatility and an expressive, commercially distinguishable character; avoids dependence on commercial robot graphics and teammate-authored designs. Rail doubles as studio mobility.
 
 **Open:** Six rotary joints plus independent carriage mobility is the candidate, not frozen geometry. V1 is a straight translation; future mobility is a graph of path-constrained segments, not a single global prismatic joint. Optimize link lengths, joint axes/limits, rail length, base height, workstation offsets and tool orientation. Validate continuous strokes, reach, collision and clearance. Indexed travel with tool lifted is the initial strategy; coordinated rail motion is an extension unless needed to meet V1 coverage/continuity. No physical manufacture or certification required.
+
+**Owner clarification (DOC-003):** Simulation and animation only; no real robot will be constructed. Manufacturing CAD, actual actuator/gearbox sizing, electrical wiring, structural fatigue/stress analysis and hardware safety certification are outside scope. Use equivalent virtual geometry, inertia, constraints and contact models where they improve credible motion, stability or authentic artwork. Do not weaken software correctness, collision validation or recorded-contact requirements.
 
 ## ADR-003 — Separate simulation and rendering | Accepted
 **Decision:** Gazebo executes mechanical interactions; record actual joint/object poses, tool contact, events and material state/deposition via authoritative simulation and material subsystems. Blender replays records for presentation, not motion or artwork correction; FFmpeg handles post-production. Renderer-independent records allow rerendering without resimulation.

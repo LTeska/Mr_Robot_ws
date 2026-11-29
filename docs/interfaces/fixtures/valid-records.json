@@ -1,0 +1,666 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "kind": "frame_sample",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "geometry_revision": "E-ratio",
+    "transform": {
+      "frame_id": "world",
+      "child_frame_id": "tool_tip",
+      "translation_m": [
+        0,
+        0,
+        1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "robot_command",
+    "episode_id": "EP-test",
+    "command_id": "cmd1",
+    "geometry_revision": "E-ratio",
+    "operation": "travel_to",
+    "parameters": {
+      "station_id": "artwork"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "command_status",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "command_id": "cmd1",
+    "status": "accepted",
+    "progress": 0
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "robot_telemetry",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "geometry_revision": "E-ratio",
+    "joints": [
+      {
+        "name": "J1",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      },
+      {
+        "name": "J2",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      },
+      {
+        "name": "J3",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      },
+      {
+        "name": "J4",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      },
+      {
+        "name": "J5",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      },
+      {
+        "name": "J6",
+        "kind": "revolute",
+        "position": 0,
+        "velocity": 0
+      }
+    ],
+    "carriage": {
+      "segment_id": "v1_straight",
+      "coordinate_m": 0,
+      "direction": "stationary"
+    },
+    "base_pose": {
+      "frame_id": "world",
+      "child_frame_id": "base_link",
+      "translation_m": [
+        0,
+        0,
+        1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "actual_tcp_pose": {
+      "frame_id": "world",
+      "child_frame_id": "tool_tip",
+      "translation_m": [
+        0,
+        0,
+        1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "tool_id": "pen",
+    "faults": []
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "art_plan",
+    "episode_id": "EP-test",
+    "plan_id": "plan1",
+    "source": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "planner_version": "contour-v1",
+    "autonomy_level": 1,
+    "canvas": {
+      "canvas_id": "canvas",
+      "width_m": 0.4,
+      "height_m": 0.3
+    },
+    "medium_id": "black_ink",
+    "image_mapping": {
+      "pixel_width": 400,
+      "pixel_height": 300,
+      "pixel_center_to_uv": [
+        0.001,
+        0,
+        -0.1995,
+        0,
+        -0.001,
+        0.1495
+      ]
+    },
+    "strokes": [
+      {
+        "stroke_id": "s1",
+        "tool_id": "pen",
+        "points": [
+          {
+            "u_m": 0,
+            "v_m": 0
+          },
+          {
+            "u_m": 0.1,
+            "v_m": 0.1
+          }
+        ],
+        "speed_m_s": 0.05,
+        "orientation_policy": "surface_normal"
+      }
+    ],
+    "source_kind": "raster"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "tool_definition",
+    "tool_id": "pen",
+    "revision": "pen-v1",
+    "compatible_mount_id": "mr01",
+    "nominal_mount_tcp": {
+      "frame_id": "tool_mount",
+      "child_frame_id": "tool_tip",
+      "translation_m": [
+        0.22,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "geometry": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "mass_kg": 1,
+    "com_m": [
+      0.1,
+      0,
+      0
+    ],
+    "inertia_kg_m2": [
+      0.01,
+      0,
+      0,
+      0,
+      0.02,
+      0,
+      0,
+      0,
+      0.02
+    ],
+    "active_joint_defs": [
+      {
+        "name": "pen_compliance",
+        "kind": "prismatic",
+        "lower": 0,
+        "upper": 0.006,
+        "velocity_limit": 0.1
+      }
+    ],
+    "supported_operations": [
+      "draw"
+    ],
+    "medium_ids": [
+      "black_ink"
+    ],
+    "force_band_N": [
+      0.2,
+      1
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "tool_state",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "tool_id": "pen",
+    "tool_revision": "pen-v1",
+    "lock_state": "locked",
+    "calibration_valid": true,
+    "calibration_revision": "cal1",
+    "actual_mount_tcp": {
+      "frame_id": "tool_mount",
+      "child_frame_id": "tool_tip",
+      "translation_m": [
+        0.217,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "joints": [],
+    "axial_deflection_m": 0.003
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "contact_sample",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "surface_id": "canvas",
+    "tool_id": "pen",
+    "contact_id": "c1",
+    "phase": "begin",
+    "intended_contact": true,
+    "measured_contact": true,
+    "contact_valid": true,
+    "actual_tcp_pose": {
+      "frame_id": "world",
+      "child_frame_id": "tool_tip",
+      "translation_m": [
+        0,
+        0,
+        1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "contact_uv_m": [
+      0,
+      0
+    ],
+    "normal_world": [
+      0,
+      0,
+      1
+    ],
+    "force_N": 0.6
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "deposition_event",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "event_id": "mark1",
+    "surface_id": "canvas",
+    "contact_id": "c1",
+    "material_id": "black_ink",
+    "model_version": "ink-v1",
+    "source_sequences": [
+      0
+    ],
+    "path_uv_m": [
+      [
+        0,
+        0
+      ]
+    ],
+    "width_m": 0.001,
+    "rgba": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "surface_checkpoint",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "surface_id": "canvas",
+    "last_event_sequence": 0,
+    "state": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "model_version": "ink-v1",
+    "width_m": 0.4,
+    "height_m": 0.3
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "studio_manifest",
+    "studio_id": "studio",
+    "revision": "D",
+    "geometry": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "stations": [
+      {
+        "station_id": "artwork",
+        "frame_id": "canvas",
+        "allowed_rail_m": [
+          -1.3,
+          1.3
+        ],
+        "permitted_operations": [
+          "execute_stroke"
+        ],
+        "approach_pose_id": "approach",
+        "departure_pose_id": "retract"
+      }
+    ],
+    "rail_segments": [
+      {
+        "segment_id": "v1_straight",
+        "geometry_type": "straight",
+        "length_m": 2.6,
+        "pose_function_ref": "signed_study_y",
+        "start_node": "left",
+        "end_node": "right"
+      }
+    ],
+    "junctions": [],
+    "camera_ids": [
+      "wide"
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "junction_state",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "junction_id": "J1",
+    "route": [
+      "main",
+      "host"
+    ],
+    "aligned": true,
+    "locked": true,
+    "occupied": false
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "personality_event",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "event_id": "say1",
+    "event_type": "dialogue",
+    "source_type": "script",
+    "source_ref": "intro",
+    "text": "Have acquired pen.",
+    "language": "en",
+    "approval_state": "approved"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "episode_manifest",
+    "episode_id": "EP-test",
+    "episode_type": "studio_upgrade",
+    "mode": "scripted",
+    "objectives": [
+      "Introduce tool storage"
+    ],
+    "studio_revision": "D",
+    "robot_revision": "E-ratio",
+    "assets": [],
+    "character_profile": "default",
+    "production_profile": "production",
+    "overrides": []
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "stage_state",
+    "episode_id": "EP-test",
+    "stage": "render",
+    "attempt_id": "a1",
+    "status": "failed",
+    "input_hashes": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "outputs": [],
+    "diagnostic": {
+      "code": "IO_ERROR",
+      "message": "Interrupted render"
+    },
+    "worker_revision": "fixture-worker"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "execution_manifest",
+    "record_id": "rec1",
+    "episode_id": "EP-test",
+    "geometry_revision": "E-ratio",
+    "geometry_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "asset_hashes": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "tool_revision": "pen-v1",
+    "clock_epoch": "episode_zero",
+    "duration_ns": 2000000000,
+    "streams": [
+      {
+        "stream_id": "telemetry",
+        "record_kind": "robot_telemetry",
+        "artifact": {
+          "path": "fixture/data.json",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        },
+        "sample_count": 2,
+        "first_ns": 0,
+        "last_ns": 2000000000,
+        "interpolation": "linear_slerp",
+        "gaps": []
+      }
+    ],
+    "completeness_state": "complete"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "discontinuity",
+    "episode_id": "EP-test",
+    "timestamp_ns": 100000000,
+    "sequence": 0,
+    "stream_id": "telemetry",
+    "reason": "gap",
+    "end_ns": 200000000
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "edit_plan",
+    "episode_id": "EP-test",
+    "edl_id": "edit1",
+    "record_id": "rec1",
+    "record_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "output_profile": "production",
+    "fps": {
+      "numerator": 30,
+      "denominator": 1
+    },
+    "clips": [
+      {
+        "clip_id": "cl1",
+        "source_start_ns": 0,
+        "source_end_ns": 2000000000,
+        "media_start_frame": 0,
+        "frame_count": 30,
+        "camera_id": "wide",
+        "transition": "cut"
+      }
+    ],
+    "captions": [
+      {
+        "event_id": "say1",
+        "start_frame": 0,
+        "end_frame": 30,
+        "text": "Have acquired pen.",
+        "language": "en"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "render_job",
+    "episode_id": "EP-test",
+    "job_id": "job1",
+    "record_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "edl_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "geometry_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "settings": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "frame_indices": [
+      0,
+      1
+    ],
+    "output_directory": "frames/job1",
+    "renderer_version": "fixture-renderer"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "character_state",
+    "character_id": "mr_robot",
+    "state_revision": 1,
+    "character_bible_revision": "v1",
+    "capabilities": [
+      "black_ink"
+    ],
+    "inventory": [
+      "pen"
+    ],
+    "memories": [
+      {
+        "memory_id": "m1",
+        "statement": "Have acquired pen.",
+        "provenance": "fiction",
+        "approval_state": "approved",
+        "revision": 1
+      }
+    ],
+    "preferences": []
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "canon_proposal",
+    "proposal_id": "cp1",
+    "character_id": "mr_robot",
+    "expected_revision": 1,
+    "statement": "Prefer ink.",
+    "provenance": "fiction",
+    "source_ref": "script1",
+    "approval_state": "draft"
+  },
+  {
+    "schema_version": "1.0.0",
+    "kind": "production_manifest",
+    "episode_id": "EP-test",
+    "export_id": "out1",
+    "revision": 1,
+    "record_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "edl_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "artwork_status": "not_applicable",
+    "artifacts": [
+      {
+        "artifact_type": "full_video",
+        "artifact": {
+          "path": "exports/full_video",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        },
+        "media": {
+          "width": 1920,
+          "height": 1080,
+          "fps": {
+            "numerator": 30,
+            "denominator": 1
+          },
+          "codec": "h264",
+          "duration_ns": 1000000000,
+          "audio_tracks": 0
+        }
+      },
+      {
+        "artifact_type": "short",
+        "artifact": {
+          "path": "exports/short",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        },
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": {
+            "numerator": 30,
+            "denominator": 1
+          },
+          "codec": "h264",
+          "duration_ns": 1000000000,
+          "audio_tracks": 0
+        }
+      },
+      {
+        "artifact_type": "thumbnail",
+        "artifact": {
+          "path": "exports/thumbnail",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        }
+      },
+      {
+        "artifact_type": "captions",
+        "artifact": {
+          "path": "exports/captions",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        }
+      },
+      {
+        "artifact_type": "metadata",
+        "artifact": {
+          "path": "exports/metadata",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 10
+        }
+      }
+    ],
+    "rights_audit": {
+      "path": "fixture/data.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 10
+    },
+    "qa_status": "passed",
+    "review_state": "pending"
+  }
+]
