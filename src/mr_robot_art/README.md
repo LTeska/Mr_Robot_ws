@@ -99,3 +99,36 @@ fixture adaptation is not publishable provenance. Full source decoding, real
 artifact hashes, controlled canvas selection, tool/medium compatibility and
 complete art_plan generation remain future ART-01 work. No new dependencies,
 no historical academic code, no actual ink or simulator calls.
+
+## ART-01D — Basic geometric lettering
+
+Preceding owner-verified commit: `55c139fb83ab971d3d618dad09091856f2c8deb5`
+(ART-01C). BART evidence: 146 art tests, 60 foundation tests, 48 contract checks,
+Ruff and clean worktree after commit.
+
+`plan_lettering(text, canvas_width_m, canvas_height_m)` returns immutable
+`LetteringStrokes` (active dimensions, ordered canvas-local paths, and version
+`geometric-lettering-0.1.0`). It uses original 4 x 6 integer-cell polylines,
+with character advance 6 and line advance 9. Supported repertoire is A–Z,
+0–9, `. , ! ? - : '` plus ASCII space and LF. Each line is centered within
+its nominal width and the whole text block fits uniformly into the explicit
+canvas dimensions. For longest line length N and L lines, the nominal block
+is (6N-2) x (9L-3). Explicit whitespace consumes layout area, including blank
+lines and leading/trailing spaces; no automatic wrapping, normalization,
+rotation, clipping or case conversion. Y is inverted into canvas-local +v.
+The centered fit uses exact rational dimension ratios and rounds coordinates
+once to floats. Distinct logical vertices may not collapse to one coordinate;
+shared glyph junctions and closed paths are intentionally allowed. All strokes
+are ordered by line, character and glyph path; lift between paths. Punctuation
+marks use short intentional line segments, not point-only marks.
+
+Blank, malformed, unsupported, nonfinite, numerically collapsed, or oversized
+text/dimensions are INVALID_INPUT. Local text limits: 4096 characters including
+whitespace and 128 lines; these are implementation limits, not ICD limits.
+Malformed internal glyph geometry is INTERNAL. No external fonts, dependencies,
+source publication or simulated motion. Fit is a nominal cell-box fit, not
+optical centering, typographic kerning or a minimum executable glyph size.
+Lettering does not use a raster affine; ICD-003 permits `source_kind=lettering`
+without `image_mapping`. The mock interchange test uses the reference fixture's
+placeholder artifact identity; real artifact provenance and tool/geometry
+compatibility are still required for ART-01E. Reproduce with the commands above.
