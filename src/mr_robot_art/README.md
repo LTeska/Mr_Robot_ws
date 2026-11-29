@@ -52,3 +52,50 @@ cases passed, 60 foundation tests passed, 22 positive + 21 negative + 5
 cross-record/arithmetic checks passed; documentation manifest 146/146 verified.
 Ruff unavailable in sandbox; owner must run approved Ruff and all tests on BART.
 This increment does not close ART-01 or any V1 release gate.
+
+## ART-01C — Binary raster contour planning
+
+Preceding owner-verified commit: `75a7aa153b467f3e03332ae4b51d3b34dc7bec89`
+(ART-01B). BART evidence: 77 art tests, 60 foundation tests, 48 contract checks,
+Ruff and clean worktree after commit.
+
+`plan_binary_contours(rows, canvas_width_m, canvas_height_m)` accepts a nonempty
+rectangular tuple/list of strings (`1` foreground, `0` background; top row first).
+The immutable `RasterContours` result contains the mapper, version
+`binary-contour-0.1.0`, and ordered closed paths of `(u_m, v_m)` points.
+Each path is one intended contact stroke; transitions between paths require a
+lift by downstream execution. This is not a complete interchange record.
+
+The algorithm traces the 0.5 isovalue by marching squares with zero-valued
+virtual exterior samples. Diagonal foreground samples remain disconnected at
+ambiguous cells (four-connected foreground). Every crossing is represented on
+an exact doubled-integer grid, each cycle starts at its smallest (row, column)
+vertex, and its first neighbor is the lexicographically smaller choice. Cycles
+are sorted by their start, not by estimated travel time. No winding/fill meaning
+is assigned. Half-integer contour vertices are not pixel centers: the same
+ideal centered uniform affine is evaluated with exact rational dimension ratios
+and rounded once to float, avoiding boundary overshoot due to cancellation in
+rounded coefficients. The exported pixel-center coefficients remain unchanged;
+re-evaluation of those rounded coefficients at a contour vertex can differ by
+floating-point roundoff. This is a numerical implementation choice, not a new
+contract tolerance. No clipping or invented offsets are applied.
+
+Blank, malformed, oversized (>262144 pixels), or numerically collapsed rasters
+are rejected with INVALID_INPUT. An inconsistent contour graph is INTERNAL.
+An isolated foreground pixel gives a four-segment diamond outline, not a dot
+or point-only mark; no pressure effects are implied. The contour planner does
+not support arbitrary open vector paths, grayscale, anti-aliasing, image file
+decoding, fill, thinning, smoothing, simplification or lettering. Small-scale
+contours may be infeasible for the simulated robot; no claim of feasibility is
+made. No stroke is split to make it feasible. The size cap and topology rules
+are versioned local planner policies, not architecture or mechanical limits.
+
+Reproduce with the same commands above. Tests cover known contours, holes,
+orientation, disjoint cycles, diagonal ambiguity, all approved canvas format
+fixtures, malformed input, numeric collapse, fault injection, a mock interchange
+record and deterministic serialization across Python processes. One exhaustive
+test checks the crossing oracle on all 511 nonblank 3x3 rasters. The reference
+fixture adaptation is not publishable provenance. Full source decoding, real
+artifact hashes, controlled canvas selection, tool/medium compatibility and
+complete art_plan generation remain future ART-01 work. No new dependencies,
+no historical academic code, no actual ink or simulator calls.
