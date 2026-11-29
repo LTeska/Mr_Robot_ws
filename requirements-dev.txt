@@ -1,0 +1,6 @@
+# Proposed direct pins; Role 01 must approve installation on BART.
+# Transitive versions are not yet locked for the target platform.
+jsonschema==4.26.0
+pytest==9.0.2
+ruff==0.11.13
+setuptools==82.0.1

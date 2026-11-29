@@ -1,0 +1,30 @@
+# Local build and developer environments
+/build/
+/install/
+/log/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+/dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated episode data (retain small source configurations and fixtures)
+/output/
+/outputs/
+/renders/
+/episodes/*/generated/
+/episodes/*/recordings/
+/episodes/*/renders/
+/episodes/*/exports/
