@@ -1,25 +1,21 @@
 # Project status and work allocation
 
-DOC-004 / revision 0.9.0 | 2026-11-28
+DOC-005 / revision 1.0.0 | 2026-11-29 | Master Architecture
 
 | Area | Status |
 |---|---|
-| Architecture | All 12 ADRs accepted, including 006B and 012A; simulation/animation only |
-| Documentation | Supplied snapshot 316e9c5; DOC-001–003 reconstructed and verified; live commit hashes not known; DOC-004 prepared for owner acceptance |
-| Mechanical design | Preferred geometry and trial criteria identified for controlled implementation; no complete runtime validation |
-| Interfaces | 12 ICDs, 22 record types, reference tests pass in documentation environment; controlled on owner CDR acceptance |
-| Platform | Setup report outstanding; owner reports jsonschema unavailable locally |
-| CDR | [CDR-001](CDR-001.md) ready for owner acceptance; permits implementation, not public production |
-| Application implementation | Not started in reconstructed docs baseline; role 11 foundation is first authorized task after acceptance |
-| IRR/TRR/PRR | Pending actual implementation and verification |
-
-BART reported i9-10900KF, RTX 2080 Ti 11 GB, 64 GB RAM. Target Ubuntu 26.04 LTS, ROS 2 Lyrical, Gazebo Jetty, Blender NVIDIA acceleration, FFmpeg, Git, Python/C++; role 01 verifies actual versions, GPU and storage. Preserve old course environment; no unapproved disk or OS changes. No source copied from academic project. Git root `~/Mr_Robot_ws`.
+| Architecture and CDR | DOC-001–004 committed; CDR-001 accepted for implementation at `d4adf4793fc6e64bcb22f74cd9ec4c7a45c82485` |
+| Mechanical design | Controlled simulation geometry and trial targets; runtime validation pending |
+| Interfaces | 12 ICDs / interchange 1.0.0; foundation validator and reference checks verified |
+| Platform | [PLATFORM-001](reports/PLATFORM-001.md) accepted; no initial blocker |
+| Foundation | [FND-01/FND-02](reports/FND-01-FND-02.md) accepted and closed; 60 pytest and 48 reference checks pass on BART |
+| Common baseline | `develop` local/remote verified at `7d725d74d1dedeac46f57f6552156b0c6f7023bb` before DOC-005 |
+| Wave A | 02/04/07 authorized after DOC-005 commit, checks and push; worktrees not yet confirmed |
+| Waves B/C | Not yet authorized; 03/05/06 then 08/09/10 subject to review |
+| IRR/TRR/PRR | Pending; formal V1 acceptance 0/12 |
 
 ## Immediate actions
 
-1. Owner applies DOC-004 after DOC-001–003 and commits accepted baseline; verify checksums and report actual commit/branch. `jsonschema` missing locally is not waived; role 11 addresses isolated dependencies and reruns tests.
-2. Continue role 01 independently; open role 11 foundation chat with its [prompt](role-prompts.md). Review/merge foundation before other worktrees branch from it.
-3. Follow [allocation](work-allocation.md) and [role prompts](role-prompts.md) to start work in dependency order, initially mocks/pure logic where possible; no unvalidated environment execution.
-4. Submit role handoffs and change requests to Master; perform IRR, TRR and PRR in sequence.
+Apply DOC-005 on develop, run manifest and foundation tests, verify clean state and push. Record actual resulting commit, create Wave A worktrees from it, start separate chats with complete prompts and actual baseline. See [Wave A handoff](wave-a-handoff.md). Role 01 dormant; Role 11 foundation complete, later integration gated. Master controls documentation and changes. No submodules. No actual product simulator validation yet.
 
-No runtime validation claimed. Open blockers: detailed virtual model/collision and continuous transitions, dynamic contact/trajectory tracking, camera visibility and renderer benchmarks, execution recording and end-to-end recovery. No physical manufacturing tasks. All future rail branches, host chair, switches, automatic exchange, voice, LLM and advanced media deferred. No notepad requirement. All development estimates are preliminary, not commitments.
+Preserve coursework OS and other drives. No production capacity or upgrade conclusion until representative tests. Open engineering work: model/collision and continuous transitions, dynamic contact/tracking, camera visibility, rendering benchmarks, recording and end-to-end recovery. No physical manufacturing tasks. Future rail branches, chair, automatic exchange, voice, LLM and advanced media deferred; no notepad. See [platform baseline](platform-baseline.md), [allocation](work-allocation.md) and [CDR](CDR-001.md).

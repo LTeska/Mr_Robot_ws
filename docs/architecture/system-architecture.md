@@ -64,4 +64,4 @@ Record actual robot poses, tool contact and resulting surface changes on authori
 
 ## Storage and hardware
 
-BART: Intel i9-10900KF, RTX 2080 Ti 11 GB VRAM, 64 GB RAM (reported). Target platform under ADR-001, pending setup validation. Keep source and small design assets in Git; bulk simulation logs, frame sequences, caches and exports outside Git at configurable paths. Storage and concurrency budgets, including LLM vs Blender GPU usage, are TBD. Avoid simultaneous heavy GPU jobs until benchmarked.
+BART: Intel i9-10900KF, RTX 2080 Ti 11 GB VRAM, 64 GB RAM (reported). Reference platform under ADR-001 accepted in [PLATFORM-001](../development/platform-baseline.md); product-scale verification pending. Keep source and small design assets in Git; bulk simulation logs, frame sequences, caches and exports outside Git at configurable paths. Storage and concurrency budgets, including LLM vs Blender GPU usage, are TBD. Avoid simultaneous heavy GPU jobs until benchmarked.

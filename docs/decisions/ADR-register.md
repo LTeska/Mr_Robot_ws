@@ -9,7 +9,7 @@ All twelve primary ADRs were accepted in the architecture discussion. The subdec
 
 **Rationale:** Separate the new system from the existing course environment; use current target tooling and existing hardware.
 
-**Open:** Platform Setup must verify installation, versions, driver, compatibility, GPU rendering, storage and safe migration. Blender exact release and dependency pins are pending. No new hardware is assumed.
+**Disposition (DOC-005):** [PLATFORM-001](../development/platform-baseline.md) accepted for initial development; versions and direct development pins recorded. Production-scale benchmarks, storage and future dependency changes remain open. No new hardware assumed.
 
 ## ADR-002 — Original arm and studio rail | Accepted
 **Decision:** Create an original simulated articulated robotic arm mounted on a straight V1 working rail, with an expandable future curved/branched network and full perimeter workstation loop. Full one-sided coverage is required without the loop. Future gallery travel, chair-integrated corner docking and physically operated junction levers are supported. Automatic switching is proposed, not mandatory. Support a masterwork canvas of 2,000 × 1,500 mm and smaller canvases. Independently implement kinematics; original tool holder and exterior. A modular base and geometry-independent interfaces are the direction.
@@ -79,12 +79,12 @@ Use contact-driven geometric deposition for ink initially; approximate behaviora
 
 **Open:** ICDs, exact serialization, transport decisions, transforms, time semantics, compatibility and integration tests.
 
-## ADR-011 — Development standards | Accepted
-**Decision:** Git root at workspace, main integration branch, dedicated branches/worktrees, file ownership, controlled changes, tests, Markdown documentation, Ruff, public Python type hints, clang-format, structured logs, dependency/version provenance, secrets excluded, integration review before main merge.
+## ADR-011 — Development standards | Accepted as revised (DOC-005)
+**Decision:** Modular monorepo at workspace root; independently testable packages, no nested repositories or submodules initially. Preserve `initial-design` as CDR history, `develop` as shared reviewed integration branch, `main` for stable verified releases. Dedicated feature branches/worktrees, file ownership, controlled changes, tests, Markdown, Ruff, public Python type hints, clang-format, structured logs, dependency/version provenance, secrets excluded, owner-reviewed merges. Future package extraction requires explicit review and a real independent maintenance need. Bulk generated media stays outside Git; approved source assets may use Git LFS with a documented policy.
 
 **Rationale:** Avoid divergence across development chats and preserve reproducibility.
 
-**Open:** CI environment, dependency pins, actual ownership map and project scaffold.
+**Open:** CI and production asset retention policies, full runtime integration, transitive dependency locking as needed. Ownership and initial scaffold established; see [foundation acceptance](../development/reports/FND-01-FND-02.md).
 
 ## ADR-012 — Release scope and work allocation | Accepted as revised
 **Decision:** V1 original arm/rail, ink, basic art, multiple canvas sizes/orientations, working studio, wig, captions, automated cinematic media production, verification, manual publication. Host corner and chair explicitly deferred; dedicated host camera also deferred in accepted revised scope. Defer tool exchange, advanced media, LLM and other enhancements. Master plan reserves future space. Establish repository documentation, engineering schematics and mechanical/interface baseline before geometry-dependent implementation. Independent work may be authorized when contracts permit.

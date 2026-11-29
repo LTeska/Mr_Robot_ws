@@ -1,8 +1,8 @@
 # Mr. Robot — engineering documentation
 
-**Baseline:** DOC-004 / revision 0.9.0 · 2026-11-28
+**Baseline:** DOC-005 / revision 1.0.0 · 2026-11-29
 
-**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture and PDR-001–007 with controlled implementation inputs subject to owner acceptance of CDR-001, not a validated runtime design or a production release. The project is a simulation-and-animation-only robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
+**Status:** Architecture decisions approved in Master Architecture; documentation consolidates architecture and PDR-001–007 with controlled implementation inputs accepted in CDR-001; platform and foundation accepted, Wave A gated by DOC-005 commit and verification, not a validated runtime design or a production release. The project is a simulation-and-animation-only robotic artist and entertainment channel. The Git root is `~/Mr_Robot_ws`.
 
 ## Reading order
 
@@ -25,6 +25,10 @@
 | [Work allocation](development/work-allocation.md) | Branch ownership, dependencies and sequencing |
 | [Development role prompts](development/role-prompts.md) | Copy-paste instructions for each chat |
 | [Project status](development/project-status.md) | Current phase, blockers and next actions |
+| [Platform baseline](development/platform-baseline.md) | Approved reference environment and direct dependencies |
+| [PLATFORM-001](development/reports/PLATFORM-001.md) | Platform report summary and issue disposition |
+| [Foundation acceptance](development/reports/FND-01-FND-02.md) | FND-01/FND-02 evidence and approval |
+| [Wave A handoff](development/wave-a-handoff.md) | Current development authorization and commands |
 
 ## Authority and status
 
@@ -32,6 +36,6 @@
 - **V1** = required for initial release; **EXT** = architecture must accommodate the capability, implementation deferred; **RULE** = applies whenever relevant; **TBD** = not yet decided or validated.
 - CDR-001 identifies controlled implementation inputs upon owner acceptance; no preliminary sketch, example API or trial threshold constitutes runtime validation.
 - Resolve contradictions through Master Architecture before implementing; never silently reinterpret a shared contract. Keep approved documents in Git; chats are not authoritative after incorporation.
-- This package contains documents and reference validation fixtures/scripts only; the actual repository scaffold is the first assigned implementation milestone. It does not alter application code, dependencies, Git history, or the original academic project.
+- DOC-005 updates documentation only. Foundation application scaffold is committed separately; no application code, dependencies, schema, geometry or original academic project changes in DOC-005.
 
 Current scope supersedes archived notes: notepad removed, straight V1 rail sufficient, future branched perimeter network and corner chair docking. Refer to current PDR-007 and ADR register first.
