@@ -41,6 +41,7 @@ def generate_drafts(
 
     Observations must be supplied by a trusted adapter, not viewer text. A fault
     beat means a confirmed stopped fault; recovered means a confirmed clearance.
+    Overlapping faults are rejected; the adapter attests clearance of the sole fault.
     """
     validator.validate(state)
     require(state["kind"] == "character_state", "expected character state")
@@ -56,6 +57,7 @@ def generate_drafts(
         require(key in _TEMPLATES, "unsupported or untrusted beat", "UNSUPPORTED")
         text, emotion, gesture = _TEMPLATES[key]
         if obs.beat == "fault":
+            require(not fault_open, "overlapping unresolved fault", "CONFLICT")
             fault_open = True
         elif obs.beat == "recovered":
             require(fault_open, "recovery without recorded fault", "CONFLICT")

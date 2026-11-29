@@ -129,9 +129,14 @@ class CanonStore:
         return new
 
     def proposal(self, proposal_id: str) -> dict[str, Any]:
-        """Read staged or reviewed proposal for operator inspection."""
+        """Return the complete local review snapshot, not an interchange record.
+
+        Episode identity is explicit even when absent (None). Other provenance
+        fields are in the validated proposal. This snapshot is detached from storage.
+        """
         with self._transaction() as db:
-            return self._proposal(db, proposal_id)[0]
+            proposal, episode_id = self._proposal(db, proposal_id)
+            return {"proposal": proposal, "episode_id": episode_id}
 
     def _proposal(self, db: sqlite3.Connection, proposal_id: str) -> tuple[dict[str, Any], str | None]:
         row = db.execute("SELECT record, episode_id FROM proposals WHERE id=?",
@@ -142,19 +147,27 @@ class CanonStore:
         require(proposal["kind"] == "canon_proposal", "invalid stored proposal")
         return proposal, row[1]
 
-    def review(self, reviewed_draft: dict[str, Any], *, approve: bool) -> dict[str, Any]:
-        """Trusted operator reviews exact staged content; atomic compare-and-swap.
+    def review(self, reviewed_snapshot: dict[str, Any], *, approve: bool) -> dict[str, Any]:
+        """Trusted operator reviews the complete staged snapshot; atomic compare-and-swap.
 
         The caller is the operator boundary, not an authentication implementation.
         A rejection records the decision but does not change approved state.
         """
         require(type(approve) is bool, "explicit operator decision required")
+        require(isinstance(reviewed_snapshot, dict) and
+                set(reviewed_snapshot) == {"proposal", "episode_id"},
+                "complete review snapshot required")
+        reviewed_draft = reviewed_snapshot["proposal"]
+        reviewed_episode = reviewed_snapshot["episode_id"]
+        require(reviewed_episode is None or isinstance(reviewed_episode, str),
+                "invalid reviewed episode identity")
         self.validator.validate(reviewed_draft)
         require(reviewed_draft["kind"] == "canon_proposal", "expected canon proposal")
         with self._transaction() as db:
             proposal, episode_id = self._proposal(db, reviewed_draft["proposal_id"])
-            require(proposal["approval_state"] == "draft" and proposal == reviewed_draft,
-                    "review does not match pending draft", "CONFLICT")
+            require(proposal["approval_state"] == "draft" and proposal == reviewed_draft
+                    and episode_id == reviewed_episode,
+                    "review does not match pending draft and episode provenance", "CONFLICT")
             state = self._state(db)
             if approve:
                 self._check_revision(state, proposal)
