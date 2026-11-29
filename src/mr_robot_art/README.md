@@ -132,3 +132,42 @@ Lettering does not use a raster affine; ICD-003 permits `source_kind=lettering`
 without `image_mapping`. The mock interchange test uses the reference fixture's
 placeholder artifact identity; real artifact provenance and tool/geometry
 compatibility are still required for ART-01E. Reproduce with the commands above.
+
+## ART-01E — V1 plan assembly
+
+`build_art_plan` accepts an explicit repository `Validator`, artifact bundle root,
+`SourceApproval(path, sha256, bytes, source_kind, approved)`, episode/canvas IDs,
+canvas preset and orientation, expected geometry hash, a validated `tool_definition`,
+medium ID, positive nominal speed in m/s, and optional autonomy level (default 1).
+It returns a new `art_plan` dictionary validated with `validate_v1_request`.
+Use the shared `canonical_bytes` for persistence. No I/O writes or motion occur.
+
+Source approval is a trusted caller assertion tied to exact bytes and source kind;
+not a license check or authenticated credential. The caller must keep approval
+and license evidence separately and preserve the bundle source unchanged.
+Raster source format is ASCII rectangular 0/1 rows separated by LF, with optional
+single terminal LF; lettering is exact ASCII text including spaces/newlines.
+Neither format is a general-purpose image decoder. No silent text normalization.
+Size limits follow the underlying planners (including raster line separators).
+
+Canvas dimensions come from the exact DOC-005 geometry authority, not copied
+constants. The narrow preset-block reader is hash-gated and is NOT a general YAML
+parser. Changed geometry requires review and a new supported digest. Canvas ID
+is caller-assigned; active canvas identity and tilt remain runtime obligations.
+The tool definition must declare `draw` and the `black_ink` medium (fixture wire
+IDs, pending role 05 integration). The caller supplies the selected/preinstalled
+tool; this layer checks declared compatibility, not actual attachment/calibration,
+tool geometry artifact contents, motion feasibility or deposition. Nominal speed
+is supplied explicitly; no feasible speed is inferred or promised.
+
+Plan identity is SHA-256 of canonical JSON containing assembly version, geometry
+hash, tool definition and all output fields except plan_id; strokes are numbered
+in deterministic plan-local order. No seed is needed. The schema has no geometry
+hash or authorization field: preserve those inputs in the episode context.
+The record itself contains the exact source path, byte count and hash; consumers
+must revalidate the artifact before use. Repeated input produces identical bytes
+in the reference Python environment. Revisions are not silently substituted.
+
+Tests use original synthetic source bytes and the shared reference tool definition
+(mock, not a live tool; its geometry artifact is a placeholder). No new dependencies.
+ART-01F will provide persisted example bundles and handoff evidence.
