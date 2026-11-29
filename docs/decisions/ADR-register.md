@@ -95,3 +95,7 @@ Use contact-driven geometric deposition for ink initially; approximate behaviora
 Artistic plans may be aesthetically immature or suboptimal yet valid; all subsystems must execute their specified functions correctly. No deliberate bugs, invalid commands, hidden retouching, or artificial degradation. Preserve genuine outcomes, lessons and versioned artistic methods. Technical failures are diagnosed and fixed, not excused as character development.
 
 **Open:** Final release tolerances, design/verification evidence, actual task allocation and operator review. No zero-defect guarantee is implied; known release-blocking defects must be resolved.
+
+## DOC-004 implementation disposition
+
+DOC-004 disposition: [CDR-001](../development/CDR-001.md) establishes the controlled implementation geometry, ICD 1.0.0 and trial criteria on owner acceptance; [work allocation](../development/work-allocation.md) assigns file ownership. Earlier Open paragraphs describe design-stage issues; runtime verification and controlled revisions remain open, not a requirement to repeat theoretical design before development.

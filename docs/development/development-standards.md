@@ -1,6 +1,6 @@
 # Development standards and collaboration
 
-Revision 0.1.0 | Accepted principles; specific CI and branch names provisional.
+Revision 0.9.0 | Accepted principles; [work allocation](work-allocation.md) defines assigned ownership and foundation gate on CDR acceptance.
 
 ## Git and ownership
 
@@ -24,12 +24,12 @@ Mr_Robot_ws/
   tests/               # cross-subsystem tests and fixtures
 ```
 
-Exact package names and ownership TBD. Earlier proposed names include `mr_robot_interfaces`, `mr_robot_bringup`, `mr_robot_control`, `mr_robot_description`, `mr_robot_art`, `mr_robot_materials`, `mr_robot_studio`, `mr_robot_personality`, `mr_robot_production`; orchestration and tool boundaries will be assigned explicitly. Source paths are proposals, not created by this document set. Exclude build/install/log, virtual environments, caches, generated renders, bulk episode data and secrets from Git. Configure external bulk storage; do not assume NTFS drives are available. Record licenses and asset IDs.
+Exact initial package names and ownership are assigned in work-allocation.md. Earlier proposed names include `mr_robot_interfaces`, `mr_robot_bringup`, `mr_robot_control`, `mr_robot_description`, `mr_robot_art`, `mr_robot_materials`, `mr_robot_studio`, `mr_robot_personality`, `mr_robot_production`; orchestration and tool boundaries will be assigned explicitly. Source paths are proposals, not created by this document set. Exclude build/install/log, virtual environments, caches, generated renders, bulk episode data and secrets from Git. Configure external bulk storage; do not assume NTFS drives are available. Record licenses and asset IDs.
 
 ## Handoff checklist
 
-Every workstream report: baseline commit/branch, scope, changed paths, tests run with actual results, interface version, design assumptions, dependency changes, known limitations/blockers, reproduction instructions, requested decisions and next actions. Master Architecture owns accepted ADRs and contract changes; integration verifies compatibility before main merge. The repo is the source of truth after owner review. No parallel implementation is implicitly authorized by this document.
+Every workstream report: baseline commit/branch, scope, changed paths, tests run with actual results, interface version, design assumptions, dependency changes, known limitations/blockers, reproduction instructions, requested decisions and next actions. Master Architecture owns accepted ADRs and contract changes; integration verifies compatibility before main merge. The repo is the source of truth after owner review. Implementation is authorized only per CDR-001 and the work allocation after owner acceptance and foundation review.
 
 ## Documentation patch delivery
 
-Deliver large, reviewed documentation milestones as incremental binary-capable Git patches against the owner-provided commit or exact preceding patch tree. Include prerequisite order, suggested commit message and `git apply --check --index` verification. Preserve history and unrelated files; no blind ZIP replacement. DOC-001 updates architecture; DOC-002 adds preliminary mechanical evidence and linked draft ICDs; DOC-003 freezes approved interfaces; DOC-004 records CDR and explicit handoffs. A patch containing drafts does not approve them. Confirm applied baseline before further changes.
+Deliver large, reviewed documentation milestones as incremental binary-capable Git patches against the owner-provided commit or exact preceding patch tree. Include prerequisite order, suggested commit message and `git apply --check --index` verification. Preserve history and unrelated files; no blind ZIP replacement. DOC-001 updates architecture; DOC-002 adds preliminary mechanical evidence and linked draft ICDs; DOC-003 supplies interface contracts; DOC-004 records conditional CDR, controls implementation baselines and explicit handoffs. A patch containing drafts does not approve them. Confirm applied baseline before further changes.

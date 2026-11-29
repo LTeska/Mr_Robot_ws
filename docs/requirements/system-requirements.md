@@ -1,6 +1,6 @@
 # System requirements specification
 
-Revision 0.8.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Numerical tolerances remain TBD until design review.
+Revision 0.8.0 | Derived from approved ADRs; requirement IDs and verification methods proposed for review. V1 = release obligation, EXT = interface/design extensibility, RULE = standing constraint. Trial numeric implementation targets are in [CDR-001](../development/CDR-001.md); final release thresholds require measured validation.
 
 | ID | Scope | Requirement | Source | Verification |
 |---|---|---|---|---|
@@ -49,6 +49,6 @@ Revision 0.8.0 | Derived from approved ADRs; requirement IDs and verification me
 | QA-001 | V1 | Technical acceptance shall be independent of artistic proficiency, with no known release-blocking functional defects. | 012A | Acceptance suite + review |
 | QA-002 | RULE | Preserve real artistic outcomes and approved learning history; technical faults remain faults. | 012A | Traceability and episode review |
 
-## Thresholds to establish before implementation approval
+## Thresholds to establish or refine during implementation
 
-Joint and TCP errors, tracking/contact limits, minimum stroke dimensions and sampling, collision margins, joint limits, dexterous coverage resolution, supported tilt angles, rail transitions, replay interpolation error, sync tolerances, recovery success conditions, storage/VRAM budget, acceptable render throughput and output duration. Numeric values must be justified by tool geometry, desired art fidelity and hardware tests, not arbitrary guesses.
+Joint and TCP errors, tracking/contact limits, minimum stroke dimensions and sampling, collision margins, joint limits, dexterous coverage resolution, supported tilt angles, rail transitions, replay interpolation error, sync tolerances, recovery success conditions, storage/VRAM budget, acceptable render throughput and output duration. Use the PDR-007 trial values under CDR-001; final values must be justified by virtual tool geometry, desired art fidelity, simulation and workstation benchmarks, not physical robot tests.

@@ -1,6 +1,6 @@
 # Shared interchange rules — DOC-003
 
-Candidate 1.0.0, documentation revision 0.8.0. Pending CDR; not runtime implementation. Scope is simulation and animation only. The JSON schema is normative for wire shapes; ICD prose is normative for semantics, including checks beyond JSON Schema. No subsystem may silently change these contracts. Internal representations may differ via explicit adapters.
+Interchange 1.0.0, documentation revision 0.9.0. Controlled for implementation on owner acceptance of [CDR-001](../development/CDR-001.md); not runtime implementation. Scope is simulation and animation only. The JSON schema is normative for wire shapes; ICD prose is normative for semantics, including checks beyond JSON Schema. No subsystem may silently change these contracts. Internal representations may differ via explicit adapters.
 
 ## Encoding and identity
 
@@ -16,4 +16,4 @@ V1 profile: straight rail only, six named rotary joints J1–J6 plus independent
 
 ## Test scope
 
-Run `python docs/interfaces/validate_contracts.py` from repository root with Python 3 and `jsonschema` 4.x. The checker validates the schema itself, positive fixtures, negative mutations, coordinate/clock/EDL arithmetic and selected cross-record invariants. It is an executable specification sample, not a production parser, ROS transport, simulator or proof of full coverage. Runtime tests must still verify asset hashes, frame graph consistency, cross-stream identity and time, pose continuity, complete contact sequences and material replay, calibration, cancellation, recovery, actual GPU rendering and media QA. Tests do not waive PDR-007 trial tolerances. Final acceptance thresholds and model revisions at CDR.
+Run `python docs/interfaces/validate_contracts.py` from repository root with Python 3 and `jsonschema` 4.x. The checker validates the schema itself, positive fixtures, negative mutations, coordinate/clock/EDL arithmetic and selected cross-record invariants. It is an executable specification sample, not a production parser, ROS transport, simulator or proof of full coverage. Runtime tests must still verify asset hashes, frame graph consistency, cross-stream identity and time, pose continuity, complete contact sequences and material replay, calibration, cancellation, recovery, actual GPU rendering and media QA. Tests do not waive PDR-007 trial tolerances. Trial thresholds and model revision policy are in CDR-001; final release thresholds require measured evidence and Master review.

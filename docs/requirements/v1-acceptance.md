@@ -1,6 +1,6 @@
 # V1.0 acceptance and verification plan
 
-Revision 0.7.0 | Proposed verification mapping; scope accepted. All evidence pending. Artistic excellence is not a release blocker; technical correctness is mandatory within approved specifications.
+Revision 0.9.0 | Verification mapping; scope accepted. Runtime release evidence pending; see [CDR-001](../development/CDR-001.md). Artistic excellence is not a release blocker; technical correctness is mandatory within approved specifications.
 
 | Test | Requirements | Acceptance evidence |
 |---|---|---|
@@ -27,6 +27,6 @@ For each test: ID, baseline commit, config/asset versions, environment, procedur
 
 ## Review gates
 
-SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). No gate after SRR has passed.
+SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). PDR evidence is prepared; CDR is ready for owner acceptance as implementation release only. IRR, TRR and PRR remain pending.
 
-PDR-007 adds [proposed mechanical verification criteria](../mechanical/specifications/MR-01-verification-proposal.yaml) and [verification plan](../mechanical/PDR-007.md); these are not approved tolerances or passed runtime tests.
+PDR-007 adds [proposed mechanical verification criteria](../mechanical/specifications/MR-01-verification-proposal.yaml) and [verification plan](../mechanical/PDR-007.md); these are controlled trial targets upon CDR acceptance, not validated final tolerances or passed runtime tests.

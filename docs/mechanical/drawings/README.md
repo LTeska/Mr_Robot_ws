@@ -19,3 +19,7 @@ Drawings are **not frozen CAD**. Current machine-readable candidate in ../specif
 | 013 | [DWG-013-E2.svg](DWG-013-E2.svg) | Wig concept, proxy only |
 | 014 | [DWG-014-D-r07.svg](DWG-014-D-r07.svg) / [ICD-001](../../interfaces/ICD-001-draft-frames.md) | Candidate frame drawing; formal interface freeze pending |
 | 015 | [DWG-015-D.svg](DWG-015-D.svg) | Folded travel candidate, sampled only |
+
+## DOC-004 implementation disposition
+
+DOC-004 disposition: [CDR-001](../../development/CDR-001.md) controls implementation use of these drawings and geometry on owner acceptance; drawings are conceptual virtual geometry, not physical CAD. No runtime validation implied.

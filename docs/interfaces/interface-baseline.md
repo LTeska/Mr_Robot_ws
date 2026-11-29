@@ -1,10 +1,10 @@
 # Interface baseline and ICD plan
 
-DOC-003 / revision 0.8.0 | Interchange candidate 1.0.0, owner/CDR approval pending.
+DOC-004 / revision 0.9.0 | Interchange 1.0.0 is the controlled implementation baseline upon owner acceptance of [CDR-001](../development/CDR-001.md). Runtime verification pending.
 
 ## Shared conventions
 
-Use SI (m, rad, s, kg, N, N·m) and right-handed frames internally. Millimeter/degree UI fields must declare units and convert at boundary. ICD-001 defines quaternion XYZW, transforms and time encoding. Use explicit frame IDs for poses and timestamped data. Candidate frame tree: `world → rail_base → rail_carriage → base_link → [arm links] → tool_mount → tool_tip`. Canvas, stations and cameras have named world-relative or parent-relative frames; dynamic frames use actual poses. Canvas-local XY and positive normal are defined in the updated draft ICD-001; CDR approval pending. Use simulation time for execution; separate wall time for logs and media time for final edit; preserve mapping for cuts, speed changes and captions.
+Use SI (m, rad, s, kg, N, N·m) and right-handed frames internally. Millimeter/degree UI fields must declare units and convert at boundary. ICD-001 defines quaternion XYZW, transforms and time encoding. Use explicit frame IDs for poses and timestamped data. Candidate frame tree: `world → rail_base → rail_carriage → base_link → [arm links] → tool_mount → tool_tip`. Canvas, stations and cameras have named world-relative or parent-relative frames; dynamic frames use actual poses. Canvas-local XY and positive normal are defined in the updated draft ICD-001; See CDR-001 for conditional baseline disposition. Use simulation time for execution; separate wall time for logs and media time for final edit; preserve mapping for cuts, speed changes and captions.
 
 ## ICD register
 
@@ -23,7 +23,7 @@ Use SI (m, rad, s, kg, N, N·m) and right-handed frames internally. Millimeter/d
 | [ICD-011](ICD-011-draft-character-state.md) | Character state | Character store/personality | Verified memories, capabilities, approved canon, provenance, access |
 | [ICD-012](ICD-012-draft-production-outputs.md) | Production exports | Production/operator | Media files, manifests, checksums, QA and review state |
 
-All 12 ICDs now have a shared machine-readable [schema](schemas/interchange-v1.schema.json), [rules](contract-rules.md), [fixtures](fixtures/valid-records.json) and [reference test runner](validate_contracts.py). Owner/CDR approval and runtime implementation remain pending. Version records separately from code; preserve readers or explicit migrations for older episodes.
+All 12 ICDs now have a shared machine-readable [schema](schemas/interchange-v1.schema.json), [rules](contract-rules.md), [fixtures](fixtures/valid-records.json) and [reference test runner](validate_contracts.py). Owner acceptance of DOC-004 controls implementation use; runtime implementation and verification remain pending. Version records separately from code; preserve readers or explicit migrations for older episodes.
 
 ## Proposed technologies (not final pins)
 
