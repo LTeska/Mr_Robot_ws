@@ -138,6 +138,11 @@ class ContactEvaluator:
         pose(definition["nominal_mount_tcp"], "tool_mount", "tool_tip")
         require(dist(definition["nominal_mount_tcp"]["translation_m"], [0.22, 0, 0]) <= 1e-12,
                 "nominal mount TCP mismatch", "STALE_REVISION")
+        require(dist(rotate(definition["nominal_mount_tcp"]["rotation_xyzw"], [1, 0, 0]),
+                     [1, 0, 0]) <= 1e-9, "nominal tool axis mismatch", "STALE_REVISION")
+        joints = definition["active_joint_defs"]
+        self._joint = deepcopy(joints[0]) if joints else None
+        self._force_band = tuple(definition.get("force_band_N", (0.2, 1.0)))
         # Copy the mutable pose so external edits cannot change the trusted binding.
         self._calibration = deepcopy(calibration)
         self.validator = validator
@@ -198,15 +203,25 @@ class ContactEvaluator:
                     tool_state.get("calibration_revision") != c.calibration_revision or
                     not tool_state["calibration_valid"] or tool_state["lock_state"] != "locked"):
                 fault = ("CONTACT_FAULT", "unverified attachment or calibration")
-            elif tool_state["joints"] and (len(tool_state["joints"]) != 1 or
-                    tool_state["joints"][0]["name"] != "pen_compliance" or
-                    tool_state["joints"][0]["kind"] != "prismatic" or
-                    tool_state["joints"][0]["position"] != tool_state.get("axial_deflection_m")):
-                fault = ("CONTACT_FAULT", "unexpected joint or inconsistent compliance")
+            elif self._joint is not None and not tool_state["joints"]:
+                fault = ("DATA_GAP", "missing declared compliance joint measurement")
+            elif len(tool_state["joints"]) != int(self._joint is not None):
+                fault = ("CONTACT_FAULT", "unexpected joint measurements")
+            elif self._joint is not None and (
+                    tool_state["joints"][0]["name"] != self._joint["name"] or
+                    tool_state["joints"][0]["kind"] != self._joint["kind"]):
+                fault = ("CONTACT_FAULT", "unexpected compliance joint identity")
             elif "axial_deflection_m" not in tool_state:
                 fault = ("DATA_GAP", "missing deflection")
             elif not 0 <= tool_state["axial_deflection_m"] < p.max_travel_m:
                 fault = ("LIMIT", "compliance limit or bottom-out")
+            elif self._joint is not None and (
+                    tool_state["joints"][0]["position"] != tool_state["axial_deflection_m"]):
+                fault = ("CONTACT_FAULT", "inconsistent compliance measurement")
+            elif self._joint is not None and not (
+                    self._joint["lower"] <= tool_state["joints"][0]["position"] <= self._joint["upper"]
+                    and abs(tool_state["joints"][0]["velocity"]) <= self._joint["velocity_limit"]):
+                fault = ("LIMIT", "declared compliance joint limit")
             else:
                 expected = actual_mount_tcp(c, tool_state["axial_deflection_m"])
                 reported = tool_state["actual_mount_tcp"]
@@ -233,6 +248,8 @@ class ContactEvaluator:
                     fault = ("CONTACT_FAULT", "invalid normal or nib alignment")
                 elif force_N is None or not p.force_min_N <= force_N <= p.force_max_N:
                     fault = ("CONTACT_FAULT", "missing or out-of-band force")
+                elif not self._force_band[0] <= force_N <= self._force_band[1]:
+                    fault = ("LIMIT", "declared force band exceeded")
                 else:
                     record["contact_valid"] = True
         if fault:

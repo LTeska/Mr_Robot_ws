@@ -1,9 +1,10 @@
-# Tools — TOOL-01A offline increment
+# Tools — TOOL-01A / TOOL-01A-R1 offline increment
 
 Baseline DOC-006 (`85f903ad0a9d2814da6cafd03f0f29ff253e9c24`), interchange 1.0.0.
 This package is a **synthetic offline fixture**, not an approved runtime tool or
 calibration procedure. No simulator, planned strokes, ROS, Blender or new
-third-party dependency. See `TOOL-01A-handoff.md` for gates and evidence.
+third-party dependency. See `TOOL-01A-handoff.md` for historical evidence and `TOOL-01A-R1-handoff.md`
+for the corrective increment.
 
 ## API and boundaries
 
@@ -18,7 +19,9 @@ third-party dependency. See `TOOL-01A-handoff.md` for gates and evidence.
 - `actual_mount_tcp(calibration, deflection_m)` retracts the calibrated tip along
   its local +X by measured compression. No inferred force, planned compression,
   or TCP from appearance. The 0.220 m unloaded nominal offset is checked against
-  the definition. A calibrated transform may differ from nominal.
+  the definition. Its nominal rotation must map nib +X to mount +X within
+  the approved offline 1e-9 axis-vector comparison. Roll about that axis is
+  not restricted by this check. A calibrated transform may differ from nominal.
 - `ContactEvaluator.classify(...)` consumes an already synchronized tool state,
   explicit measured world mount/canvas/tip transforms and independent collision
   observations (surface ID, nib-only flag, outward world normal, force). The
@@ -35,7 +38,15 @@ third-party dependency. See `TOOL-01A-handoff.md` for gates and evidence.
 
 `force_N` is measured normal force magnitude, not a spring estimate. Trial
 limits: 6 mm travel (full compression treated as bottom-out for deposition),
-0.2–1.0 N steady band, 2° axis/normal alignment. The ideal spring seed remains
+0.2–1.0 N steady band, 2° axis/normal alignment. R1 intersects the fixed trial
+limits with any declared `force_band_N` (inclusive), and a declared
+`pen_compliance` prismatic joint's inclusive lower/upper position and absolute
+velocity limit. A declared joint requires exactly one matching joint measurement
+whose position equals measured axial deflection. The legacy no-joint fixture
+requires an empty joint list and separate axial deflection. Undeclared or
+inconsistent joints cannot deposit. Definitions are copied into the evaluator
+binding so later caller mutation cannot loosen those limits. Generic articulated
+wire validation remains independent of pen operation. The ideal spring seed remains
 200 N/m; no runtime damping or preload assumption. Private offline numerical
 pose/face checks use 1e-9 m and 1e-9 axis-vector difference (quaternion dot check
 1e-12); they are fixture consistency checks only, not runtime tolerances.

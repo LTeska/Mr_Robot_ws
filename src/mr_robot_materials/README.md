@@ -1,4 +1,4 @@
-# Materials — TOOL-01A offline increment
+# Materials — TOOL-01A / TOOL-01A-R1 offline increment
 
 Interchange 1.0.0. This implementation accepts **validated measured-contact
 records** from Tools (or clearly identified offline fixtures), not art plans,
@@ -19,7 +19,24 @@ schema-valid untrusted contact stream into the material producer.
   gap policy, not a runtime tolerance. A missing sequence, excess spacing,
   invalid contact or declared discontinuity faults and blocks the contact. A
   clean explicit end followed by a fresh contact ID permits a new segment in
-  the fixture. This is not automatic runtime recovery authorization.
+  the fixture. R1 binds that end to the active contact, or the first faulted
+  contact ID when no active contact exists. Unrelated end records cannot
+  clear or replace a known fault identity. An identified active contact keeps
+  its identity even across a discontinuity. Without an active identity, a
+  missing sequence or declared discontinuity makes fault scope unidentified.
+  Subsequent ordinary ends cannot clear an unidentified fault.
+- For unidentified scope only, the trusted offline adapter may explicitly call
+  `ingest(released_end, recover_unidentified=True)` after independently
+  establishing release and a safe local boundary. This requires a consecutive
+  sequence, nonregressing timestamp, correct episode/tool/surface, world-to-tip
+  pose frames, no measured contact, no contact intent and no fault. The flag
+  cannot bypass a known fault identity or clear an active contact. An invalid
+  explicit request raises `ContractError` before consuming that sample. The
+  adapter must preserve raw evidence and retain the explicit recovery action
+  for replay; the flag is subsystem-local, not a new interchange field or
+  automatic runtime recovery authorization. Recovery never adds ink. The next
+  deposited begin requires a fresh contact ID; IDs of faulted or suppressed
+  valid contacts and end records cannot be reused.
 - `discontinuity(record)` consumes a matching ICD-009 `discontinuity` record
   for stream ID `contact` (private fixture binding). It latches the contact
   fault. Gap detection adds a local diagnostic; a future recorder adapter must

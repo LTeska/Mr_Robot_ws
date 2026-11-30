@@ -171,16 +171,22 @@ class Deposition:
         self._previous: Record | None = None
         self._used: set[str] = set()
         self._faulted = False
+        self._fault_contact: str | None = None
         self._diagnostics: list[Record] = []
 
     @property
     def diagnostics(self) -> list[Record]:
         return deepcopy(self._diagnostics)
 
-    def _fault(self, sample: Record, code: str, message: str) -> None:
+    def _fault(self, sample: Record, code: str, message: str, *, unidentified: bool = False) -> None:
         self._previous = None
+        if not self._faulted:
+            self._fault_contact = self._active or (None if unidentified else sample.get("contact_id"))
+        elif unidentified and self._active is None:
+            # New missing evidence makes a pre-active fault's scope uncertain.
+            self._fault_contact = None
         self._faulted = True
-        if sample.get("phase") == "begin":
+        if "contact_id" in sample:
             self._used.add(sample["contact_id"])
         self._diagnostics.append(dict(sequence=sample["sequence"], timestamp_ns=sample["timestamp_ns"],
                                       code=code, message=message))
@@ -196,10 +202,11 @@ class Deposition:
         require(record.get("end_ns", record["timestamp_ns"]) >= record["timestamp_ns"],
                 "discontinuity end precedes start")
         self._fault(record, "DATA_GAP" if record["reason"] == "gap" else "CONTACT_FAULT",
-                    "declared " + record["reason"])
+                    "declared " + record["reason"], unidentified=True)
         self._last_ns = record.get("end_ns", record["timestamp_ns"])
 
-    def ingest(self, sample: Record) -> Record | None:
+    def ingest(self, sample: Record, *, recover_unidentified: bool = False) -> Record | None:
+        """Explicit offline recovery flag is only for a released end after an unknown fault."""
         self.state.validator.validate(sample)
         s = self.state.surface
         require(sample["kind"] == "contact_sample" and sample["episode_id"] == s.episode_id,
@@ -208,18 +215,29 @@ class Deposition:
         require(type(seq) is int and type(ns) is int, "integer contact clock")
         require(seq > self._last_sequence and ns >= self._last_ns, "contact order", "CONFLICT")
         gap = seq != self._last_sequence + 1
+        require(type(recover_unidentified) is bool, "invalid recovery flag")
+        released = (sample["phase"] == "end" and not sample["measured_contact"] and
+                    not sample["intended_contact"] and sample["tool_id"] == self.tool_id and
+                    sample["surface_id"] == s.surface_id and
+                    sample["actual_tcp_pose"]["frame_id"] == "world" and
+                    sample["actual_tcp_pose"]["child_frame_id"] == "tool_tip")
+        if recover_unidentified:
+            require(self._faulted and self._fault_contact is None and not gap and
+                    released and not sample.get("fault"),
+                    "unidentified recovery requires explicit clean released end", "CONTACT_FAULT")
         self._last_sequence, self._last_ns = seq, ns
         if gap:
-            self._fault(sample, "DATA_GAP", "missing contact sequence")
+            self._fault(sample, "DATA_GAP", "missing contact sequence", unidentified=True)
         if sample.get("fault"):
             self._fault(sample, sample["fault"]["code"], sample["fault"]["message"])
         if sample["phase"] == "end":
-            if (sample["measured_contact"] or sample["intended_contact"] or
-                    sample["tool_id"] != self.tool_id or sample["surface_id"] != s.surface_id or
-                    (self._active is not None and cid != self._active)):
-                self._fault(sample, "CONTACT_FAULT", "invalid contact end")
+            if (not released or
+                    (self._active is not None and cid != self._active) or
+                    (self._faulted and self._fault_contact != cid and not recover_unidentified)):
+                self._fault(sample, "CONTACT_FAULT", "invalid or unrelated contact end")
             elif not sample.get("fault") and not gap:
                 self._active, self._previous, self._faulted = None, None, False
+                self._fault_contact = None
             self._used.add(cid)
             return None
         if not sample["contact_valid"]:
@@ -227,8 +245,7 @@ class Deposition:
                 self._fault(sample, "CONTACT_FAULT", "invalid or interrupted contact")
             return None
         if self._faulted:
-            if sample["phase"] == "begin":
-                self._used.add(cid)
+            self._used.add(cid)
             return None
         if (sample["surface_id"] != s.surface_id or sample["tool_id"] != self.tool_id or
                 not s.contains(sample["contact_uv_m"]) or

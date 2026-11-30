@@ -213,3 +213,93 @@ def test_integer_clock(engine):
     with pytest.raises(ContractError):
         engine.ingest(sample(0, phase="begin", sequence=0.0))
     assert not engine.state.events
+
+
+def test_failed_begin_requires_matching_recovery(engine):
+    engine.ingest(sample(0, phase="begin"))
+    engine.ingest(sample(1, phase="end", valid=False))
+    prefix = engine.state.events
+    engine.ingest(sample(2, phase="begin", cid="failed", valid=False, measured_contact=True))
+    engine.ingest(sample(3, phase="end", cid="unrelated", valid=False))
+    assert engine.ingest(sample(4, phase="begin", cid="new")) is None
+    assert engine.state.events == prefix
+    engine.ingest(sample(5, phase="end", cid="failed", valid=False))
+    assert engine.ingest(sample(6, phase="begin", cid="fresh"))
+    assert engine.state.events[:-1] == prefix
+
+
+def test_unidentified_discontinuity_recovery(engine):
+    engine.ingest(sample(0, phase="begin"))
+    engine.ingest(sample(1, phase="end", valid=False))
+    prefix = engine.state.events
+    engine.discontinuity(dict(schema_version="1.0.0", kind="discontinuity", episode_id="fixture",
+                              sequence=0, timestamp_ns=4_000_000, end_ns=8_000_000,
+                              stream_id="contact", reason="gap"))
+    engine.ingest(sample(2, phase="end", valid=False, cid="unrelated"))
+    assert engine.ingest(sample(3, phase="begin", cid="blocked")) is None
+    release = sample(4, phase="end", valid=False, cid="release")
+    for changes in ({"measured_contact": True}, {"intended_contact": True},
+                    {"tool_id": "wrong"}, {"surface_id": "wrong"}, {"sequence": 5},
+                    {"actual_tcp_pose": dict(release["actual_tcp_pose"], frame_id="canvas")},
+                    {"fault": {"code": "CONTACT_FAULT", "message": "uncertain"}}):
+        with pytest.raises(ContractError):
+            engine.ingest(dict(release, **changes), recover_unidentified=True)
+        assert engine.state.events == prefix
+    assert engine.ingest(release, recover_unidentified=True) is None
+    assert engine.state.events == prefix
+    assert engine.ingest(sample(5, phase="begin", cid="fresh"))
+    assert engine.state.events[:-1] == prefix
+
+
+@pytest.mark.parametrize("cid", ["failed", "blocked", "release"])
+def test_recovery_requires_fresh_identity(engine, cid):
+    engine.ingest(sample(0, phase="begin", cid="failed", valid=False, measured_contact=True))
+    engine.ingest(sample(1, phase="begin", cid="blocked"))
+    with pytest.raises(ContractError):
+        engine.ingest(sample(2, phase="end", valid=False, cid="release"), recover_unidentified=True)
+    engine.ingest(sample(2, phase="end", valid=False, cid="release"))
+    engine.ingest(sample(3, phase="end", valid=False, cid="failed"))
+    assert engine.ingest(sample(4, phase="begin", cid=cid)) is None
+    assert not engine.state.events
+
+
+def test_discontinuity_with_active_identity_requires_matching_end(engine):
+    engine.ingest(sample(0, phase="begin"))
+    prefix = engine.state.events
+    engine.discontinuity(dict(schema_version="1.0.0", kind="discontinuity", episode_id="fixture",
+                              sequence=0, timestamp_ns=1, end_ns=4_000_000,
+                              stream_id="contact", reason="gap"))
+    with pytest.raises(ContractError):
+        engine.ingest(sample(1, phase="end", valid=False, cid="other"), recover_unidentified=True)
+    engine.ingest(sample(1, phase="end", valid=False, cid="other"))
+    assert engine.ingest(sample(2, phase="begin", cid="blocked")) is None
+    engine.ingest(sample(3, phase="end", valid=False))
+    assert engine.state.events == prefix
+    assert engine.ingest(sample(4, phase="begin", cid="fresh"))
+
+
+def test_gap_before_active_requires_explicit_recovery(engine, validator, surface):
+    replay = Deposition(validator, surface, tool_id="fixture-pen")
+    records = [(sample(1, phase="begin", cid="missing_prefix"), False),
+               (sample(2, phase="end", cid="missing_prefix", valid=False), False),
+               (sample(3, phase="begin", cid="blocked"), False),
+               (sample(4, phase="end", cid="release", valid=False), True),
+               (sample(5, phase="begin", cid="fresh"), False)]
+    for record, flag in records:
+        assert engine.ingest(record, recover_unidentified=flag) == replay.ingest(
+            record, recover_unidentified=flag)
+    assert [e["source_sequences"] for e in engine.state.events] == [[5]]
+    assert engine.state.events == replay.state.events
+    assert engine.diagnostics == replay.diagnostics
+
+
+def test_new_discontinuity_makes_pre_active_fault_unidentified(engine):
+    engine.ingest(sample(0, phase="begin", cid="failed", valid=False, measured_contact=True))
+    engine.discontinuity(dict(schema_version="1.0.0", kind="discontinuity", episode_id="fixture",
+                              sequence=0, timestamp_ns=1, end_ns=4_000_000,
+                              stream_id="contact", reason="gap"))
+    engine.ingest(sample(1, phase="end", valid=False, cid="failed"))
+    assert engine.ingest(sample(2, phase="begin", cid="blocked")) is None
+    engine.ingest(sample(3, phase="end", valid=False, cid="release"), recover_unidentified=True)
+    assert engine.ingest(sample(4, phase="begin", cid="fresh"))
+    assert len(engine.state.events) == 1

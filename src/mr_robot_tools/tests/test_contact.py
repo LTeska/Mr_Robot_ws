@@ -204,3 +204,105 @@ def test_inconsistent_joint(evaluator, observation):
     observation["tool_state"]["joints"] = [dict(name="pen_compliance", kind="prismatic",
                                                  position=.002, velocity=0)]
     assert not evaluator.classify(**observation)["contact_valid"]
+
+
+@pytest.mark.parametrize("case", ["force", "position"])
+def test_declared_limits_prevent_ink(validator, calibration, definition, observation, case):
+    from mr_robot_materials import Deposition, Surface
+
+    if case == "force":
+        definition["force_band_N"] = [.2, .4]
+    else:
+        definition["active_joint_defs"] = [dict(name="pen_compliance", kind="prismatic",
+                                                lower=0, upper=.001, velocity_limit=.1)]
+        observation["tool_state"]["joints"] = [dict(name="pen_compliance", kind="prismatic",
+                                                    position=.003, velocity=0)]
+    evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
+                                width_m=.4, height_m=.3)
+    engine = Deposition(validator, Surface("fixture", "canvas", .4, .3), tool_id="fixture-pen")
+    record = evaluator.classify(**observation)
+    assert not record["contact_valid"] and record["fault"]["code"] == "LIMIT"
+    assert engine.ingest(record) is None
+    assert engine.state.events == []
+
+
+def test_reversed_nominal_axis(validator, calibration, definition):
+    definition["nominal_mount_tcp"] = pose("tool_mount", "tool_tip", [.22, 0, 0], [0, 0, 1, 0])
+    validate_definition(validator, definition)  # generic wire validation is unchanged
+    with pytest.raises(ContractError):
+        ContactEvaluator(validator, calibration, definition, surface_id="canvas",
+                         width_m=.4, height_m=.3)
+
+
+@pytest.mark.parametrize("case", ["missing", "wrong_name", "wrong_kind", "duplicate",
+                                  "inconsistent", "lower", "velocity", "negative_velocity",
+                                  "trial_force", "trial_travel", "undeclared", "valid"])
+def test_compliance_binding_and_trial_intersection(validator, calibration, definition, observation, case):
+    from mr_robot_materials import Deposition, Surface
+
+    joint = dict(name="pen_compliance", kind="prismatic", lower=0, upper=.006, velocity_limit=.1)
+    measurement = dict(name="pen_compliance", kind="prismatic", position=.003, velocity=0)
+    definition["active_joint_defs"] = [joint]
+    observation["tool_state"]["joints"] = [measurement]
+    definition["force_band_N"] = [.1, 2]
+    if case == "missing":
+        observation["tool_state"]["joints"] = []
+    elif case == "wrong_name":
+        measurement["name"] = "other"
+    elif case == "wrong_kind":
+        measurement["kind"] = "revolute"
+    elif case == "duplicate":
+        observation["tool_state"]["joints"].append(deepcopy(measurement))
+    elif case == "inconsistent":
+        measurement["position"] = .002
+    elif case == "lower":
+        joint["lower"] = .004
+    elif case in ("velocity", "negative_velocity"):
+        measurement["velocity"] = .101 if case == "velocity" else -.101
+    elif case == "trial_force":
+        observation["force_N"] = 1.1
+    elif case == "trial_travel":
+        joint["upper"] = .01
+        measurement["position"] = observation["tool_state"]["axial_deflection_m"] = .006
+    elif case == "undeclared":
+        definition["active_joint_defs"] = []
+    elif case == "valid":
+        joint["upper"] = .003
+        measurement["velocity"] = -.1
+        definition["force_band_N"] = [.6, .6]
+    evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
+                                width_m=.4, height_m=.3)
+    engine = Deposition(validator, Surface("fixture", "canvas", .4, .3), tool_id="fixture-pen")
+    before = deepcopy(observation)
+    result = evaluator.classify(**observation)
+    assert result["contact_valid"] == (case == "valid")
+    assert (engine.ingest(result) is not None) == (case == "valid")
+    assert len(engine.state.events) == int(case == "valid")
+    assert observation == before
+
+
+def test_declared_limits_preserve_prefix_and_binding(validator, calibration, definition, observation):
+    from mr_robot_materials import Deposition, Surface
+
+    definition["force_band_N"] = [.2, .6]
+    definition["active_joint_defs"] = [dict(name="pen_compliance", kind="prismatic",
+                                            lower=0, upper=.003, velocity_limit=.1)]
+    observation["tool_state"]["joints"] = [dict(name="pen_compliance", kind="prismatic",
+                                                position=.003, velocity=0)]
+    evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
+                                width_m=.4, height_m=.3)
+    engine = Deposition(validator, Surface("fixture", "canvas", .4, .3), tool_id="fixture-pen")
+    assert engine.ingest(evaluator.classify(**observation))
+    prefix = engine.state.events
+    definition["force_band_N"][1] = 1  # must not mutate trusted limits
+    definition["active_joint_defs"][0]["upper"] = .006
+    observation.update(sequence=1, timestamp_ns=8_000_000, phase="sample", force_N=.7)
+    observation["tool_state"]["timestamp_ns"] = 8_000_000
+    assert engine.ingest(evaluator.classify(**observation)) is None
+    assert engine.state.events == prefix
+    observation["force_N"] = .6
+    observation["tool_state"]["joints"][0]["position"] = .004
+    observation["tool_state"]["axial_deflection_m"] = .004
+    result = evaluator.classify(**observation)
+    assert not result["contact_valid"] and result["fault"]["code"] == "LIMIT"
+    assert result["fault"]["message"] == "declared compliance joint limit"
