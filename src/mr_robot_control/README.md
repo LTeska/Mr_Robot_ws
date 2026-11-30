@@ -533,3 +533,46 @@ bounded by the existing B3.2M proof. No other motion law is represented.
 All five confirmed interference pairs remain outside this interface inventory.
 No tool mating or nib contact candidate has been enabled. These results are
 submitted for Master review, not executable collision allowances.
+
+### ROB-01B3.3T — COL-DEC-007 internal tool mating review
+
+`tool_interfaces.review_tool_mating_configuration(repo, fixtures, name, artifacts,
+coordinates, phase=...)` and `review_tool_mating_segment(repo, fixtures, name,
+artifacts, start, end, max_depth=...)` retain the complete original B3.2T review
+as `original`. `status` is exactly the original disposition. These are private
+offline diagnostics, not runtime contact, clearance or deposition permission.
+Canonical entry points reload the accepted mechanical and TOOL-01B bytes; no
+caller-supplied rule or original assessment is accepted.
+
+The independent COL-DEC-007 recipe requires the exact four components, retained
+coupling cylinder (including its loaded centre and half-length), mount and
+attachment edges, slider axis and full geometric travel. Three local boundary
+regions are disk, annular face and cone-base disk; opposite axial half-spaces
+and common radial sets establish the entire local intersection. Two other
+interfaces have disjoint occupied sets: guide/body radial clearance with bounded
+axial engagement, and core/body axial separation. The other five internal pairs
+retain ordinary screening; their independent axial lower bounds are diagnostics.
+All five mandatory mechanical interference pairs remain non-exempt.
+
+Exact rational strings distinguish nominal decimal, stored-source affine and
+constructed local relationships. The nominal formulas use the supplied exact
+stored compression coordinate, not a snapped endpoint. The coupling uses the
+actual centre/half-length construction; the slider's rounded subtraction is
+monotonic over the validated affine coordinate interval. Its half-ulp absolute
+bound derives from the accepted translation magnitude, not an observed gap.
+The reported constructed engagement and clearance extrema use the rounded
+translation endpoints. Boundary face residuals are recorded separately from
+signed gap and local construction error. Region tuples use (plane, inner radius,
+outer radius) for disks/annuli; (min body start, max body start, guide end,
+body radius, bore radius) for guide/body; (core end, min body start, max body
+start) for core/body, all SI. No negative gap is rounded to contact.
+
+The actual B3.2T world embedding is audited at each requested endpoint against
+its construction and common frame. Exact rational translation residual vectors
+are reported even when nonzero. This does **not** establish world-frame
+coincidence, exact orthogonality, directed-rounded FK or swept world topology.
+The full-interval proof applies only to fixed-fixture local analytical geometry
+and the supported affine joint/rail/compression law; it is not inferred from
+endpoint world pose sampling. No executable allowance, global tolerance, guard
+change, canonical geometry edit, mass-ledger integration or dynamic execution.
+The 6 mm compression endpoint is geometric only, not valid deposition authority.
