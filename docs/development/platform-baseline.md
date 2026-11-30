@@ -37,3 +37,7 @@ Source: Role 01 final readiness report dated 2026-11-29, supplied by the operato
 | setuptools | 82.0.1 |
 
 Master Architecture approves these direct pins on the supplied BART verification evidence; no separate Role 01 sign-off is claimed. They are not a complete transitive lock. Record actual versions for reproducibility. Root dependency changes remain Role 11 ownership with Master review. See [FND-01/FND-02](reports/FND-01-FND-02.md) and [Wave A handoff](wave-a-handoff.md).
+
+## Approved dedicated mechanical environment (DOC-006)
+
+MECH-DEP-001: `~/.venvs/mr_robot_mechanical`, Python 3.14.4; direct PyYAML 6.0.3, pytest 9.0.2, Ruff 0.11.13. See [package manifest](../../src/mr_robot_description/requirements-dev.txt). BART verification passed. No new shared dependency; do not install into shared, system, ROS or Blender Python. ART-02 decoder approval pending. See [Wave A evidence](reports/WAVE-A-001.md).

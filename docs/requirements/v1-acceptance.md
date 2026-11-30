@@ -27,6 +27,6 @@ For each test: ID, baseline commit, config/asset versions, environment, procedur
 
 ## Review gates
 
-SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). PDR evidence is prepared; CDR is ready for owner acceptance as implementation release only. IRR, TRR and PRR remain pending.
+SRR (architecture accepted) → PDR (candidate mechanical design) → CDR (approved mechanical/interface baseline) → IRR (subsystem integration readiness) → TRR (end-to-end test readiness) → PRR (production readiness and release approval). PDR evidence is prepared; CDR accepted as implementation release only. [Wave A technical acceptance and repository regression](../development/reports/WAVE-A-001.md) complete; full IRR, TRR and PRR remain pending. Formal V1 acceptance 0/12; subsystem evidence is not a release pass.
 
 PDR-007 adds [proposed mechanical verification criteria](../mechanical/specifications/MR-01-verification-proposal.yaml) and [verification plan](../mechanical/PDR-007.md); these are controlled trial targets upon CDR acceptance, not validated final tolerances or passed runtime tests.

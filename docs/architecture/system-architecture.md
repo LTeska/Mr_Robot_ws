@@ -1,6 +1,6 @@
 # System architecture
 
-Revision 0.1.0 | SRR baseline | Architecture direction accepted; implementation contracts pending.
+Revision 0.1.0 | SRR baseline | Architecture direction accepted; interchange 1.0.0 established, Wave A accepted per [DOC-006](../development/reports/WAVE-A-001.md); runtime validation pending.
 
 ## Objective and boundary
 

@@ -1,4 +1,6 @@
-# Wave A — Authorized development handoff
+# Wave A — Historical development handoff
+
+**Superseded for current launch instructions by [Wave B handoff](wave-b-handoff.md).** Wave A accepted and integrated; commands below are historical, not to be rerun.
 
 DOC-005 | 2026-11-29 | Master Architecture. Foundation and PLATFORM-001 accepted. Begin only after owner applies DOC-005 to `develop`, runs the checks, pushes and confirms the actual resulting commit. The commit of this patch cannot be known before owner commits it; use the resulting verified hash, not the older foundation hash, as the common starting point.
 

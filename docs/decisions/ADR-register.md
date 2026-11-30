@@ -99,3 +99,7 @@ Artistic plans may be aesthetically immature or suboptimal yet valid; all subsys
 ## DOC-004 implementation disposition
 
 DOC-004 disposition: [CDR-001](../development/CDR-001.md) establishes the controlled implementation geometry, ICD 1.0.0 and trial criteria on owner acceptance; [work allocation](../development/work-allocation.md) assigns file ownership. Earlier Open paragraphs describe design-stage issues; runtime verification and controlled revisions remain open, not a requirement to repeat theoretical design before development.
+
+## DOC-006 implementation dispositions
+
+[WAVE-A-001](../development/reports/WAVE-A-001.md) records approved MECH-DEP-001, MECH-I01–03, MECH-DEC-001–006, ART-DEC-001–009 and PER-DEC-001–005 with evidence and limitations. These refine implementation under ADR-003/005/006/007/010/011 without changing geometry, interchange or release scope. MECH-I03 remains open. [Wave B handoff](../development/wave-b-handoff.md) implements ADR-012 with bounded parallel ART-02A–D and INT-01 authorization; no Wave C or V1 release approval.
