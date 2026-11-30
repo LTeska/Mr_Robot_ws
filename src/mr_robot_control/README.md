@@ -375,3 +375,58 @@ reporting remain subsequent B3 increments. The invariant assembly blocker
 precludes all-pair success under the current canonical policy. No attempt
 will be marked valid merely because its nonstructural failures improve.
 MECH-I03, ROB-I01--I06, runtime approval and formal V1 acceptance remain open.
+
+## ROB-01B3.2T — exact TOOL-01B offline geometry foundation
+
+Independent ROB-DEC-008 checkpoint before COL-DEC-004 predicates. The accepted
+TOOL-01B incremental patch supplies exact `pen-v1.json` and
+`pen-v1-definition.json`; keep these in an external artifact directory (set
+`ROB_TOOL_ARTIFACTS` for tests). Do not copy Role 05 source into this branch.
+The geometry hash is `2ffe0fb864a5fae4384c415707cb00bdc5918dbd52cc6e23d1cd9129dfd13fce`.
+The definition hash independently recovered from that patch is
+`79f3dada0f117402835d00b0f83a7722e84111aaf4c21e7c043e276e9de3237a`.
+`tool_geometry.load_tool_scene` binds both byte digests and the unchanged B2
+mechanical loader. The increment does not claim reconstruction of the complete
+Role 05 tree from its incremental patch or runtime tool definition acceptance.
+
+The separate eight-coordinate private state is `(s,J1,...,J6,compression)`;
+compression is finite, SI, inclusive 0 to 0.006 m for geometric analysis only.
+`ToolScene.frames` returns modeled `actual_tcp`, not measured state. The holder
+is stationary in attachment_face, and pen_slider retracts by compression in -X.
+`inverse_actual_tcp` offsets a desired apex target in +tool X by compression
+before invoking unchanged seven-coordinate IK. Its output is still seven-axis
+nominal IK candidates; the caller retains compression separately. A geometric
+6 mm limit does not authorize deposition or bottom-out behavior.
+
+The replacement inventory removes only holder and pen, retaining coupling and
+all other accepted mechanical obstacles. Adds holder_core (cylinder),
+holder_guide (annulus), pen_body (cylinder), pen_nib (cone). Miniature now 26
+proxies/325 pairs; other presets 28/378. `review_tool_configuration` reloads
+bound artifacts and returns every unordered pair, exact hashes, eight-coordinate
+state, phase metadata, modeled actual TCP and aggregate fail-closed status.
+`ToolScene.placed` supplies original world-centered Placed objects for retained
+mechanical proxies and source-frame ToolPlaced objects for the four components.
+For retained mechanical pairs, B2 classifications and lower bounds are unchanged.
+For new pairs, finite candidate projection directions follow B2; support uses
+both signs rather than assuming centrally symmetric shapes. For cone with local
+axis direction component x and transverse norm r, support is max(x0*x+R*r,x1*x).
+Annular external support is that of its convex hull, but containment preserves
+bore and an exact coaxial guide/body relative transform enables a guarded radial
+separation lower bound. Boundary contacts and sub-10-mm internal guide fit are
+NOT allowed. Strict common interior witnesses use finite candidate points and
+are not exhaustive; no signed penetration depth is returned. The original
+B2 1e-10 m guard and 10 mm threshold remain. No directed rounding proof.
+
+`review_tool_segment` assesses every unordered pair for joint-linear eight-
+coordinate interpolation. A conservative attachment-frame enclosing sphere
+bounds rotational lever arms across full compliance travel; moving parts have
+compression coefficient one, stationary parts zero. Coefficients are summed
+per pair even for shared rigid or prismatic motion, intentionally conservative.
+Endpoint/midpoint rejection, subdivision budget and clearance bound follow B2.
+No automatic exemptions, measured contact, force, material, timing or runtime
+behavior. Annular support cannot establish separation from an arbitrary object
+inside its bore: only exact loaded coaxial guide/body fit has a specialized
+bound. All other uncertain cases remain rejected. No mass ledger or SDF changes.
+COL-DEC-002/003 phase-specific eligibility and COL-DEC-004 final mechanical
+predicate bounds are separate pending implementation. This increment is not
+integrated policy acceptance and does not close ROB-I04.
