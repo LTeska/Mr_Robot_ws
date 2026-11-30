@@ -482,3 +482,54 @@ All aggregate statuses are unchanged, regardless of candidate results. The five
 confirmed nonexempt interference pairs, temporary tool interfaces and all five
 new tool internal recommendations remain outside this policy. Ordinary 10 mm
 clearance and the 1e-10 m guard are unchanged. COL-I01 and ROB-I01–I06 remain open.
+
+### ROB-01B3.2M-R1 — source-bound interface representation (COL-DEC-005/006)
+
+`interface_representation.py` adds a separate **review-only** result to B3.2M.
+`review_representation_configuration(repo, fixtures, name, inputs, coordinates,
+phase=..., tool_artifacts=None)` and `review_representation_segment(repo,
+fixtures, name, inputs, start, end, max_depth=6, tool_artifacts=None)` use the
+existing exact-byte loaders and all-pair reviews. No original result, candidate
+status or ordinary clearance decision is altered. No allowance activation API
+exists. COL-I01, COL-I02 and ROB-I06 remain open.
+
+The independent recipe transcribes the accepted MR-01 geometry and the
+mechanical sidecar construction formulas for the candidate primitives. The
+complete bound frame edges remain mandatory; the independent recipe additionally
+checks relative joint axes, parent relations, origins and fixed canvas rotation.
+The recipe regenerates binary64 centers and dimensions before comparing them
+with the exact accepted records. The nominal companion uses decimal rational
+constants; configured height and canvas matrix coefficients are the fixed
+accepted source parameters, not a claim of exact transcendental arithmetic.
+The nominal region must satisfy Role 02's independently written literal
+permitted-set test. The source region is derived from the regenerated faces,
+ball and radial constraints or clipped canvas patch before matching the B3.2M
+intersection. No observed intersection can enlarge the permitted region.
+
+Each `RepresentationCandidate` preserves `original_topology`, `nominal_topology`,
+exact `source_region` and `nominal_region` tuples (axis intervals, optional
+sphere center and radius, optional cylinder radius, optional canvas V/N polygon,
+ordered normal face locations), and signed gap. For boundary cases the individual
+normal face residuals are the exact differences between regenerated source
+faces and the ideal common plane. Their absolute sum bounds the signed gap;
+the entire source normal interval lies in the independently constructed slab
+between those signed face offsets. Tangential confinement follows from the
+exact source region, including every vertex of the canvas polygon. A disjoint
+interval retains inverted endpoints and is not an occupied contact region.
+No epsilon, rounding-to-zero, penetration allowance or global guard change is
+introduced. These residual bounds describe only the exact bound source model,
+not permissible perturbations, world-frame floating-point roundoff, or hardware.
+
+`SOURCE_REGION_ESTABLISHED_REVIEW_ONLY` means source-region correspondence
+with the nominal mechanical construction established for the stored topology.
+`SIGNED_RESIDUAL_CONFINED_REVIEW_ONLY` means nonzero signed boundary discrepancy
+confined to its independently derived local representation region; it is not
+exact tangency or acceptance of the discrepancy. `REPRESENTATION_UNRESOLVED`
+means correspondence failed. All preserve the original assessment. The fixed
+fixture affine sweep result retains source and nominal regions at both ends;
+only the rail tangential patch varies affinely, with the entire rail interval
+bounded by the existing B3.2M proof. No other motion law is represented.
+
+All five confirmed interference pairs remain outside this interface inventory.
+No tool mating or nib contact candidate has been enabled. These results are
+submitted for Master review, not executable collision allowances.
