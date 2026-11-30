@@ -264,3 +264,55 @@ PYTHON="$VIRTUAL_ENV/bin/python" bash scripts/check_foundation.sh
 Use the existing ART-01 handoff generator and compare all 48 files and the
 accepted manifest digest independently. Record BART results before commit.
 No general untrusted image decoding or production use is authorized.
+
+## ART-02B — grayscale, threshold and encoded-image plan assembly
+
+The dedicated Artistic Engine interpreter is required for the new explicit API:
+`mr_robot_art.image_planning.build_image_art_plan`. Existing ART-01 imports,
+ASCII binary raster and lettering APIs, identities and fixture generation are
+unchanged. Only approved local PNG/JPEG bytes are accepted by this API, under
+ART-02A restrictions. No new dependency, runtime tool binding or simulation.
+
+`threshold_image(decoded_image, threshold=128)` returns an immutable
+`ThresholdMask` with normalized width/height, grayscale bytes and binary rows.
+For each opaque (already white-composited) RGB pixel, compute the unmanaged
+sample-space luma approximation `(299*R + 587*G + 114*B + 500)//1000`.
+The threshold must be a Python integer (not bool), 0 through 255 inclusive.
+A grayscale value <= threshold becomes foreground `1`, all others `0`.
+No adaptive threshold, gamma conversion, resizing or inversion is performed.
+An empty foreground mask is representable by the preprocessing API, but plan
+assembly rejects it as INVALID_INPUT; a full mask produces a boundary contour.
+
+`build_image_art_plan` takes the same named planning request arguments as
+ART-01 `build_art_plan`, plus the optional integer `threshold`. It returns a
+fresh `ImagePlan(art_plan, processing)` with two caller-owned dictionaries:
+
+- `art_plan` is validated interchange 1.0.0, source_kind raster, Level 1 only,
+  planner_version `encoded-image-contour-0.1.0`, and the original encoded
+  artifact reference. Geometry and declared tool/medium checks reuse ART-01
+  policy; they do not establish runtime tool identity or feasibility.
+- `processing` is a subsystem-local provenance sidecar, not a new interchange
+  record. It includes decoder and codec versions, original and normalized
+  dimensions, orientation and affine, RGB hash, grayscale and binary mask
+  hashes, threshold and policy, normalized canvas mapping, contour version,
+  geometry hash, canvas selection and the corresponding plan ID. The mask hash
+  covers row-major ASCII 0/1 bytes without row separators; dimensions are
+  supplied by ingestion provenance. Persist original source and both records
+  together, alongside the exact selected tool definition.
+
+The wire `image_mapping` reports ORIGINAL encoded pixel dimensions and composes
+encoded-to-normalized with normalized-to-canvas affine coefficients. EXIF
+reflections are intentional source normalization, not accidental canvas
+mirroring. Contours are generated in normalized raster coordinates using the
+accepted four-connected foreground planner, then centered on the approved
+canvas. No clamping, splitting, simplification or added contact is performed.
+The static planner version identifies the algorithm; the plan ID is SHA-256
+of canonical bytes of `{processing, tool_definition, record}` before adding
+`plan_id` to either dictionary. Thus even a threshold change that leaves the
+mask unchanged changes the ID; decoder version changes do likewise. The
+returned dictionaries are mutable copies and must be treated as evidence, not
+edited without recomputing and validating provenance. The sidecar must travel
+with the plan; the current shared schema has no processing-configuration field.
+Reproducibility is scoped to the recorded decoder environment. No cross-codec
+version JPEG equality is promised. ART-02C/D will add bounded simplification
+and workload evidence; ART-02E/F remain gated.
