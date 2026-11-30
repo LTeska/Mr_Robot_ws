@@ -282,3 +282,96 @@ accepted configurations screen all pairs at zero, not a coverage guarantee.
 B3 integration, branch alternatives, transit and complete workspace evidence are
 still blocked on collision-policy/geometry resolution. MECH-I03 and runtime gate
 remain open. No formal V1 acceptance.
+
+## ROB-01B3.1 — fail-closed policy review infrastructure
+
+Starting configuration: Master-accepted ROB-01B2 commit
+`6f2a1fb2e912180054a0754ca2661be2316f14ea`, tree
+`2f77259edca6b64d0d27e08f1be6d8a5e7df4955`. DOC-006 and the accepted
+geometry are unchanged. The bounded B3 authorization does not authorize runtime
+motion, pair exclusions, new dependencies, or independent integration.
+
+COL-DEC-001 remains controlling; no individual pair exclusion is approved.
+COL-DEC-002 is a provisional nib-specific policy for proposed TOOL-01B geometry.
+Its complete decision text and exact TOOL-01B geometry bytes are needed before
+policy-specific implementation. B2 cannot model cones, annular occupied volumes
+or the independent compliance coordinate. No substitution of solid cylinders
+for the guide bore, no temporary pen/backing exemption, and no contact-policy
+approval is implemented by B3.1.
+
+### Private review API
+
+`collision_policy.review_configuration(repo, fixtures, name, coordinates,
+phase=...)` reloads exact hash-bound sidecars, validates coordinates and checks
+all pairs. The phase is one of park/transit/approach/contact/retract and is
+metadata only. `ConfigurationReview` retains provenance, both sidecar digests,
+coordinates, phase, all raw `PairResult` values and same-frame blocker pairs.
+Status is `ALL_PROXY_CLEARANCES_ESTABLISHED` only for a nonempty inventory
+whose every pair passed B2; otherwise `CONFIGURATION_REJECTED`. Same-frame
+blockers identify failed pairs sharing a rigid attachment frame, not an
+exemption or a new exact penetration oracle. The canonical entry point has no
+rule or pair-filter parameter.
+
+`review_segment(repo, fixtures, name, start, end, max_depth=6)` returns the
+complete raw B2 swept-pair inventory with provenance and endpoints. Status is
+`ALL_PROXY_SWEEPS_ESTABLISHED` only when all pairs establish clearance, otherwise
+`SEGMENT_REJECTED`. This is a joint-linear interval assessment, not a validated
+transit, Cartesian path, timing, or execution command. Both review functions
+reject empty, incomplete or duplicate inventories.
+
+`review_synthetic_configuration(scene, coordinates, phase=..., rules=...)`
+and `review_synthetic_segment(scene, start, end, max_depth=6)` are explicitly
+synthetic diagnostic entry points. A `SyntheticRule` specifies a nonempty rule
+ID, one exact unordered proxy pair and one private review phase. Unknown pairs,
+duplicate IDs, duplicate pair/phase rules and invalid phases are rejected.
+Matches are `PHASE_MISMATCH`, `SYNTHETIC_MATCH_ONLY` (raw clearance uncertified),
+`INTERSECTION_RETAINED`, or `NO_CLEARANCE_FAILURE`. These are fixture metadata,
+not contact eligibility, and never alter the raw pair or aggregate result.
+Even a synthetic match against canonical proxy names is only synthetic and
+cannot clear a rejection. No rule file loader or runtime permission is added.
+Python constructors are not a security boundary; callers must use the canonical
+loader and must not trust externally constructed review results as authority.
+
+`check_world_witness(scene, coordinates, pair, point_world_m)` computes strict
+common-interior evidence for supplied points. Box margins are minimum local
+face distance, sphere margins radial distance to its surface, cylinder margins
+the minimum of radial and axial face distances. Positive margins exceeding the
+existing B2 1e-10 m guard establish a strict common interior ball at the point
+for these modeled primitives. The original `PairResult` is retained unchanged.
+This is not a general intersection solver, exact penetration depth, or a
+trusted provenance mechanism for caller-constructed scenes.
+
+### Mechanical negative evidence retained
+
+All 50 zero configurations remain rejected, with 276 pairs for miniature
+and 325 otherwise. The original first contact segment retains its exact
+294 established / 31 rejected pair sweep inventory. The accepted pedestal
+and transition boxes share base_link and touch at local Z=.6 m; that rigid
+boundary cannot acquire 10 mm separation by changing robot coordinates.
+The same-frame blocker is reported without silently filtering any pair.
+
+Additional mechanical witness fixtures (small-landscape-90, s=0, other
+coordinates zero) reproduce J2=-30 deg pedestal_transition/upper_arm at
+world (5.6,4.194115427318801,1.06), J3=90 deg forearm/wig at
+(5.6,3,1.415), and J3=165 deg upper_arm/forearm at (5.6,3.2,1.15).
+The shoulder and elbow housing exclusion from the relevant supplied witness
+points is independently checked by strict exterior sphere distance; no pair
+permission follows from those checks.
+
+For the original 21-sample stroke, independent supplied witness constructions
+are retained for pedestal/upper_arm (.300 m along upper_arm local X),
+forearm/wig (.250 m along forearm local X), and upper_arm/forearm (.150 m
+from the elbow along the interior bisector of the upper-arm back-ray and
+forearm forward-ray). Minimum common interior radii across the samples are
+approximately 43.200066, 34.103009, and 19.024652 mm respectively; the
+bisector point is outside the elbow housing sphere. These strict interior
+witnesses coexist with the original B2 uncertified results. The ten 30-degree
+zero-pose forearm/backing intersection witnesses across all presets and both
+orientations are also retained. These are sampled modeled intersections, not
+continuous penetration or refined-mesh evidence.
+
+Alternative IK search, collision-valid park search, transit and workspace
+reporting remain subsequent B3 increments. The invariant assembly blocker
+precludes all-pair success under the current canonical policy. No attempt
+will be marked valid merely because its nonstructural failures improve.
+MECH-I03, ROB-I01--I06, runtime approval and formal V1 acceptance remain open.
