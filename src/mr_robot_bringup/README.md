@@ -55,3 +55,21 @@ qualification; it does not rehash the original wheel, prove installed file
 integrity, or close SEC-ART-001/002. No fallback or installation is performed.
 The shared and mechanical environments and ART-01 manifest are unchanged.
 ART-02 implementation registration is a separate reviewed increment.
+
+### INT-01C robotics profile (offline only)
+
+The default runner remains for the accepted standalone integration configuration.
+`bash scripts/check_regression.sh --robotics` is explicit and requires a clean,
+committed, detached combined worktree with the exact accepted ROB-01A–B2 control
+subtree. Build that worktree under INT-DEC-P14 using owner-verified component
+commits and trees; retain the combined tree identity. Do not merge domain branches.
+The profile adds the 477 robotics cases in the shared interpreter, after both
+accepted fixture bundles are regenerated and independently verified. It also runs
+an independent compatibility check on all 50 proxy inventories, an ordered ART-01
+stroke, the documented rejected segment and synthetic intermediate/exhausted sweeps.
+Inherited ROB_* overrides are removed; fixture paths come from the runner's scratch
+workspace. No executable exemptions, measured contact, dynamic simulation or motion
+authorization are provided. COL-DEC-002 remains provisional. Tools corrective
+requirements TOOL-CR-001-R1 (effective tool-specific bottom-out) and TOOL-CR-002-R1
+(preserve identified recovery obligations across later discontinuities) remain
+planning-only until exact corrected source acceptance and authorization.
