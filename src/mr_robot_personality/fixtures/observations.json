@@ -1,0 +1,51 @@
+[
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 0,
+    "source_type": "script",
+    "source_ref": "intro",
+    "beat": "intro"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 100000000,
+    "source_type": "script",
+    "source_ref": "chair",
+    "beat": "chair_request"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 200000000,
+    "source_type": "script",
+    "source_ref": "voice",
+    "beat": "voice_request"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 300000000,
+    "source_type": "script",
+    "source_ref": "ink",
+    "beat": "ink_check"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 400000000,
+    "source_type": "simulation",
+    "source_ref": "mock-fault",
+    "beat": "fault"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 800000000,
+    "source_type": "simulation",
+    "source_ref": "mock-recovered",
+    "beat": "recovered"
+  },
+  {
+    "episode_id": "EP-mock",
+    "timestamp_ns": 1500000000,
+    "source_type": "simulation",
+    "source_ref": "mock-art-done",
+    "beat": "art_complete"
+  }
+]

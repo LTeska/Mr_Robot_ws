@@ -1,0 +1,25 @@
+{
+  "capabilities": [
+    "black_ink"
+  ],
+  "character_bible_revision": "0.6.0",
+  "character_id": "mr_robot",
+  "inventory": [
+    "pen"
+  ],
+  "kind": "character_state",
+  "memories": [
+    {
+      "memory_id": "mock-completion",
+      "statement": "Completed the synthetic test drawing.",
+      "provenance": "screen_history",
+      "approval_state": "approved",
+      "revision": 2,
+      "event_ref": "mock-art-done",
+      "episode_id": "EP-mock"
+    }
+  ],
+  "preferences": [],
+  "schema_version": "1.0.0",
+  "state_revision": 2
+}
