@@ -182,3 +182,103 @@ before broad coverage. No rail movement is emitted by B1. No new dependency,
 shared authority change, dynamic SDF launch or actual execution/deposition record.
 MECH-I03 and all runtime gates remain open. Offline sample spacing is NOT the
 0.25 mm actual contact gap requirement or a replacement for CDR-001 tolerances.
+
+## ROB-01B2 — conservative offline collision proxy assessment
+
+Starting configuration: owner-confirmed ROB-01B1 commit
+`78ea7f81043f257c786065723546450cda54d9d3`, tree
+`f0d4e29d37a2e4941fdf659a4ec53669c0d083e8`. DOC-006 unchanged.
+No dependencies or changes outside the control package. No runtime launch.
+
+`collision.load_scene(repo, fixtures, kinematics_filename)` verifies the accepted
+geometry, seed, manifest, kinematics and matching properties bytes, including
+sidecar binding. It uses all accepted box, sphere and local-X cylinder proxies,
+including the temporary holder/pen, provisional pedestal transition and exact
+miniature clip union. `screen_configuration(scene, q)` returns all unordered
+pairs, including fixed/fixed pairs. No exemptions, no collision disable flags.
+`screen_interval(scene, pair, q0, q1)` assesses one named pair; `screen_segment`
+returns every pair's result on one joint-linear segment. A caller must retain
+all results and cannot treat a single successful pair as a scene pass.
+
+### Mathematical scope and numerical settings
+
+For each tested unit world direction n, the support half-width of a box is
+sum(h_i * abs(n_local_i)), a sphere is r, a cylinder is
+h * abs(n_local_x) + r * hypot(n_local_y, n_local_z). A positive gap between
+projections lower-bounds Euclidean distance. Take the maximum of zero and
+all tested gaps (center direction, both frame bases, and their cross products),
+less the local 1e-10 m numerical guard on each gap. Ignore axes with norm <= 1e-12.
+A lower bound >= the CDR-001 0.01 m trial clearance is sufficient. This finite
+axis set is not a complete mixed-primitive distance/intersection solver. A
+strict center containment or overlapping sphere pair is an intersection witness;
+other failed separation tests are CLEARANCE_UNCERTIFIED, not proven collisions.
+A true 10 mm gap may fail closed because of the guard or conservative axes.
+
+For a linearly interpolated coordinate interval [a,b] within [0,1], the sum of
+absolute coordinate changes times motion coefficients bounds any proxy point's
+travel over the full segment. The prismatic ancestor coefficient is 1, and
+for a revolute ancestor the coefficient is the sum of downstream origin-offset
+norms, local center norm and primitive circumscribed radius. Include maximum
+possible downstream prismatic extension. This follows from the triangle
+inequality and the arc length bound for a rotation; the accepted model has
+unit joint axes. The sum of both proxies' travel bounds times (b-a)/2 bounds
+loss of separation away from the midpoint. If midpoint projection clearance
+minus that loss and an additional guard is >= 0.01 m, the entire interval is
+established for the stated proxies and interpolation in exact arithmetic.
+Otherwise subdivide; reject uncleared samples or exhausted intervals. Endpoints
+are checked first. Default depth 6, hard maximum 10 (at most 2,049 evaluations
+per pair). Shared rigid motion is not cancelled, so the bound is intentionally
+loose. The floating-point guard is a proposed engineering margin, not formal
+interval arithmetic or a guarantee for arbitrary untrusted geometries. No time
+parameterization, actual tracking, complete scene geometry or Cartesian path
+bound is implied. Mock Scene constructors are for tests, not trusted authority.
+
+### Pair policy review request (not implemented or approved)
+
+The following exact named pairs or explicitly enumerated groups need Master
+and mechanical/materials review before runtime. They are candidate structural
+interfaces, NOT a list of automatic exemptions. A joint connection alone does
+not prove that overlap outside its mating interface is acceptable.
+
+- rail_bed/carriage; carriage/pedestal; pedestal/pedestal_transition;
+  pedestal_transition/shoulder_housing: inspect guide and mating volume.
+- shoulder_housing/upper_arm; upper_arm/elbow_housing; elbow_housing/forearm;
+  forearm/wrist_housing; wrist_housing/coupling; coupling/holder; holder/pen:
+  inspect actual permitted joint and attachment interface geometry.
+- panel_backing/trunnion_left; panel_backing/trunnion_right; foot_left/post_left;
+  foot_right/post_right; post_left/trunnion_left; post_right/trunnion_right:
+  inspect static assembly interfaces.
+- panel_backing with clip_left_0, clip_left_1, clip_right_0, clip_right_1 in
+  non-miniature presets; panel_backing with clip_left_union and clip_right_union
+  in miniature: inspect retaining interfaces; do not exempt robot/clip pairs.
+
+Other observed unresolved pairs are **not** proposed exemptions: pedestal/shoulder_housing,
+upper_arm/forearm, pedestal/upper_arm, pedestal_transition/upper_arm,
+forearm/wig, forearm/panel_backing and each same-side clip/trunnion pair.
+Investigate geometry and alternate IK branches. Nominal pen/panel_backing is
+also unresolved: only actual nib-to-valid-surface contact within an approved
+phase-specific policy may be allowed. Do not exempt the entire temporary pen
+cylinder or any other robot/canvas pair. Coordinate Role 05 payload replacement;
+flange stem, guide detail, mount plate and actual tool/contact remain omitted by
+accepted properties. No change to canonical geometry or collision pairs here.
+
+### Observed negative evidence
+
+Small landscape vertical canvas, zero coordinates: 325 pairs, 296 established,
+24 uncertified and 5 intersection witnesses (pedestal_transition/shoulder_housing
+and the four clip/panel pairs). Zero is not a park pose. A nominal 100 mm centered
+horizontal stroke at s=0 with 10 mm sampling has 21 total targets (11 contact).
+The first contact pose gives 294 established, 25 uncertified and 6 intersection
+witnesses, including pedestal_transition/upper_arm. The first contact-to-contact
+joint-linear segment gives 294 pair sweeps established and 31 sample-rejected
+pairs, including forearm/wig, pen/panel_backing and pedestal_transition/upper_arm.
+This is a failed all-pair assessment of one IK branch, not proof that the stroke
+is globally infeasible. No exemptions applied, no motion authorized.
+
+Synthetic tests cover clear endpoints with an intervening translation or rotation
+collision, a quarter-interval collision after subdivision, an analytically clear
+path that initially exhausts its budget, and positive clearance bounds. All 50
+accepted configurations screen all pairs at zero, not a coverage guarantee.
+B3 integration, branch alternatives, transit and complete workspace evidence are
+still blocked on collision-policy/geometry resolution. MECH-I03 and runtime gate
+remain open. No formal V1 acceptance.
