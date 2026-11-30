@@ -171,3 +171,29 @@ in the reference Python environment. Revisions are not silently substituted.
 Tests use original synthetic source bytes and the shared reference tool definition
 (mock, not a live tool; its geometry artifact is a placeholder). No new dependencies.
 ART-01F will provide persisted example bundles and handoff evidence.
+
+## ART-01F: portable synthetic fixture handoff
+
+From the repository root, using the approved shared interpreter (no new installs):
+
+```bash
+source ~/.venvs/mr_robot_develop/bin/activate
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+  python -m mr_robot_art.handoff --repo-root "$PWD" \
+  --output "$HOME/Mr_Robot_ART01F_fixtures"
+```
+
+Choose a new output directory for every run; the generator refuses an existing
+one. The directory contains five original synthetic sources, twenty canonical
+`art_plan` records, twenty SVG planned-only previews, a mock tool definition and
+nonphysical placeholder geometry, and a local completion manifest. The manifest
+is not an interchange record. It binds artifact paths and hashes to each case,
+records the approved geometry identity, and describes synthetic approval scope.
+A missing completion manifest means generation did not finish successfully.
+The reference commit in the manifest identifies ART-01E, not a live Git query.
+
+Preview line widths are display-only; the previews do not represent contact,
+actual ink, feasibility or calibrated rendering. No tool geometry, speed,
+attachment, source publication rights or execution has been accepted by this
+fixture generation. See [ART-01 handoff](ART-01-handoff.md) for evidence and
+remaining integration gates. Do not commit generated bundles.
