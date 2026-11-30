@@ -1,0 +1,9 @@
+# Original procedural flat colors; no textures
+newmtl wood
+Kd 0.32 0.19 0.10
+newmtl plaster
+Kd 0.80 0.70 0.55
+newmtl metal
+Kd 0.25 0.27 0.29
+newmtl blank_canvas
+Kd 0.92 0.89 0.81
