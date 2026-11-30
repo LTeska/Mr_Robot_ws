@@ -73,3 +73,18 @@ authorization are provided. COL-DEC-002 remains provisional. Tools corrective
 requirements TOOL-CR-001-R1 (effective tool-specific bottom-out) and TOOL-CR-002-R1
 (preserve identified recovery obligations across later discontinuities) remain
 planning-only until exact corrected source acceptance and authorization.
+
+### INT-01C.2 — Tools offline profile
+
+`bash scripts/check_regression.sh --tools` requires a clean committed detached
+checkout of the accepted TOOL-01 component and Role 11 integration changes.
+`--robotics --tools` additionally requires the exact accepted B2 control subtree;
+no B3 policy or replacement collision assessment is enabled. The Tools profile
+registers both package test roots as one 173-test minimum, with the shared
+interpreter and exact subtree/artifact identities. The independent checker runs
+only after reference contracts, mechanical fixture verification, Tools tests and
+Tools Ruff pass. It uses synthetic observations and a private test-local recovery
+authorization boundary, not a runtime adapter. Mass verification is arithmetic
+against accepted mechanical ledgers and tool geometry; no integrated dynamics or
+replacement collision certification is asserted. Material checkpoints restore
+only material state; replay requires the ordered observations and recovery actions.

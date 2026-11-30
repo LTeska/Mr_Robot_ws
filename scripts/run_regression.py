@@ -19,8 +19,35 @@ ROBOTICS_SUITE = {"name": "robotics", "environment": "shared",
                   "tests": "src/mr_robot_control/tests", "minimum": 477,
                   "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"],
                   "lint": ["src/mr_robot_control"]}
+TOOLS_REGISTRY = ROOT / "config/regression-tools.json"
+TOOLS_SUBTREES = {"src/mr_robot_tools": "349d79dbf7784f653ed29062a2ba9b1cf532e65c",
+                  "src/mr_robot_materials": "e94c61205caad9cf3d381a9bc32761b63d4158dc"}
+TOOLS_HASHES = {
+    "src/mr_robot_tools/geometry/pen-v1.json":
+        "2ffe0fb864a5fae4384c415707cb00bdc5918dbd52cc6e23d1cd9129dfd13fce",
+    "src/mr_robot_tools/geometry/pen-v1-definition.json":
+        "79f3dada0f117402835d00b0f83a7722e84111aaf4c21e7c043e276e9de3237a",
+}
+TOOLS_SUITE = {"name": "tools", "environment": "shared", "minimum": 173,
+               "tests": ["src/mr_robot_tools/tests", "src/mr_robot_materials/tests"],
+               "imports": ["src/mr_robot_tools", "src/mr_robot_materials", "src/mr_robot_interfaces"],
+               "lint": ["src/mr_robot_tools", "src/mr_robot_materials"]}
+TOOLS_PROFILE = {"component_commit": "210a7432a256fee1150f92e875b61e65c973347e",
+                 "component_tree": "6caba35aa0c9ee19f4f2c29d3c472c52a9681d19",
+                 "subtrees": TOOLS_SUBTREES, "artifacts": TOOLS_HASHES, "suite": TOOLS_SUITE}
+
+
+def test_paths(suite):
+    paths = suite["tests"]
+    if isinstance(paths, str):
+        return [paths]
+    if suite != TOOLS_SUITE:
+        raise RegressionError("multiple test roots permitted only for exact Tools suite")
+    return paths
+
+
 REQUIRED = {
-    "foundation": ("shared", "tests", 149),
+    "foundation": ("shared", "tests", 168),
     "art": ("art", "src/mr_robot_art/tests", 352),
     "personality": ("shared", "src/mr_robot_personality/tests", 44),
     "mechanical": ("mechanical", "src/mr_robot_description/tests", 270),
@@ -96,7 +123,7 @@ def validate_registry(data: dict, files: set[str], root: Path = ROOT) -> list[di
         names.add(name)
         if s["environment"] not in PINS or type(s["minimum"]) is not int or s["minimum"] < 1:
             raise RegressionError(f"invalid interpreter or minimum: {name}")
-        test_root = repo_path(s["tests"], root).relative_to(root)
+        test_roots = [repo_path(p, root).relative_to(root) for p in test_paths(s)]
         if name in REQUIRED:
             env, path, minimum = REQUIRED[name]
             if (s["environment"], s["tests"]) != (env, path) or s["minimum"] < minimum:
@@ -106,7 +133,7 @@ def validate_registry(data: dict, files: set[str], root: Path = ROOT) -> list[di
                 raise RegressionError(f"missing {key} for {name}")
             for path in s[key]:
                 repo_path(path, root)
-        matched = [f for f in files if Path(f).is_relative_to(test_root)]
+        matched = [f for f in files if any(Path(f).is_relative_to(p) for p in test_roots)]
         if not matched:
             raise RegressionError(f"no test files for suite {name}")
         for f in matched:
@@ -121,10 +148,10 @@ def validate_registry(data: dict, files: set[str], root: Path = ROOT) -> list[di
     return suites
 
 
-def load_registry(robotics: bool) -> dict:
+def load_registry(robotics: bool, tools: bool = False) -> dict:
     data = json.loads(REGISTRY.read_text())
-    if any(s.get("name") == "robotics" for s in data["suites"]):
-        raise RegressionError("robotics must be registered only through the explicit profile")
+    if any(s.get("name") in {"robotics", "tools"} for s in data["suites"]):
+        raise RegressionError("domain suites must be registered only through explicit profiles")
     if robotics:
         profile = json.loads(ROBOTICS_REGISTRY.read_text())
         if profile != {
@@ -135,7 +162,28 @@ def load_registry(robotics: bool) -> dict:
         }:
             raise RegressionError("robotics profile differs from accepted source allocation")
         data["suites"].append(profile["suite"])
+    if tools:
+        profile = json.loads(TOOLS_REGISTRY.read_text())
+        if profile != TOOLS_PROFILE:
+            raise RegressionError("tools profile differs from accepted source allocation")
+        data["suites"].append(profile["suite"])
     return data
+
+
+def verify_tools_source() -> None:
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+    if git("branch", "--show-current") or git("status", "--porcelain", "--untracked-files=all"):
+        raise RegressionError("tools profile requires a clean committed detached worktree")
+    for path, expected in TOOLS_SUBTREES.items():
+        if git("rev-parse", f"HEAD:{path}") != expected:
+            raise RegressionError(f"tools source differs from accepted subtree: {path}")
+    for path, expected in TOOLS_HASHES.items():
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
+            raise RegressionError(f"tool artifact mismatch: {path}")
+    print(f"TOOLS PROFILE combined tree: {git('rev-parse', 'HEAD^{tree}')}; "
+          f"subtrees: {TOOLS_SUBTREES}; artifacts: {TOOLS_HASHES}", flush=True)
 
 
 def verify_robotics_source() -> None:
@@ -268,24 +316,26 @@ class StrictResults:
                                   f"missing calls={sorted(self.collected - self.passed)}")
 
 
-def run_worker(name: str, robotics: bool = False) -> None:
+def run_worker(name: str, robotics: bool = False, tools: bool = False) -> None:
     import pytest
 
     files = discover_tests()
-    suites = validate_registry(load_registry(robotics), files)
+    suites = validate_registry(load_registry(robotics, tools), files)
     suite = next(s for s in suites if s["name"] == name)
-    expected = {f for f in files if Path(f).is_relative_to(Path(suite["tests"]))}
+    expected = {f for f in files if any(Path(f).is_relative_to(Path(p)) for p in test_paths(suite))}
     plugin = StrictResults()
-    status = pytest.main(["-q", "--strict-markers", suite["tests"]], plugins=[plugin])
+    status = pytest.main(["-q", "--strict-markers", *test_paths(suite)], plugins=[plugin])
     if status != 0:
         raise RegressionError(f"pytest exit {status} for {name}")
     plugin.verify(expected, suite["minimum"])
     print(f"STRICT PASS {name}: {len(plugin.passed)} tests, {len(expected)} files", flush=True)
 
 
-def run_all(shared: str, mechanical: str, art: str, robotics: bool = False) -> None:
+def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tools: bool = False) -> None:
     files = discover_tests()
-    suites = validate_registry(load_registry(robotics), files)
+    suites = validate_registry(load_registry(robotics, tools), files)
+    if tools:
+        verify_tools_source()
     if robotics:
         verify_robotics_source()
     print(f"HEAD: {subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}",
@@ -318,7 +368,7 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False) -> N
     if results[-1][1] == "FAIL":
         raise RegressionError("documentation integrity failed; contract and package checks BLOCKED")
     step("reference contracts", [shared, "docs/interfaces/validate_contracts.py"])
-    profile_args = ["--robotics"] if robotics else []
+    profile_args = (["--robotics"] if robotics else []) + (["--tools"] if tools else [])
 
     def run_suite(suite, fixture_env=None):
         exe = interpreters[suite["environment"]]
@@ -328,7 +378,7 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False) -> N
         step(f"{suite['name']} Ruff", [exe, "-m", "ruff", "check", *suite["lint"]])
 
     for suite in suites:
-        if suite["name"] != "robotics":
+        if suite["name"] not in {"robotics", "tools"}:
             run_suite(suite)
     # Fresh scratch directory, never inside the checkout; no fixture overwrite.
     with tempfile.TemporaryDirectory(prefix="mr-robot-regression-", dir="/tmp") as scratch:
@@ -347,6 +397,18 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False) -> N
                                                      kind, str(output / kind)])
             else:
                 results.append((f"{kind} fixture verification", "BLOCKED"))
+        if tools:
+            if all((name, "PASS") in results for name in
+                   ("reference contracts", "mechanical fixture verification")):
+                run_suite(TOOLS_SUITE)
+                if all((name, "PASS") in results for name in ("tools pytest", "tools Ruff")):
+                    step("tools compatibility", [shared, "scripts/check_tools_compatibility.py",
+                         str(output / "mechanical")], imports=TOOLS_SUITE["imports"])
+                else:
+                    results.append(("tools compatibility", "BLOCKED"))
+            else:
+                for name in ("tools pytest", "tools Ruff", "tools compatibility"):
+                    results.append((name, "BLOCKED"))
         if robotics:
             verified = all((f"{kind} fixture verification", "PASS") in results
                            for kind in ("mechanical", "art"))
@@ -364,9 +426,12 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False) -> N
         print(f"{status:4} {name}", flush=True)
     if any(status != "PASS" for _, status in results):
         raise RegressionError("one or more checks failed or blocked")
+    if tools:
+        verify_tools_source()
     if robotics:
         verify_robotics_source()
-    print(("INT-01C ROBOTICS OFFLINE REGRESSION PASSED (runtime not included)" if robotics
+    print(("INT-01C TOOLS OFFLINE REGRESSION PASSED (runtime not included)" if tools else
+           "INT-01C ROBOTICS OFFLINE REGRESSION PASSED (runtime not included)" if robotics
            else "INT-01B.1 OFFLINE REGRESSION PASSED (runtime not included)"), flush=True)
 
 
@@ -376,13 +441,14 @@ def main() -> int:
     parser.add_argument("--mechanical")
     parser.add_argument("--art")
     parser.add_argument("--robotics", action="store_true")
+    parser.add_argument("--tools", action="store_true")
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         if args.worker:
-            run_worker(args.worker, args.robotics)
+            run_worker(args.worker, args.robotics, args.tools)
         elif args.shared and args.mechanical and args.art:
-            run_all(args.shared, args.mechanical, args.art, args.robotics)
+            run_all(args.shared, args.mechanical, args.art, args.robotics, args.tools)
         else:
             parser.error("all three approved interpreters are required")
     except (RegressionError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:

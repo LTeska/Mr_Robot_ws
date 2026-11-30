@@ -1,0 +1,30 @@
+{
+  "component_commit": "210a7432a256fee1150f92e875b61e65c973347e",
+  "component_tree": "6caba35aa0c9ee19f4f2c29d3c472c52a9681d19",
+  "subtrees": {
+    "src/mr_robot_tools": "349d79dbf7784f653ed29062a2ba9b1cf532e65c",
+    "src/mr_robot_materials": "e94c61205caad9cf3d381a9bc32761b63d4158dc"
+  },
+  "artifacts": {
+    "src/mr_robot_tools/geometry/pen-v1.json": "2ffe0fb864a5fae4384c415707cb00bdc5918dbd52cc6e23d1cd9129dfd13fce",
+    "src/mr_robot_tools/geometry/pen-v1-definition.json": "79f3dada0f117402835d00b0f83a7722e84111aaf4c21e7c043e276e9de3237a"
+  },
+  "suite": {
+    "name": "tools",
+    "environment": "shared",
+    "minimum": 173,
+    "tests": [
+      "src/mr_robot_tools/tests",
+      "src/mr_robot_materials/tests"
+    ],
+    "imports": [
+      "src/mr_robot_tools",
+      "src/mr_robot_materials",
+      "src/mr_robot_interfaces"
+    ],
+    "lint": [
+      "src/mr_robot_tools",
+      "src/mr_robot_materials"
+    ]
+  }
+}

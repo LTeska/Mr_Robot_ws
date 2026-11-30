@@ -11,8 +11,12 @@ for interpreter in "$shared" "$mechanical" "$art"; do
         exit 1
     fi
 done
-if [[ $# -gt 1 || ( $# -eq 1 && "$1" != --robotics ) ]]; then
-    printf 'Usage: %s [--robotics]\n' "$0" >&2
-    exit 2
-fi
+seen=" "
+for option in "$@"; do
+    if [[ ( "$option" != --robotics && "$option" != --tools ) || "$seen" == *" $option "* ]]; then
+        printf 'Usage: %s [--robotics] [--tools]\n' "$0" >&2
+        exit 2
+    fi
+    seen+="$option "
+done
 exec "$shared" -I scripts/run_regression.py --shared "$shared" --mechanical "$mechanical" --art "$art" "$@"
