@@ -8,11 +8,12 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 REQUIRED = {
-    "foundation": ("shared", "tests", 93),
+    "foundation": ("shared", "tests", 113),
     "art": ("shared", "src/mr_robot_art/tests", 352),
     "personality": ("shared", "src/mr_robot_personality/tests", 44),
     "mechanical": ("mechanical", "src/mr_robot_description/tests", 270),
@@ -230,12 +231,29 @@ def run_all(shared: str, mechanical: str) -> None:
         step(f"{suite['name']} pytest", [exe, str(Path(__file__).resolve()), "--worker", suite["name"]],
              imports=suite["imports"])
         step(f"{suite['name']} Ruff", [exe, "-m", "ruff", "check", *suite["lint"]])
+    # Fresh scratch directory, never inside the checkout; no fixture overwrite.
+    with tempfile.TemporaryDirectory(prefix="mr-robot-regression-", dir="/tmp") as scratch:
+        output = Path(scratch)
+        if output.resolve().is_relative_to(ROOT.resolve()):
+            raise RegressionError("fixture scratch directory must be outside repository")
+        for kind, command, imports in (
+            ("mechanical", [mechanical, "src/mr_robot_description/scripts/generate_review_fixtures.py",
+                            "--output", str(output / "mechanical")], ["src/mr_robot_description"]),
+            ("art", [shared, "-m", "mr_robot_art.handoff", "--repo-root", str(ROOT),
+                     "--output", str(output / "art")], ["src/mr_robot_art", "src/mr_robot_interfaces"]),
+        ):
+            step(f"{kind} fixture generation", command, imports=imports)
+            if results[-1][1] == "PASS":
+                step(f"{kind} fixture verification", [shared, "scripts/verify_regression_fixtures.py",
+                                                     kind, str(output / kind)])
+            else:
+                results.append((f"{kind} fixture verification", "BLOCKED"))
     print("\n===== OFFLINE REGRESSION SUMMARY =====", flush=True)
     for name, status in results:
         print(f"{status:4} {name}", flush=True)
     if any(status == "FAIL" for _, status in results):
         raise RegressionError("one or more checks failed")
-    print("INT-01A OFFLINE REGRESSION PASSED (fixture regeneration and runtime not included)", flush=True)
+    print("INT-01B OFFLINE REGRESSION PASSED (runtime not included)", flush=True)
 
 
 def main() -> int:

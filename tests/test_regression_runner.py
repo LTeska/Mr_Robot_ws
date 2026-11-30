@@ -145,7 +145,7 @@ def test_real_pytest_hook(tmp_path, body, success):
     assert (result.returncode == 0) == success, result.stdout + result.stderr
 
 
-@pytest.mark.parametrize("fail", [None, "pip", "manifest", "worker", "ruff"])
+@pytest.mark.parametrize("fail", [None, "pip", "manifest", "worker", "ruff", "fixture_generation", "fixture_verification"])
 def test_orchestrator_reports_failure_and_blocks_dependents(monkeypatch, capsys, fail):
     commands = []
     monkeypatch.setattr(runner, "probe", lambda exe, role: {"prefix": f"/env/{role}"})
@@ -160,17 +160,19 @@ def test_orchestrator_reports_failure_and_blocks_dependents(monkeypatch, capsys,
         if ((fail == "pip" and "pip" in command)
                 or (fail == "manifest" and "sha256sum" in command)
                 or (fail == "worker" and "--worker" in command and "art" in command)
-                or (fail == "ruff" and "ruff" in command and "src/mr_robot_art" in command)):
+                or (fail == "ruff" and "ruff" in command and "src/mr_robot_art" in command)
+                or (fail == "fixture_generation" and "mr_robot_art.handoff" in command)
+                or (fail == "fixture_verification" and "scripts/verify_regression_fixtures.py" in command)):
             raise subprocess.CalledProcessError(1, command)
 
     monkeypatch.setattr(runner.subprocess, "run", execute)
     if fail:
         with pytest.raises(runner.RegressionError):
             runner.run_all("shared-python", "mech-python")
-        assert "INT-01A OFFLINE REGRESSION PASSED" not in capsys.readouterr().out
+        assert "INT-01B OFFLINE REGRESSION PASSED" not in capsys.readouterr().out
     else:
         runner.run_all("shared-python", "mech-python")
-        assert "INT-01A OFFLINE REGRESSION PASSED" in capsys.readouterr().out
+        assert "INT-01B OFFLINE REGRESSION PASSED" in capsys.readouterr().out
     workers = [c for c in commands if "--worker" in c]
     if fail in {"pip", "manifest"}:
         assert workers == []
@@ -178,3 +180,11 @@ def test_orchestrator_reports_failure_and_blocks_dependents(monkeypatch, capsys,
         assert [c[-1] for c in workers] == ["foundation", "art", "personality", "mechanical"]
         assert [c[0] for c in workers] == ["shared-python"] * 3 + ["mech-python"]
         assert len([c for c in commands if "ruff" in c]) == 4
+
+        generators = [c for c in commands if "--output" in c]
+        verifiers = [c for c in commands if "scripts/verify_regression_fixtures.py" in c]
+        assert [c[0] for c in generators] == ["mech-python", "shared-python"]
+        assert [c[-2] for c in verifiers] == (["mechanical"] if fail == "fixture_generation"
+                                               else ["mechanical", "art"])
+        assert all(not Path(c[-1]).is_relative_to(ROOT) for c in generators)
+        assert all(not Path(c[-1]).exists() for c in generators)

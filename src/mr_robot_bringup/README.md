@@ -5,7 +5,7 @@ launch is provided until the platform is validated and domain packages expose
 reviewed interfaces. Pure interchange code is independently discoverable via
 root `pyproject.toml`; it does not require colcon, ROS, Gazebo or Blender.
 
-## INT-01A offline regression
+## INT-01B offline regression
 
 From the dedicated approved checkout, run:
 
@@ -32,5 +32,14 @@ review. Tests must use the repository's conventional `test_*.py` or `*_test.py`
 names. A minimum is a count regression guard, not a proof of identical node IDs.
 Review Git status and the full terminal output as evidence; a failed preflight
 blocks dependent checks. Any nonzero runner status is failure. This increment
-covers offline regression only; fixture regeneration, adapters and runtime
+covers offline regression and fixture reproducibility; adapters and runtime
 verification are separate gates. No Gazebo/Blender launch or V1 acceptance.
+
+The runner regenerates the accepted Wave A mechanical and ART-01F fixtures
+using their existing generators in fresh `/tmp` directories outside Git,
+then verifies the exact manifest SHA-256 values from WAVE-A-001 and all listed
+file hashes (and artistic byte counts). It rejects missing, extra or symlink
+files; scratch bundles are removed even after failure. A generator failure
+blocks its verifier and fails the overall run. The output records manifest
+hashes and counts; these are private synthetic/offline evidence, never actual
+contact or execution. No new environment or dependencies are required.
