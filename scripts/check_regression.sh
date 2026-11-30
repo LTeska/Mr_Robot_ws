@@ -12,11 +12,21 @@ for interpreter in "$shared" "$mechanical" "$art"; do
     fi
 done
 seen=" "
-for option in "$@"; do
-    if [[ ( "$option" != --robotics && "$option" != --tools ) || "$seen" == *" $option "* ]]; then
-        printf 'Usage: %s [--robotics] [--tools]\n' "$0" >&2
+args=("$@")
+while (($#)); do
+    option="$1"
+    shift
+    if [[ ( "$option" != --robotics && "$option" != --tools && "$option" != --mechanical-policy-inputs ) || "$seen" == *" $option "* ]]; then
+        printf 'Usage: %s [--robotics --tools --mechanical-policy-inputs DIR] [--tools]\n' "$0" >&2
         exit 2
     fi
     seen+="$option "
+    if [[ "$option" == --mechanical-policy-inputs ]]; then
+        if (($# == 0)) || [[ "$1" == --* || -z "$1" ]]; then
+            printf 'FAIL: --mechanical-policy-inputs requires a directory\n' >&2
+            exit 2
+        fi
+        shift
+    fi
 done
-exec "$shared" -I scripts/run_regression.py --shared "$shared" --mechanical "$mechanical" --art "$art" "$@"
+exec "$shared" -I scripts/run_regression.py --shared "$shared" --mechanical "$mechanical" --art "$art" "${args[@]}"

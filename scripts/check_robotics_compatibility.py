@@ -1,5 +1,6 @@
 """Independent offline interface checks; no contact or motion authorization."""
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -12,6 +13,7 @@ from mr_robot_control.collision import (
 )
 from mr_robot_control.collision_policy import check_world_witness, review_configuration, review_segment
 from mr_robot_control.kinematics import forward
+from mr_robot_control.mechanical_interfaces import review_mechanical_configuration, review_mechanical_segment
 from mr_robot_control.tool_geometry import (
     load_tool_scene, inverse_actual_tcp, review_tool_configuration, review_tool_segment,
 )
@@ -224,6 +226,167 @@ def check_tool_transforms(mech, artifacts):
     print('TOOL GEOMETRY PASS: annular bore, tapered nib, modeled TCP, compensated IK, 378-pair rejected sweep')
 
 
+# Independent review register; no imports of domain-private candidate derivation.
+ASSEMBLY_PAIRS = {
+    tuple(sorted(pair)) for pair in (
+        ('pedestal_transition', 'shoulder_housing'), ('shoulder_housing', 'upper_arm'),
+        ('upper_arm', 'elbow_housing'), ('elbow_housing', 'forearm'),
+        ('forearm', 'wrist_housing'), ('wrist_housing', 'coupling'),
+        ('post_left', 'trunnion_left'), ('post_right', 'trunnion_right'),
+        ('panel_backing', 'clip_left_0'), ('panel_backing', 'clip_left_1'),
+        ('panel_backing', 'clip_left_union'), ('panel_backing', 'clip_right_0'),
+        ('panel_backing', 'clip_right_1'), ('panel_backing', 'clip_right_union'),
+    )
+}
+BOUNDARY_PAIRS = {
+    tuple(sorted(pair)) for pair in (
+        ('rail_bed', 'carriage'), ('carriage', 'pedestal'),
+        ('pedestal', 'pedestal_transition'), ('post_left', 'foot_left'),
+        ('post_right', 'foot_right'), ('panel_backing', 'trunnion_left'),
+        ('panel_backing', 'trunnion_right'),
+    )
+}
+INTERFERENCE_PAIRS = {
+    ('pedestal_transition', 'upper_arm'), ('pedestal', 'upper_arm'),
+    ('forearm', 'upper_arm'), ('forearm', 'wig'), ('forearm', 'panel_backing'),
+}
+
+
+def check_mechanical_candidates(mech, artifacts, inputs):
+    """Review-only: check authority separately from candidate output and raw pairs."""
+    data = json.loads((inputs / 'COL-DEC-004-mechanical-bindings.json').read_bytes())
+    ref = json.loads((inputs / 'INT-01C-COL-I02-signed-gap-reference.json').read_bytes())
+    reference = {(r['configuration'], tuple(r['pair'])): r for r in ref['records']}
+    require(len(reference) == len(ref['records']) == 350, 'boundary reference inventory')
+    authority = {tuple(sorted(c['pair'])): c for c in data['candidates']}
+    families = ASSEMBLY_PAIRS | BOUNDARY_PAIRS
+    require(set(authority) == families and len(data['candidates']) == 21
+            and not families & INTERFERENCE_PAIRS, 'candidate authority inventory')
+    bound = {f['kinematics_file']: f for f in data['fixtures']}
+    require(len(bound) == len(data['fixtures']) == 50
+            and set(bound) == {p.name for p in mech.glob('*.kinematics.json')}, 'fixture binding inventory')
+    counts = Counter()
+    seen = set()
+    seen_families = set()
+    for name, f in sorted(bound.items()):
+        cfg = name.removesuffix('.kinematics.json')
+        kin_bytes = (mech / name).read_bytes()
+        prop_name = name.replace('.kinematics.json', '.properties.json')
+        prop_bytes = (mech / prop_name).read_bytes()
+        kin, props = json.loads(kin_bytes), json.loads(prop_bytes)
+        ids = {p['id']: p for p in props['collision_proxies']}
+        expected = {pair for pair in families if set(pair) <= set(ids)}
+        require(f['properties_file'] == prop_name
+                and f['kinematics_sha256'] == sha256(kin_bytes).hexdigest()
+                and f['properties_sha256'] == sha256(prop_bytes).hexdigest()
+                and f['frame_edges'] == kin['joints']
+                and f['configuration'] == kin['canvas_configuration'] == props['canvas_configuration']
+                and f['proxy_count'] == len(ids) and f['pair_count'] == len(ids)*(len(ids)-1)//2
+                and {tuple(sorted(p)) for p in f['applicable_candidate_pairs']} == expected
+                and len(f['applicable_candidate_pairs']) == len(expected)
+                and f['proxy_definitions'] == {i: ids[i] for pair in expected for i in pair},
+                f'{cfg}: immutable mechanical binding mismatch')
+        original = review_mechanical_configuration(ROOT, mech, name, inputs, ZERO, phase='park')
+        replacement = review_mechanical_configuration(ROOT, mech, name, inputs, (*ZERO, .003),
+                                                      phase='park', tool_artifacts=artifacts)
+        require(original.original == review_configuration(ROOT, mech, name, ZERO, phase='park')
+                and replacement.original == review_tool_configuration(ROOT, mech, name, artifacts,
+                                                                      (*ZERO, .003), phase='park')
+                and original.status == replacement.status == 'CONFIGURATION_REJECTED',
+                f'{cfg}: original result changed')
+        require(original.candidates_start == replacement.candidates_start
+                and not original.candidates_end and original.interpolation is None,
+                f'{cfg}: mechanical candidates changed under replacement')
+        indexed = {c.pair: c for c in original.candidates_start}
+        require(set(indexed) == expected and len(indexed) == len(original.candidates_start),
+                f'{cfg}: candidate inventory')
+        seen_families.update(indexed)
+        for pair, c in indexed.items():
+            a = authority[pair]
+            require(c.kind == a['classification'] and c.reference_frame == a['reference_frame']
+                    and c.nominal_set == a['permitted_set'] and c.relationship == a['relative_relationship']
+                    and c.candidate_disposition == 'CANDIDATE_UNRESOLVED'
+                    and not c.nominal_contained and original.candidate(pair[::-1]) == c,
+                    f'{cfg}/{pair}: review authority or disposition')
+            if pair in ASSEMBLY_PAIRS:
+                require(c.kind == 'assembly_overlap_candidate' and c.topology == 'VOLUMETRIC_OVERLAP'
+                        and c.boundary_gap_m is None and c.status == 'SOURCE_OVERLAP_SET_DERIVED_REVIEW_ONLY',
+                        f'{cfg}/{pair}: overlap diagnostic')
+                counts['assembly'] += 1
+            else:
+                key = (cfg, pair)
+                r = reference[key]
+                seen.add(key)
+                gap = Fraction(c.boundary_gap_m)
+                sign = 'positive_gap' if gap > 0 else 'negative_gap' if gap < 0 else 'coincident'
+                topology = 'DISJOINT' if gap > 0 else 'VOLUMETRIC_OVERLAP' if gap < 0 else 'BOUNDARY_CONTACT'
+                require(c.kind == 'bounded_interface_contact_candidate'
+                        and gap == Fraction(r['signed_gap_m_exact']) and c.topology == topology
+                        and sign == r['represented_axial_relation']
+                        and r['kinematics_sha256'] == f['kinematics_sha256']
+                        and r['properties_sha256'] == f['properties_sha256']
+                        and r['policy_disposition'] == 'REVIEW_ONLY_UNRESOLVED',
+                        f'{cfg}/{pair}: exact boundary representation mismatch')
+                counts[sign] += 1
+        counts['original_pairs'] += len(original.original.pairs)
+        counts['replacement_pairs'] += len(replacement.original.pairs)
+    require(seen == set(reference) and seen_families == families
+            and counts == {'assembly': 580, 'coincident': 210, 'positive_gap': 70, 'negative_gap': 70,
+                           'original_pairs': 15760, 'replacement_pairs': 18370}, 'candidate population mismatch')
+    print(f'MECHANICAL CANDIDATE PASS: 21 families / 930 unresolved instances; {dict(counts)}')
+    # Independent endpoint/interior comparison for representative miniature and full inventories.
+    for name in ('miniature-landscape-30.kinematics.json', 'small-landscape-90.kinematics.json'):
+        scene = load_scene(ROOT, mech, name)
+        lo = tuple(e.limits[0] for e in scene.model.moving)
+        hi = tuple(e.limits[1] for e in scene.model.moving)
+        mid = tuple((a+b)/2 for a, b in zip(lo, hi))
+        sweep = review_mechanical_segment(ROOT, mech, name, inputs, lo, hi, max_depth=0)
+        middle = review_mechanical_configuration(ROOT, mech, name, inputs, mid, phase='transit')
+        require(sweep.original == review_segment(ROOT, mech, name, lo, hi, max_depth=0)
+                and sweep.status == 'SEGMENT_REJECTED'
+                and sweep.interpolation == 'FIXED_FIXTURE_AFFINE_COORDINATES', 'fixed-fixture sweep changed')
+        first = {c.pair: c for c in sweep.candidates_start}
+        last = {c.pair: c for c in sweep.candidates_end}
+        centre = {c.pair: c for c in middle.candidates_start}
+        dispositions = dict(sweep.swept_candidate_dispositions)
+        require(set(first) == set(last) == set(centre) == set(dispositions)
+                and all(v == 'CANDIDATE_UNRESOLVED' for v in dispositions.values()), 'swept candidate disposition')
+        rail = ('carriage', 'rail_bed')
+        for pair in first:
+            if pair != rail:
+                require(first[pair] == last[pair] == centre[pair], 'fixed interface invariance')
+            else:
+                require(first[pair].boundary_gap_m == last[pair].boundary_gap_m == centre[pair].boundary_gap_m == '0',
+                        'rail boundary residual changed')
+                for axis0, axis1, axism in zip(first[pair].axis_bounds, last[pair].axis_bounds,
+                                               centre[pair].axis_bounds):
+                    require(all((Fraction(a)+Fraction(b))/2 == Fraction(m)
+                                for a, b, m in zip(axis0, axis1, axism)), 'rail affine midpoint')
+    name = 'small-landscape-90.kinematics.json'
+    compression = review_mechanical_segment(ROOT, mech, name, inputs, (*ZERO, 0.), (*ZERO, .006),
+                                            max_depth=0, tool_artifacts=artifacts)
+    require(compression.original == review_tool_segment(ROOT, mech, name, artifacts, (*ZERO, 0.), (*ZERO, .006),
+                                                       max_depth=0)
+            and compression.status == 'SEGMENT_REJECTED'
+            and compression.candidates_start == compression.candidates_end
+            and all(status == 'CANDIDATE_UNRESOLVED' for _, status in compression.swept_candidate_dispositions),
+            'compression changed candidate applicability')
+    canvas = load_canvas(ROOT, mech, name)
+    stroke = assess(canvas, targets(canvas, ((-.05, 0.), (.05, 0.))), (0.,), reference=ZERO)
+    require(stroke.selected is not None and len(stroke.selected.samples) == 21, 'stroke witness inventory')
+    for sample in stroke.selected.samples:
+        reviewed = review_mechanical_configuration(ROOT, mech, name, inputs, sample.coordinates,
+                                                   phase=sample.target.phase)
+        raw = {p.pair: p for p in reviewed.original.pairs}
+        require(reviewed.original == review_configuration(ROOT, mech, name, sample.coordinates,
+                                                           phase=sample.target.phase)
+                and reviewed.status == 'CONFIGURATION_REJECTED'
+                and not {c.pair for c in reviewed.candidates_start} & INTERFERENCE_PAIRS
+                and all(raw[p].status != CLEAR for p in INTERFERENCE_PAIRS- {('forearm', 'panel_backing')}),
+                'original interference rejection changed')
+    print('MECHANICAL AFFINE PASS: miniature/full endpoints and midpoint, compression and stroke rejection; review only')
+
+
 def main():
     mech = Path(os.environ['ROB_MECH_FIXTURES'])
     art = Path(os.environ['ROB_ART_FIXTURES'])
@@ -231,6 +394,7 @@ def main():
     check_inventory(mech, artifacts)
     check_synthetic_sweeps(check_art_and_collision(mech, art))
     check_tool_transforms(mech, artifacts)
+    check_mechanical_candidates(mech, artifacts, Path(os.environ['ROB_MECH_POLICY_INPUTS']))
     print('ROBOTICS COMPATIBILITY PASS: offline only; no collision exemptions or motion authority')
 
 

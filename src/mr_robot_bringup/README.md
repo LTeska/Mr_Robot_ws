@@ -59,10 +59,11 @@ ART-02 implementation registration is a separate reviewed increment.
 ### INT-01C robotics profile (offline only)
 
 The default runner remains for the accepted standalone integration configuration.
-`bash scripts/check_regression.sh --robotics --tools` requires a clean committed
-detached combined worktree with exact accepted ROB-01B3.2T and TOOL-01 subtrees.
+`bash scripts/check_regression.sh --robotics --tools --mechanical-policy-inputs DIR`
+requires a clean committed detached combined worktree with exact accepted
+ROB-01B3.2M and TOOL-01 subtrees.
 Build under INT-DEC-P14 using owner-verified component commits and trees; retain
-combined tree identity. Do not merge domain branches. The 669 cumulative robotics
+combined tree identity. Do not merge domain branches. The 870 cumulative robotics
 cases run once, after reference contracts, both fixture verifications, Tools
 regression and Tools compatibility pass. The accepted tool artifact directory is
 supplied by the runner; inherited ROB_* overrides are removed. The checker
@@ -70,13 +71,20 @@ retains the original 15,760 pair inventory and diagnostic sweep and checks the
 replacement 18,370 logical pairs, raw retained classifications, supplemental
 witnesses, modeled TCP and compression sweep. No executable interface allowances,
 measured contact, integrated mass ledger or runtime authorization are provided.
-B3.2M and COL-DEC-005/006 candidate activation remain outside this profile.
+DIR must be outside the checkout and contain the exact Role 02 recommendation,
+binding JSON and independent Role 11 COL-I02 signed-gap reference. The runner
+checks all three hashes, copies verified bytes into a fresh scratch directory,
+strips inherited ROB_* paths, and rechecks staged bytes before and after robotics.
+The checker independently verifies exact binding, 21 review-only families, 930
+instances, original results, signed gaps, and fixed-fixture affine diagnostics.
+R1 and executable candidate activation remain outside this profile.
 
 ### INT-01C.2 — Tools offline profile
 
 `bash scripts/check_regression.sh --tools` requires a clean committed detached
 checkout of the accepted TOOL-01 component and Role 11 integration changes.
-`--robotics --tools` additionally enables the exact accepted B3.2T control subtree;
+`--robotics --tools --mechanical-policy-inputs DIR` additionally enables the
+exact accepted B3.2M control subtree;
 no executable collision allowances are enabled. The Tools profile
 registers both package test roots as one 173-test minimum, with the shared
 interpreter and exact subtree/artifact identities. The independent checker runs

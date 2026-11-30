@@ -14,11 +14,19 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 ROBOTICS_REGISTRY = ROOT / "config/regression-robotics.json"
-ROBOTICS_SUBTREE = "93a4086b2307a59f264687493804a616b35ea1c7"
+ROBOTICS_SUBTREE = "6f23dcc59864b322e9055a56780f09b21437d79b"
 ROBOTICS_SUITE = {"name": "robotics", "environment": "shared",
-                  "tests": "src/mr_robot_control/tests", "minimum": 669,
+                  "tests": "src/mr_robot_control/tests", "minimum": 870,
                   "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"],
                   "lint": ["src/mr_robot_control"]}
+MECHANICAL_POLICY_HASHES = {
+    "COL-DEC-004-mechanical-bindings.json":
+        "27017e173ff77d1941a225fc0a14784b23b7941c1a4c4f619c949324010b7ca3",
+    "COL-DEC-004-mechanical-recommendation.md":
+        "68b1817a2f565f1e929763d10c5dde64be3dc884bcfcdf94aeded856e4c210c1",
+    "INT-01C-COL-I02-signed-gap-reference.json":
+        "938bcd158aa37d4f71427c7c9ab79e0b318a1bf55fcd2cd1738eab6570cfa309",
+}
 TOOLS_REGISTRY = ROOT / "config/regression-tools.json"
 TOOLS_SUBTREES = {"src/mr_robot_tools": "349d79dbf7784f653ed29062a2ba9b1cf532e65c",
                   "src/mr_robot_materials": "e94c61205caad9cf3d381a9bc32761b63d4158dc"}
@@ -47,7 +55,7 @@ def test_paths(suite):
 
 
 REQUIRED = {
-    "foundation": ("shared", "tests", 171),
+    "foundation": ("shared", "tests", 178),
     "art": ("art", "src/mr_robot_art/tests", 352),
     "personality": ("shared", "src/mr_robot_personality/tests", 44),
     "mechanical": ("mechanical", "src/mr_robot_description/tests", 270),
@@ -157,8 +165,8 @@ def load_registry(robotics: bool, tools: bool = False) -> dict:
     if robotics:
         profile = json.loads(ROBOTICS_REGISTRY.read_text())
         if profile != {
-            "component_commit": "bdc24b38f183b202380162a1de61eb9b6b78d903",
-            "component_tree": "4c16411985209215bfd7812ad82c6b8f819ca77a",
+            "component_commit": "246d20643d253827855eb31a4d61f458725118aa",
+            "component_tree": "3a26c3dbec4cf97f1f8025866737fa07fab9bb28",
             "control_subtree": ROBOTICS_SUBTREE,
             "suite": ROBOTICS_SUITE,
         }:
@@ -186,6 +194,33 @@ def verify_tools_source() -> None:
             raise RegressionError(f"tool artifact mismatch: {path}")
     print(f"TOOLS PROFILE combined tree: {git('rev-parse', 'HEAD^{tree}')}; "
           f"subtrees: {TOOLS_SUBTREES}; artifacts: {TOOLS_HASHES}", flush=True)
+
+
+def read_policy_inputs(directory: Path) -> dict[str, bytes]:
+    if directory.is_symlink() or not directory.is_dir():
+        raise RegressionError("mechanical policy inputs require an actual directory")
+    if directory.resolve().is_relative_to(ROOT.resolve()):
+        raise RegressionError("mechanical policy inputs must be outside the checkout")
+    blobs = {}
+    for name, digest in MECHANICAL_POLICY_HASHES.items():
+        path = directory / name
+        if path.is_symlink() or not path.is_file():
+            raise RegressionError(f"missing or symlink mechanical policy input: {name}")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise RegressionError(f"mechanical policy artifact mismatch: {name}")
+        blobs[name] = raw
+    return blobs
+
+
+def stage_policy_inputs(directory: Path, destination: Path) -> Path:
+    blobs = read_policy_inputs(directory)
+    destination.mkdir()
+    for name, raw in blobs.items():
+        (destination / name).write_bytes(raw)
+    read_policy_inputs(destination)
+    print(f"MECHANICAL REVIEW INPUTS: {MECHANICAL_POLICY_HASHES}", flush=True)
+    return destination
 
 
 def verify_robotics_source() -> None:
@@ -333,13 +368,17 @@ def run_worker(name: str, robotics: bool = False, tools: bool = False) -> None:
     print(f"STRICT PASS {name}: {len(plugin.passed)} tests, {len(expected)} files", flush=True)
 
 
-def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tools: bool = False) -> None:
+def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tools: bool = False,
+            policy_inputs: Path | None = None) -> None:
+    if robotics != (policy_inputs is not None):
+        raise RegressionError("--robotics requires explicit --mechanical-policy-inputs, and vice versa")
     files = discover_tests()
     suites = validate_registry(load_registry(robotics, tools), files)
     if tools:
         verify_tools_source()
     if robotics:
         verify_robotics_source()
+        read_policy_inputs(policy_inputs)
     print(f"HEAD: {subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}",
           flush=True)
     subprocess.run(["git", "status", "--short", "--branch"], cwd=ROOT, check=True)
@@ -387,6 +426,8 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
         output = Path(scratch)
         if output.resolve().is_relative_to(ROOT.resolve()):
             raise RegressionError("fixture scratch directory must be outside repository")
+        if robotics:
+            staged_policy = stage_policy_inputs(policy_inputs, output / "mechanical-policy")
         for kind, command, imports in (
             ("mechanical", [mechanical, "src/mr_robot_description/scripts/generate_review_fixtures.py",
                             "--output", str(output / "mechanical")], ["src/mr_robot_description"]),
@@ -412,13 +453,15 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
                 for name in ("tools pytest", "tools Ruff", "tools compatibility"):
                     results.append((name, "BLOCKED"))
         if robotics:
+            read_policy_inputs(staged_policy)
             verified = all((f"{kind} fixture verification", "PASS") in results
                            for kind in ("mechanical", "art"))
             if verified and all((name, "PASS") in results for name in
                                 ("reference contracts", "tools pytest", "tools Ruff", "tools compatibility")):
                 fixture_env = {"ROB_MECH_FIXTURES": str(output / "mechanical"),
                                "ROB_ART_FIXTURES": str(output / "art"),
-                               "ROB_TOOL_ARTIFACTS": str(ROOT / "src/mr_robot_tools/geometry")}
+                               "ROB_TOOL_ARTIFACTS": str(ROOT / "src/mr_robot_tools/geometry"),
+                               "ROB_MECH_POLICY_INPUTS": str(staged_policy)}
                 run_suite(ROBOTICS_SUITE, fixture_env)
                 if all((name, "PASS") in results for name in ("robotics pytest", "robotics Ruff")):
                     step("robotics compatibility", [shared, "scripts/check_robotics_compatibility.py"],
@@ -428,6 +471,7 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
             else:
                 for name in ("robotics pytest", "robotics Ruff", "robotics compatibility"):
                     results.append((name, "BLOCKED"))
+            read_policy_inputs(staged_policy)
     print("\n===== OFFLINE REGRESSION SUMMARY =====", flush=True)
     for name, status in results:
         print(f"{status:4} {name}", flush=True)
@@ -449,13 +493,14 @@ def main() -> int:
     parser.add_argument("--art")
     parser.add_argument("--robotics", action="store_true")
     parser.add_argument("--tools", action="store_true")
+    parser.add_argument("--mechanical-policy-inputs", type=Path)
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         if args.worker:
             run_worker(args.worker, args.robotics, args.tools)
         elif args.shared and args.mechanical and args.art:
-            run_all(args.shared, args.mechanical, args.art, args.robotics, args.tools)
+            run_all(args.shared, args.mechanical, args.art, args.robotics, args.tools, args.mechanical_policy_inputs)
         else:
             parser.error("all three approved interpreters are required")
     except (RegressionError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
