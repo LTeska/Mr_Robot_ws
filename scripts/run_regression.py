@@ -9,12 +9,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 REQUIRED = {
-    "foundation": ("shared", "tests", 113),
-    "art": ("shared", "src/mr_robot_art/tests", 352),
+    "foundation": ("shared", "tests", 136),
+    "art": ("art", "src/mr_robot_art/tests", 352),
     "personality": ("shared", "src/mr_robot_personality/tests", 44),
     "mechanical": ("mechanical", "src/mr_robot_description/tests", 270),
 }
@@ -22,7 +23,11 @@ PINS = {
     "shared": {"jsonschema": "4.26.0", "pytest": "9.0.2", "ruff": "0.11.13",
                "setuptools": "82.0.1"},
     "mechanical": {"PyYAML": "6.0.3", "pytest": "9.0.2", "ruff": "0.11.13"},
+    "art": {"jsonschema": "4.26.0", "pytest": "9.0.2", "ruff": "0.11.13",
+            "setuptools": "82.0.1", "Pillow": "13.0.0"},
 }
+ART_WHEEL = "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+ART_WHEEL_SHA256 = "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d"
 AUTHORITY_HASHES = {
     "docs/mechanical/specifications/MR-01-mechanical-candidate.yaml":
         "700c29e31b9155336e60f7488ddb282e731ce1b4c75c16df829ffdab7050ddef",
@@ -117,17 +122,63 @@ def verify_environment(info: dict, role: str) -> None:
         raise RegressionError(f"{role}: approved direct pins mismatch: {info['pins']}")
 
 
+def verify_art_provenance(info: dict) -> None:
+    """Check installation metadata, not the original wheel bytes or security status."""
+    if Path(info["prefix"]).resolve() != (Path.home() / ".venvs/mr_robot_art").resolve():
+        raise RegressionError("art: unexpected virtual environment prefix")
+    if info.get("editable_distributions") != []:
+        raise RegressionError("art: editable distribution inventory missing or nonempty")
+    origin = info.get("pillow_origin")
+    if not isinstance(origin, dict) or not isinstance(origin.get("url"), str):
+        raise RegressionError("art: Pillow wheel installation metadata missing")
+    url = urlsplit(origin["url"])
+    if (url.scheme != "file" or url.netloc not in ("", "localhost")
+            or Path(unquote(url.path)).name != ART_WHEEL):
+        raise RegressionError("art: Pillow installation does not identify the approved local wheel")
+    archive = origin.get("archive_info")
+    if not isinstance(archive, dict) or "dir_info" in origin or "vcs_info" in origin:
+        raise RegressionError("art: Pillow archive provenance missing or inconsistent")
+    hashes = archive.get("hashes", {})
+    if not isinstance(hashes, dict):
+        raise RegressionError("art: invalid Pillow archive hashes")
+    recorded = []
+    if "sha256" in hashes:
+        recorded.append(hashes["sha256"])
+    if "hash" in archive:
+        legacy = archive["hash"]
+        if not isinstance(legacy, str) or not legacy.startswith("sha256="):
+            raise RegressionError("art: invalid Pillow legacy archive hash")
+        recorded.append(legacy.removeprefix("sha256="))
+    if not recorded or any(value != ART_WHEEL_SHA256 for value in recorded):
+        raise RegressionError("art: Pillow approved wheel SHA-256 metadata mismatch")
+
+
 def probe(interpreter: str, role: str) -> dict:
     code = (
         "import sys,json,importlib.metadata as m; "
         "print(json.dumps(dict(version=list(sys.version_info[:3]), prefix=sys.prefix, "
         "base_prefix=sys.base_prefix, pins={p:m.version(p) for p in sys.argv[1:]})))"
     )
+    if role == "art":
+        # The dedicated installation was qualified from an exact local wheel.
+        # PEP 610 metadata is corroboration, not a rehash of the original archive.
+        code = (
+            "import sys,json,importlib.metadata as m; "
+            "origins=[(d.metadata['Name'], json.loads(d.read_text('direct_url.json') or 'null')) "
+            "for d in m.distributions()]; "
+            "print(json.dumps(dict(version=list(sys.version_info[:3]), prefix=sys.prefix, "
+            "base_prefix=sys.base_prefix, pins={p:m.version(p) for p in sys.argv[1:]}, "
+            "pillow_origin=json.loads(m.distribution('Pillow').read_text('direct_url.json') or 'null'), "
+            "editable_distributions=sorted(n for n,o in origins if o and "
+            "o.get('dir_info',{}).get('editable') is True))))"
+        )
     info = json.loads(subprocess.check_output(
-        [interpreter, "-c", code, *PINS[role]], cwd=ROOT, env=clean_env(), text=True,
+        [interpreter, "-I", "-c", code, *PINS[role]], cwd=ROOT, env=clean_env(), text=True,
     ))
     print(f"ENVIRONMENT {role}: {json.dumps(info, sort_keys=True)}", flush=True)
     verify_environment(info, role)
+    if role == "art":
+        verify_art_provenance(info)
     return info
 
 
@@ -194,13 +245,13 @@ def run_worker(name: str) -> None:
     print(f"STRICT PASS {name}: {len(plugin.passed)} tests, {len(expected)} files", flush=True)
 
 
-def run_all(shared: str, mechanical: str) -> None:
+def run_all(shared: str, mechanical: str, art: str) -> None:
     files = discover_tests()
     suites = validate_registry(json.loads(REGISTRY.read_text()), files)
     print(f"HEAD: {subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}",
           flush=True)
     subprocess.run(["git", "status", "--short", "--branch"], cwd=ROOT, check=True)
-    interpreters = {"shared": shared, "mechanical": mechanical}
+    interpreters = {"shared": shared, "mechanical": mechanical, "art": art}
     results = []
 
     def step(name, command, cwd=ROOT, imports=()):
@@ -215,8 +266,8 @@ def run_all(shared: str, mechanical: str) -> None:
 
     # A failed environment preflight blocks all dependent checks rather than falling back.
     infos = {role: probe(exe, role) for role, exe in interpreters.items()}
-    if Path(infos["shared"]["prefix"]).resolve() == Path(infos["mechanical"]["prefix"]).resolve():
-        raise RegressionError("shared and mechanical environments must be distinct")
+    if len({Path(info["prefix"]).resolve() for info in infos.values()}) != len(interpreters):
+        raise RegressionError("shared, mechanical and art environments must be distinct")
     for role, exe in interpreters.items():
         step(f"{role} pip check", [exe, "-m", "pip", "check"])
     if any(status == "FAIL" for _, status in results):
@@ -239,7 +290,7 @@ def run_all(shared: str, mechanical: str) -> None:
         for kind, command, imports in (
             ("mechanical", [mechanical, "src/mr_robot_description/scripts/generate_review_fixtures.py",
                             "--output", str(output / "mechanical")], ["src/mr_robot_description"]),
-            ("art", [shared, "-m", "mr_robot_art.handoff", "--repo-root", str(ROOT),
+            ("art", [art, "-m", "mr_robot_art.handoff", "--repo-root", str(ROOT),
                      "--output", str(output / "art")], ["src/mr_robot_art", "src/mr_robot_interfaces"]),
         ):
             step(f"{kind} fixture generation", command, imports=imports)
@@ -253,22 +304,23 @@ def run_all(shared: str, mechanical: str) -> None:
         print(f"{status:4} {name}", flush=True)
     if any(status == "FAIL" for _, status in results):
         raise RegressionError("one or more checks failed")
-    print("INT-01B OFFLINE REGRESSION PASSED (runtime not included)", flush=True)
+    print("INT-01B.1 OFFLINE REGRESSION PASSED (runtime not included)", flush=True)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shared")
     parser.add_argument("--mechanical")
+    parser.add_argument("--art")
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         if args.worker:
             run_worker(args.worker)
-        elif args.shared and args.mechanical:
-            run_all(args.shared, args.mechanical)
+        elif args.shared and args.mechanical and args.art:
+            run_all(args.shared, args.mechanical, args.art)
         else:
-            parser.error("both approved interpreters are required")
+            parser.error("all three approved interpreters are required")
     except (RegressionError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         print(f"REGRESSION FAIL: {exc}", file=sys.stderr, flush=True)
         return 1

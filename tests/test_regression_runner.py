@@ -27,7 +27,7 @@ def test_registry_accepts_complete_coverage(registry):
     assert len(runner.validate_registry(data, files)) == 4
 
 
-@pytest.mark.parametrize("mutation", ["missing", "duplicate", "wrong_environment", "lower_minimum",
+@pytest.mark.parametrize("mutation", ["missing", "duplicate", "wrong_environment", "art_fallback", "lower_minimum",
                                       "unregistered", "overlap", "missing_directory", "no_lint"])
 def test_registry_rejects_omissions(registry, mutation):
     data, files = registry
@@ -37,6 +37,8 @@ def test_registry_rejects_omissions(registry, mutation):
         data["suites"].append(copy.deepcopy(data["suites"][0]))
     elif mutation == "wrong_environment":
         data["suites"][-1]["environment"] = "shared"
+    elif mutation == "art_fallback":
+        data["suites"][1]["environment"] = "shared"
     elif mutation == "lower_minimum":
         data["suites"][1]["minimum"] = 1
     elif mutation == "unregistered":
@@ -168,23 +170,143 @@ def test_orchestrator_reports_failure_and_blocks_dependents(monkeypatch, capsys,
     monkeypatch.setattr(runner.subprocess, "run", execute)
     if fail:
         with pytest.raises(runner.RegressionError):
-            runner.run_all("shared-python", "mech-python")
-        assert "INT-01B OFFLINE REGRESSION PASSED" not in capsys.readouterr().out
+            runner.run_all("shared-python", "mech-python", "art-python")
+        assert "INT-01B.1 OFFLINE REGRESSION PASSED" not in capsys.readouterr().out
     else:
-        runner.run_all("shared-python", "mech-python")
-        assert "INT-01B OFFLINE REGRESSION PASSED" in capsys.readouterr().out
+        runner.run_all("shared-python", "mech-python", "art-python")
+        assert "INT-01B.1 OFFLINE REGRESSION PASSED" in capsys.readouterr().out
     workers = [c for c in commands if "--worker" in c]
     if fail in {"pip", "manifest"}:
         assert workers == []
     else:
         assert [c[-1] for c in workers] == ["foundation", "art", "personality", "mechanical"]
-        assert [c[0] for c in workers] == ["shared-python"] * 3 + ["mech-python"]
-        assert len([c for c in commands if "ruff" in c]) == 4
+        assert [c[0] for c in workers] == ["shared-python", "art-python", "shared-python", "mech-python"]
+        assert [c[0] for c in commands if "ruff" in c] == [
+            "shared-python", "art-python", "shared-python", "mech-python"
+        ]
+        assert [c[0] for c in commands if "pip" in c] == [
+            "shared-python", "mech-python", "art-python"
+        ]
 
         generators = [c for c in commands if "--output" in c]
         verifiers = [c for c in commands if "scripts/verify_regression_fixtures.py" in c]
-        assert [c[0] for c in generators] == ["mech-python", "shared-python"]
+        assert [c[0] for c in generators] == ["mech-python", "art-python"]
+        assert all(c[0] == "shared-python" for c in verifiers)
         assert [c[-2] for c in verifiers] == (["mechanical"] if fail == "fixture_generation"
                                                else ["mechanical", "art"])
         assert all(not Path(c[-1]).is_relative_to(ROOT) for c in generators)
         assert all(not Path(c[-1]).exists() for c in generators)
+
+
+@pytest.fixture
+def art_info():
+    return {
+        "version": [3, 14, 4], "prefix": str(Path.home() / ".venvs/mr_robot_art"),
+        "base_prefix": "/usr", "pins": dict(runner.PINS["art"]),
+        "editable_distributions": [],
+        "pillow_origin": {
+            "url": "file:///tmp/approved/" + runner.ART_WHEEL,
+            "archive_info": {"hashes": {"sha256": runner.ART_WHEEL_SHA256},
+                             "hash": "sha256=" + runner.ART_WHEEL_SHA256},
+        },
+    }
+
+
+@pytest.mark.parametrize("mutation", [None, "legacy_only", "modern_only", "wrong_pin",
+                                      "wrong_prefix", "editable", "missing_inventory",
+                                      "missing_origin", "wrong_wheel", "remote_url",
+                                      "missing_hash", "wrong_hash", "conflicting_hash",
+                                      "directory_origin"])
+def test_art_environment_provenance(art_info, mutation):
+    origin = art_info["pillow_origin"]
+    archive = origin["archive_info"]
+    if mutation == "legacy_only":
+        del archive["hashes"]
+    elif mutation == "modern_only":
+        del archive["hash"]
+    elif mutation == "wrong_pin":
+        art_info["pins"]["Pillow"] = "12.0.0"
+    elif mutation == "wrong_prefix":
+        art_info["prefix"] = "/some/other/venv"
+    elif mutation == "editable":
+        art_info["editable_distributions"] = ["mr-robot-interfaces"]
+    elif mutation == "missing_inventory":
+        del art_info["editable_distributions"]
+    elif mutation == "missing_origin":
+        art_info["pillow_origin"] = None
+    elif mutation == "wrong_wheel":
+        origin["url"] = "file:///tmp/pillow-other.whl"
+    elif mutation == "remote_url":
+        origin["url"] = "https://example.invalid/" + runner.ART_WHEEL
+    elif mutation == "missing_hash":
+        archive.clear()
+    elif mutation == "wrong_hash":
+        archive["hashes"]["sha256"] = "0" * 64
+        archive["hash"] = "sha256=" + "0" * 64
+    elif mutation == "conflicting_hash":
+        archive["hash"] = "sha256=" + "0" * 64
+    elif mutation == "directory_origin":
+        origin["dir_info"] = {}
+    if mutation in {None, "legacy_only", "modern_only"}:
+        runner.verify_environment(art_info, "art")
+        runner.verify_art_provenance(art_info)
+    else:
+        with pytest.raises(runner.RegressionError):
+            runner.verify_environment(art_info, "art")
+            runner.verify_art_provenance(art_info)
+
+
+def test_art_probe_uses_approved_pins_and_metadata(monkeypatch, art_info):
+    def check(command, **kwargs):
+        assert command[:3] == ["art-python", "-I", "-c"]
+        assert "direct_url.json" in command[3]
+        compile(command[3], "<probe>", "exec")
+        assert set(command[4:]) == set(runner.PINS["art"])
+        return json.dumps(art_info)
+
+    monkeypatch.setattr(runner.subprocess, "check_output", check)
+    assert runner.probe("art-python", "art") == art_info
+
+
+@pytest.mark.parametrize("pair", [("shared", "art"), ("mechanical", "art"),
+                                  ("shared", "mechanical")])
+def test_environment_aliases_block_regression(monkeypatch, pair):
+    def probe(exe, role):
+        return {"prefix": f"/env/{pair[0] if role in pair else role}"}
+
+    monkeypatch.setattr(runner, "probe", probe)
+    monkeypatch.setattr(runner, "discover_tests", lambda: {
+        f"{s['tests']}/test_example.py" for s in json.loads(runner.REGISTRY.read_text())["suites"]
+    })
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *a, **k: "test-head\n")
+    commands = []
+    monkeypatch.setattr(runner.subprocess, "run", lambda c, **k: commands.append(c))
+    with pytest.raises(runner.RegressionError, match="distinct"):
+        runner.run_all("shared-python", "mech-python", "art-python")
+    assert len(commands) == 1 and commands[0][:2] == ["git", "status"]
+
+
+@pytest.mark.parametrize("missing", ["mr_robot_develop", "mr_robot_mechanical", "mr_robot_art", None])
+def test_wrapper_requires_all_three_interpreters(tmp_path, monkeypatch, missing):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    names = ["mr_robot_develop", "mr_robot_mechanical", "mr_robot_art"]
+    for name in names:
+        if name == missing:
+            continue
+        exe = tmp_path / ".venvs" / name / "bin/python"
+        exe.parent.mkdir(parents=True)
+        exe.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+        exe.chmod(0o755)
+    result = subprocess.run(["bash", str(ROOT / "scripts/check_regression.sh")],
+                            capture_output=True, text=True)
+    if missing:
+        assert result.returncode != 0 and missing in result.stderr
+        assert not result.stdout
+    else:
+        assert result.returncode == 0
+        assert result.stdout.splitlines() == [
+            "-I", "scripts/run_regression.py", "--shared",
+            str(tmp_path / ".venvs/mr_robot_develop/bin/python"), "--mechanical",
+            str(tmp_path / ".venvs/mr_robot_mechanical/bin/python"), "--art",
+            str(tmp_path / ".venvs/mr_robot_art/bin/python"),
+        ]

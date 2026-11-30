@@ -5,7 +5,7 @@ launch is provided until the platform is validated and domain packages expose
 reviewed interfaces. Pure interchange code is independently discoverable via
 root `pyproject.toml`; it does not require colcon, ROS, Gazebo or Blender.
 
-## INT-01B offline regression
+## INT-01B.1 offline regression
 
 From the dedicated approved checkout, run:
 
@@ -15,7 +15,7 @@ source ~/.venvs/mr_robot_develop/bin/activate
 bash scripts/check_regression.sh
 ```
 
-The wrapper uses only the approved shared and mechanical virtual environments;
+The wrapper requires the approved shared, mechanical and artistic virtual environments;
 no fallback, installation or shared editable install is performed. The runner
 checks Python 3.14.4, direct pins, distinct virtual environments, pip integrity,
 controlled geometry/seed hashes, the documentation manifest and reference
@@ -42,4 +42,16 @@ file hashes (and artistic byte counts). It rejects missing, extra or symlink
 files; scratch bundles are removed even after failure. A generator failure
 blocks its verifier and fails the overall run. The output records manifest
 hashes and counts; these are private synthetic/offline evidence, never actual
-contact or execution. No new environment or dependencies are required.
+contact or execution.
+
+ART-02-DEP-001 qualifies the dedicated `~/.venvs/mr_robot_art` environment.
+Artistic pytest, Ruff and fixture generation now use that interpreter; the
+shared interpreter still runs reference contracts and independent fixture
+verification. The artistic preflight checks the approved prefix, retained
+foundation pins, Pillow 13.0.0 and absence of PEP 610 editable installation
+metadata. It requires the approved local wheel filename and SHA-256 from
+Pillow's `direct_url.json` archive metadata. This corroborates the owner-side
+qualification; it does not rehash the original wheel, prove installed file
+integrity, or close SEC-ART-001/002. No fallback or installation is performed.
+The shared and mechanical environments and ART-01 manifest are unchanged.
+ART-02 implementation registration is a separate reviewed increment.
