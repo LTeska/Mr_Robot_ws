@@ -197,3 +197,70 @@ actual ink, feasibility or calibrated rendering. No tool geometry, speed,
 attachment, source publication rights or execution has been accepted by this
 fixture generation. See [ART-01 handoff](ART-01-handoff.md) for evidence and
 remaining integration gates. Do not commit generated bundles.
+
+## ART-02A — Restricted PNG/JPEG ingestion
+
+DOC-006 baseline `85f903ad0a9d2814da6cafd03f0f29ff253e9c24`;
+ART-02-DEP-001 authorizes Pillow 13.0.0 only in `~/.venvs/mr_robot_art`
+(Python 3.14.4), retaining approved foundation pins. Wheel SHA-256:
+`e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d`.
+SEC-ART-001/002 remain open under restricted residual-risk acceptance. Trusted
+local approved sources and original internal fixtures only; no audience inputs,
+automatic external acquisition, unrelated decoders or FreeType/font processing.
+No networking in this module; offline operation must also be enforced by the
+operator. A venv and input limits are not process isolation or a security sandbox.
+
+Import `decode_approved_image` explicitly from `mr_robot_art.image_ingestion`.
+The accepted ART-01 package import and planner remain unchanged and do not
+require Pillow. The API takes `bundle_root: Path` and the existing raster
+`SourceApproval`; checks exact original byte count/hash before decoding, then
+returns immutable `DecodedImage`. File extension is not authoritative. The
+result contains row-major opaque RGB bytes, original and normalized dimensions,
+EXIF orientation, integer affine mapping original encoded pixel centers to
+normalized pixel centers, original source reference and actual codec versions.
+`processing_record()` returns local versioned provenance including RGB digest,
+limits and alpha policy; not a wire record. ART-02B must compose the orientation
+affine with canvas mapping, retain original provenance and bind configuration
+into plan identity. This increment does not emit an art_plan or change schemas.
+
+Policy `trusted-image-ingestion-0.1.0` (local, not architecture limits):
+
+- 8 MiB encoded bytes; each dimension 1..4096; at most 262144 pixels; no resize,
+  crop or resampling. Metadata <= 64 KiB per item and 256 KiB total, at most
+  8192 structural markers/chunks. PNG compressed scanline size bounded separately.
+- Only single-image PNG and baseline/progressive 8-bit grayscale/RGB JPEG.
+  PNG supports grayscale (including packed low-bit-depth), palette, RGB and
+  their supported transparency forms, max 8 bits per sample. PNG chunks limited
+  to IHDR, PLTE, tRNS, sRGB, eXIf, IDAT and IEND; rejects ICC, gamma/chromaticity,
+  text, ancillary extensions and APNG, even a single-frame animation marker.
+  JPEG allows JFIF/EXIF plus the supported frame/scan/table/restart structures;
+  rejects ICC, XMP, MPF, comments, other APP markers and CMYK. This is a narrow
+  subset of otherwise valid PNG/JPEG, not a universal image importer.
+- EXIF orientation 1..8 honored via explicit integer coordinate permutation
+  (including metadata-declared reflection); missing orientation defaults to 1.
+  Narrow IFD0 validation, duplicate/invalid orientation rejected; other EXIF
+  tags ignored, no recursive EXIF traversal. No color-management transformation.
+  Treat permitted RGB values as unmanaged display samples; ignore sRGB intent.
+- White alpha composite, per channel `(sample*alpha + 255*(255-alpha) + 127)//255`.
+  No linear-light correction. Preserve aspect ratio after orientation.
+- Strict PNG CRC, bounded zlib completeness and scanline checks; JPEG structural
+  marker checks and full Pillow load with truncated-image flag false; both
+  verify then reopen with explicit PNG/JPEG allowlist and bomb warnings as errors.
+  This is not a full independent JPEG entropy or metadata validator; native
+  decoder limitations remain. Trusted input only, no global Pillow flag changes.
+- Explicit contract errors, no fallback decoder or silent repair. No execution,
+  source publication, actual material, tool binding or new architecture decisions.
+
+Run from the repo root, using the qualified dedicated interpreter:
+
+```bash
+source ~/.venvs/mr_robot_art/bin/activate
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+  python -m pytest -q src/mr_robot_art/tests
+python -m ruff check src/mr_robot_art
+PYTHON="$VIRTUAL_ENV/bin/python" bash scripts/check_foundation.sh
+```
+
+Use the existing ART-01 handoff generator and compare all 48 files and the
+accepted manifest digest independently. Record BART results before commit.
+No general untrusted image decoding or production use is authorized.
