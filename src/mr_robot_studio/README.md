@@ -201,3 +201,96 @@ reference contract checks, documentation integrity and regeneration passed.
 Ruff unavailable locally; BART target Python and Ruff pending. No Blender or
 Gazebo launches. Next STUDIO-01D static native compatibility/handoff subject to
 platform and architecture gates. V-02/06/08/11 remain open.
+
+## STUDIO-01D — compatibility review and handoff candidate
+
+Owner-reported STUDIO-01C commit `4d5104a894e1a2dccf1e3fbfafbbed52d58a2d26`,
+reconstructed exact tree `df80fe120b7aefc197773da7c0a447049eb12a66`. BART
+reported 108 studio tests, 60 foundation tests, 48 reference checks, Ruff,
+byte-identical camera report and clean committed worktree on Python 3.14.4.
+Earlier A–C evidence above is historical; these owner results supersede the
+pending target checks for those increments. No new dependency or shared edits.
+
+### Offline integrity review
+
+`compatibility.py` verifies the pinned A–C manifests, geometry and camera input
+hashes, all 33 previous asset files (including manifests and fixtures), no extra
+files within the five prior asset directories, all 14 mesh/MTL pairs, explicit
+identity mesh-to-frame bindings and the disabled station contract fixture. It
+accepts only the OBJ/MTL subset actually used by the original generators; it
+rejects textures, unsupported statements, invalid indices, nonfinite coordinates,
+unlisted paths, and stale data. It reports 2,240 faces, and four unused vertices
+in the styled studio floor from replacing the original top face with planks.
+Those vertices do not participate in faces; no previous asset bytes changed.
+This parser is not a general-purpose importer, topology proof, collision check,
+render, or rights clearance. `compatibility.json` is a deterministic private
+review report, not an interchange record. Its native statuses remain `not_run`;
+actual owner evidence is separate and must not be invented in the report.
+
+From repository root on BART, using separate approved application contexts:
+
+```bash
+export PYTHONPATH="$PWD/src/mr_robot_studio:$PWD/src/mr_robot_interfaces"
+PY="$HOME/.venvs/mr_robot_develop/bin/python"
+OUT=$(mktemp -d)
+"$PY" -m mr_robot_studio.compatibility --repo-root "$PWD" \
+    --output "$OUT/audit" --sdf-output "$OUT/sdf"
+diff -r assets/studio/compatibility-v1 "$OUT/audit"
+"$PY" -m pytest -q src/mr_robot_studio/tests
+"$PY" -m ruff check src/mr_robot_studio
+PYTHON="$PY" bash scripts/check_foundation.sh
+```
+
+### Native checks (no simulation launch)
+
+Use the same `OUT` from the offline check. Blender uses its bundled Python,
+not the shared virtual environment; no add-on, pip installation or user startup
+script is needed. `--python-exit-code 1` propagates script failure.
+
+```bash
+# Separate shell/context, with the absolute OUT from the offline check.
+env -u PYTHONPATH -u PYTHONHOME "$HOME/.local/bin/blender" --version
+env -u PYTHONPATH -u PYTHONHOME "$HOME/.local/bin/blender" \
+    --background --factory-startup --disable-autoexec --python-exit-code 1 \
+    --python src/mr_robot_studio/scripts/check_blender_static.py -- \
+    --repo-root "$PWD" --output "$OUT/blender.json"
+# In a separate native ROS/Gazebo context, as required by platform baseline:
+(
+    set -eo pipefail
+    set +u
+    source /opt/ros/lyrical/setup.bash
+    set -u
+    gz sdf --version
+    for file in "$OUT"/sdf/*.sdf; do
+        gz sdf -k "$file"
+    done
+)
+```
+
+Blender script imports each OBJ in an empty scene with explicit Y-forward,
+Z-up, unit scale, and compares referenced polygon vertices, cyclic winding,
+material names and face multiplicities in imported world coordinates (5e-6 m
+absolute tolerance, not a runtime tolerance). It also checks 150 native pinhole
+camera projections using three synthetic optical points per configuration,
+2e-5 maximum NDC/depth numerical error. No rendering or saved Blender scene;
+material color fidelity, lighting, pixel visibility, full articulated assembly,
+and measured replay alignment remain unverified. The script has not been run in
+Blender in the local review environment. If native import alters a face or
+material name, stop and report the discrepancy rather than weakening the check.
+
+Gazebo fixtures are 14 independent SDF 1.12 static model descriptors with
+absolute file URIs, one visual each, unit scale, no collisions, joints, sensors,
+plugins or runtime world. They are generated only outside Git for `gz sdf -k`
+parser validation. They do not establish native mesh loading, material fidelity,
+rendering or measured alignment. DO NOT pass these to `gz sim`. Actual Gazebo
+mesh load and live visual compatibility must be demonstrated in a separately
+reviewed configuration with 03/Master. Never launch the offline MECH-01 model.
+No runtime pose binding or new authority is created by this increment.
+
+### Handoff disposition
+
+See `STUDIO-01-handoff.md` for cumulative evidence, decisions, remaining gates
+and downstream responsibilities. Local Python 3.13.5: 135 studio tests (27 new),
+60 foundation tests, 48 reference checks. Ruff and native apps unavailable in
+local review environment; target lint, native checks and commit pending owner
+evidence. No formal V1 acceptance or Wave C authorization.

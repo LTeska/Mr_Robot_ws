@@ -1,0 +1,1165 @@
+{
+  "format": "mr-robot-studio-compatibility-review/1",
+  "geometry_sha256": "700c29e31b9155336e60f7488ddb282e731ce1b4c75c16df829ffdab7050ddef",
+  "interchange_target": "1.0.0",
+  "inventory": [
+    {
+      "bytes": 193,
+      "path": "assets/robot/visual-v1/carriage.mtl",
+      "sha256": "009ebe1e30751a086faf827af781fcc6e6f4c4105aa5fb854ece08c322d78ac6"
+    },
+    {
+      "bytes": 2420,
+      "path": "assets/robot/visual-v1/carriage.obj",
+      "sha256": "9b40d02a7e12d3866838e23e25b87e3e4b0c462f4b3b4c94742dcc999cc07015"
+    },
+    {
+      "bytes": 113,
+      "path": "assets/robot/visual-v1/coupling.mtl",
+      "sha256": "5f6921a40b0436823a157ae88bfc280c114eb67d3c29495008eb40b24a144409"
+    },
+    {
+      "bytes": 3969,
+      "path": "assets/robot/visual-v1/coupling.obj",
+      "sha256": "fe829edff4860b1124e1a5d7469007f3d04f934f0a91e0cf88c99ec7d16c7d7a"
+    },
+    {
+      "bytes": 156,
+      "path": "assets/robot/visual-v1/elbow_housing.mtl",
+      "sha256": "2c8ff2dee339383a0b8e25b4a59c2d6fd77e49963742bb73e1a30b105a50eeb1"
+    },
+    {
+      "bytes": 6102,
+      "path": "assets/robot/visual-v1/elbow_housing.obj",
+      "sha256": "c90e0c10211d1533822c4866aaf1386f153237905324e0b97c130dbffd37fd21"
+    },
+    {
+      "bytes": 193,
+      "path": "assets/robot/visual-v1/forearm.mtl",
+      "sha256": "009ebe1e30751a086faf827af781fcc6e6f4c4105aa5fb854ece08c322d78ac6"
+    },
+    {
+      "bytes": 8769,
+      "path": "assets/robot/visual-v1/forearm.obj",
+      "sha256": "e46123db43c3f3b1c41311c45b75521159efec6e105014221ec5afa726d567e1"
+    },
+    {
+      "bytes": 193,
+      "path": "assets/robot/visual-v1/pedestal.mtl",
+      "sha256": "009ebe1e30751a086faf827af781fcc6e6f4c4105aa5fb854ece08c322d78ac6"
+    },
+    {
+      "bytes": 2425,
+      "path": "assets/robot/visual-v1/pedestal.obj",
+      "sha256": "ecaddacfffb6ff32e1467d9a00de7f142827da387f89624e5b5e03bcc8b279f4"
+    },
+    {
+      "bytes": 193,
+      "path": "assets/robot/visual-v1/pedestal_transition.mtl",
+      "sha256": "009ebe1e30751a086faf827af781fcc6e6f4c4105aa5fb854ece08c322d78ac6"
+    },
+    {
+      "bytes": 2662,
+      "path": "assets/robot/visual-v1/pedestal_transition.obj",
+      "sha256": "1c6f77989fdc789748c22484c69549db436207501cb3ebed8b3d82c09168ea22"
+    },
+    {
+      "bytes": 156,
+      "path": "assets/robot/visual-v1/shoulder_housing.mtl",
+      "sha256": "2c8ff2dee339383a0b8e25b4a59c2d6fd77e49963742bb73e1a30b105a50eeb1"
+    },
+    {
+      "bytes": 6141,
+      "path": "assets/robot/visual-v1/shoulder_housing.obj",
+      "sha256": "0bb0b5ddbbf079b30a19e53c9a505776dd3a738ce91f02d2665af9d2ca0c943f"
+    },
+    {
+      "bytes": 193,
+      "path": "assets/robot/visual-v1/upper_arm.mtl",
+      "sha256": "009ebe1e30751a086faf827af781fcc6e6f4c4105aa5fb854ece08c322d78ac6"
+    },
+    {
+      "bytes": 8773,
+      "path": "assets/robot/visual-v1/upper_arm.obj",
+      "sha256": "e27578956ee3608b88c0a2192784f26bc27f4f915d0193605988b546fdcb26b4"
+    },
+    {
+      "bytes": 122,
+      "path": "assets/robot/visual-v1/wig.mtl",
+      "sha256": "05fb7c462ca38bd76b3d99fe5ba03fd2d6d4d64a239917b13d62f19ad3ef142d"
+    },
+    {
+      "bytes": 64052,
+      "path": "assets/robot/visual-v1/wig.obj",
+      "sha256": "ecd997cb71e1ea3a451cc5f7c8f6c108c59f6170dee879ea675934a7ba49c6bb"
+    },
+    {
+      "bytes": 156,
+      "path": "assets/robot/visual-v1/wrist_housing.mtl",
+      "sha256": "2c8ff2dee339383a0b8e25b4a59c2d6fd77e49963742bb73e1a30b105a50eeb1"
+    },
+    {
+      "bytes": 6135,
+      "path": "assets/robot/visual-v1/wrist_housing.obj",
+      "sha256": "01693c620f8b8c6ef63a68722d082743c12b629dea53b4fe1efe94c43598ed0b"
+    },
+    {
+      "bytes": 179,
+      "path": "assets/studio/blockout-v1/blockout.mtl",
+      "sha256": "e6437f3ead5005b4e6a48d1ceaf1da4896202ff034d7bcd5947399f2267f8a42"
+    },
+    {
+      "bytes": 11020,
+      "path": "assets/studio/blockout-v1/blockout.obj",
+      "sha256": "fc6e83a9dd609b7a6c13373346b0e075d5a468988fee6a14ffa42cec5ce1c1c0"
+    },
+    {
+      "bytes": 4714,
+      "path": "assets/studio/blockout-v1/layout.json",
+      "sha256": "93a10e2652a404a259e429323ee003c1700011e16a058ab21dd4332d8e1c9c19"
+    },
+    {
+      "bytes": 743,
+      "path": "assets/studio/blockout-v1/provenance.json",
+      "sha256": "0321d003611f4c7488b8ca7707d2a91f6a514e82c9f9ecafc285c382f9abecd4"
+    },
+    {
+      "bytes": 705,
+      "path": "assets/studio/blockout-v1/studio_manifest.fixture.json",
+      "sha256": "88a3beedac2bee90b5e9cd2a705a4b98ec0bc3ad603e51feb6a76a02b2c4b0ab"
+    },
+    {
+      "bytes": 139179,
+      "path": "assets/studio/camera-review-v1/camera_review.json",
+      "sha256": "cf8d0ba00e434e846cc006b86d4e6d09d85f7ebc95f2e6528c7d3b1506a8dde5"
+    },
+    {
+      "bytes": 8188,
+      "path": "assets/studio/styled-v1/manifest.json",
+      "sha256": "e0ceb38fb449d113907f5f265129ef39f9039811bd3604f90ff8a79c972811ed"
+    },
+    {
+      "bytes": 322,
+      "path": "assets/studio/styled-v1/studio.mtl",
+      "sha256": "9ee9ae89d8101af88f02c86b49572eaf11dd317c088c1bdfb7bbc93c3f3821ee"
+    },
+    {
+      "bytes": 60860,
+      "path": "assets/studio/styled-v1/studio.obj",
+      "sha256": "9ea531c505d88f5218521676ef66ee52e2373c670bf0355debaf519c4ceedd3d"
+    },
+    {
+      "bytes": 179,
+      "path": "assets/tools/visual-v1/holder.mtl",
+      "sha256": "df63dcdf2e22027e96f6ba8928376330cd5af9a4cfca4c0a94f29ae8684cd561"
+    },
+    {
+      "bytes": 6137,
+      "path": "assets/tools/visual-v1/holder.obj",
+      "sha256": "46b9722b17a59833a5762a1babdf0d52e84f0b2bc9549977bb2b4c6808ebbdf7"
+    },
+    {
+      "bytes": 146,
+      "path": "assets/tools/visual-v1/pen.mtl",
+      "sha256": "5f475e503a62ee1876058a58b67285d6f8ddd8fc443dc9414a23b394ea6ff01c"
+    },
+    {
+      "bytes": 4385,
+      "path": "assets/tools/visual-v1/pen.obj",
+      "sha256": "ffff9ecd140731a1b5b547ed42d3eef2031fc624381a57acdc0199f8c2e08574"
+    }
+  ],
+  "meshes": [
+    {
+      "bounds_m": [
+        [
+          -0.1,
+          0.0,
+          -0.1
+        ],
+        [
+          9.1,
+          8.3,
+          4.5
+        ]
+      ],
+      "faces": 118,
+      "faces_by_material": {
+        "blank_canvas": 1,
+        "metal": 42,
+        "plaster": 18,
+        "wood": 57
+      },
+      "frame_id": "world",
+      "materials": {
+        "blank_canvas": [
+          0.92,
+          0.89,
+          0.81
+        ],
+        "metal": [
+          0.25,
+          0.27,
+          0.29
+        ],
+        "plaster": [
+          0.8,
+          0.7,
+          0.55
+        ],
+        "wood": [
+          0.32,
+          0.19,
+          0.1
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/studio/blockout-v1/blockout.mtl",
+      "obj": "assets/studio/blockout-v1/blockout.obj",
+      "unused_vertices": 0,
+      "vertices": 472
+    },
+    {
+      "bounds_m": [
+        [
+          -0.1,
+          0.0,
+          -0.1
+        ],
+        [
+          9.1,
+          8.3,
+          4.5
+        ]
+      ],
+      "faces": 383,
+      "faces_by_material": {
+        "blank_canvas": 1,
+        "gallery_wood": 6,
+        "metal": 42,
+        "oak": 106,
+        "oak_dark": 112,
+        "oak_light": 98,
+        "plaster": 6,
+        "wall_warm": 12
+      },
+      "frame_id": "world",
+      "materials": {
+        "blank_canvas": [
+          0.92,
+          0.89,
+          0.81
+        ],
+        "gallery_wood": [
+          0.27,
+          0.15,
+          0.085
+        ],
+        "metal": [
+          0.24,
+          0.27,
+          0.28
+        ],
+        "oak": [
+          0.4,
+          0.25,
+          0.14
+        ],
+        "oak_dark": [
+          0.3,
+          0.17,
+          0.09
+        ],
+        "oak_light": [
+          0.49,
+          0.32,
+          0.19
+        ],
+        "plaster": [
+          0.84,
+          0.76,
+          0.64
+        ],
+        "wall_warm": [
+          0.78,
+          0.69,
+          0.56
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/studio/styled-v1/studio.mtl",
+      "obj": "assets/studio/styled-v1/studio.obj",
+      "unused_vertices": 4,
+      "vertices": 1536
+    },
+    {
+      "bounds_m": [
+        [
+          -0.325,
+          -0.325,
+          0.0
+        ],
+        [
+          0.325,
+          0.325,
+          0.25
+        ]
+      ],
+      "faces": 22,
+      "faces_by_material": {
+        "bronze": 5,
+        "cream_enamel": 4,
+        "graphite": 5,
+        "petrol_enamel": 8
+      },
+      "frame_id": "rail_carriage",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "cream_enamel": [
+          0.76,
+          0.72,
+          0.6
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/carriage.mtl",
+      "obj": "assets/robot/visual-v1/carriage.obj",
+      "unused_vertices": 0,
+      "vertices": 32
+    },
+    {
+      "bounds_m": [
+        [
+          -0.2,
+          -0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.2,
+          0.6
+        ]
+      ],
+      "faces": 22,
+      "faces_by_material": {
+        "bronze": 5,
+        "cream_enamel": 4,
+        "graphite": 4,
+        "petrol_enamel": 9
+      },
+      "frame_id": "base_link",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "cream_enamel": [
+          0.76,
+          0.72,
+          0.6
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/pedestal.mtl",
+      "obj": "assets/robot/visual-v1/pedestal.obj",
+      "unused_vertices": 0,
+      "vertices": 32
+    },
+    {
+      "bounds_m": [
+        [
+          -0.2,
+          -0.2,
+          0.6
+        ],
+        [
+          0.2,
+          0.2,
+          0.75
+        ]
+      ],
+      "faces": 22,
+      "faces_by_material": {
+        "bronze": 5,
+        "cream_enamel": 4,
+        "graphite": 5,
+        "petrol_enamel": 8
+      },
+      "frame_id": "base_link",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "cream_enamel": [
+          0.76,
+          0.72,
+          0.6
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/pedestal_transition.mtl",
+      "obj": "assets/robot/visual-v1/pedestal_transition.obj",
+      "unused_vertices": 0,
+      "vertices": 32
+    },
+    {
+      "bounds_m": [
+        [
+          -0.14,
+          -0.14,
+          -0.14
+        ],
+        [
+          0.14,
+          0.14,
+          0.14
+        ]
+      ],
+      "faces": 96,
+      "faces_by_material": {
+        "bronze": 32,
+        "graphite": 32,
+        "petrol_enamel": 32
+      },
+      "frame_id": "shoulder_yaw",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/shoulder_housing.mtl",
+      "obj": "assets/robot/visual-v1/shoulder_housing.obj",
+      "unused_vertices": 0,
+      "vertices": 82
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          -0.1,
+          -0.1
+        ],
+        [
+          1.35,
+          0.1,
+          0.1
+        ]
+      ],
+      "faces": 114,
+      "faces_by_material": {
+        "bronze": 32,
+        "cream_enamel": 16,
+        "graphite": 34,
+        "petrol_enamel": 32
+      },
+      "frame_id": "upper_arm",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "cream_enamel": [
+          0.76,
+          0.72,
+          0.6
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/upper_arm.mtl",
+      "obj": "assets/robot/visual-v1/upper_arm.obj",
+      "unused_vertices": 0,
+      "vertices": 128
+    },
+    {
+      "bounds_m": [
+        [
+          1.22,
+          -0.13,
+          -0.13
+        ],
+        [
+          1.48,
+          0.13,
+          0.13
+        ]
+      ],
+      "faces": 96,
+      "faces_by_material": {
+        "bronze": 32,
+        "graphite": 32,
+        "petrol_enamel": 32
+      },
+      "frame_id": "upper_arm",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/elbow_housing.mtl",
+      "obj": "assets/robot/visual-v1/elbow_housing.obj",
+      "unused_vertices": 0,
+      "vertices": 82
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          -0.09,
+          -0.09
+        ],
+        [
+          1.6,
+          0.09,
+          0.09
+        ]
+      ],
+      "faces": 114,
+      "faces_by_material": {
+        "bronze": 32,
+        "cream_enamel": 16,
+        "graphite": 34,
+        "petrol_enamel": 32
+      },
+      "frame_id": "forearm",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "cream_enamel": [
+          0.76,
+          0.72,
+          0.6
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/forearm.mtl",
+      "obj": "assets/robot/visual-v1/forearm.obj",
+      "unused_vertices": 0,
+      "vertices": 128
+    },
+    {
+      "bounds_m": [
+        [
+          -0.11,
+          -0.11,
+          -0.11
+        ],
+        [
+          0.11,
+          0.11,
+          0.11
+        ]
+      ],
+      "faces": 96,
+      "faces_by_material": {
+        "bronze": 32,
+        "graphite": 32,
+        "petrol_enamel": 32
+      },
+      "frame_id": "wrist_center",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "petrol_enamel": [
+          0.075,
+          0.23,
+          0.25
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/wrist_housing.mtl",
+      "obj": "assets/robot/visual-v1/wrist_housing.obj",
+      "unused_vertices": 0,
+      "vertices": 82
+    },
+    {
+      "bounds_m": [
+        [
+          -0.173,
+          -0.145,
+          -0.105
+        ],
+        [
+          0.173,
+          0.145,
+          0.106
+        ]
+      ],
+      "faces": 960,
+      "faces_by_material": {
+        "wig_dark": 528,
+        "wig_light": 432
+      },
+      "frame_id": "wig_reference",
+      "materials": {
+        "wig_dark": [
+          0.17,
+          0.075,
+          0.035
+        ],
+        "wig_light": [
+          0.29,
+          0.14,
+          0.055
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/wig.mtl",
+      "obj": "assets/robot/visual-v1/wig.obj",
+      "unused_vertices": 0,
+      "vertices": 826
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          -0.055,
+          -0.055
+        ],
+        [
+          0.035,
+          0.055,
+          0.055
+        ]
+      ],
+      "faces": 50,
+      "faces_by_material": {
+        "bronze": 16,
+        "steel": 34
+      },
+      "frame_id": "tool_mount",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "steel": [
+          0.39,
+          0.42,
+          0.43
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/robot/visual-v1/coupling.mtl",
+      "obj": "assets/robot/visual-v1/coupling.obj",
+      "unused_vertices": 0,
+      "vertices": 64
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          -0.035,
+          -0.035
+        ],
+        [
+          0.13,
+          0.035,
+          0.035
+        ]
+      ],
+      "faces": 82,
+      "faces_by_material": {
+        "bronze": 16,
+        "graphite": 16,
+        "holder": 16,
+        "steel": 34
+      },
+      "frame_id": "attachment_face",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "graphite": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "holder": [
+          0.16,
+          0.18,
+          0.19
+        ],
+        "steel": [
+          0.39,
+          0.42,
+          0.43
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/tools/visual-v1/holder.mtl",
+      "obj": "assets/tools/visual-v1/holder.obj",
+      "unused_vertices": 0,
+      "vertices": 96
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          -0.00837,
+          -0.00837
+        ],
+        [
+          0.055,
+          0.00837,
+          0.00837
+        ]
+      ],
+      "faces": 65,
+      "faces_by_material": {
+        "bronze": 16,
+        "nib": 16,
+        "pen_body": 33
+      },
+      "frame_id": "holder_end",
+      "materials": {
+        "bronze": [
+          0.55,
+          0.33,
+          0.15
+        ],
+        "nib": [
+          0.045,
+          0.045,
+          0.045
+        ],
+        "pen_body": [
+          0.1,
+          0.2,
+          0.22
+        ]
+      },
+      "mesh_to_frame": {
+        "rotation_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mtl": "assets/tools/visual-v1/pen.mtl",
+      "obj": "assets/tools/visual-v1/pen.obj",
+      "unused_vertices": 0,
+      "vertices": 65
+    }
+  ],
+  "native_blender": "not_run",
+  "native_gazebo_mesh_load": "not_run",
+  "rendered": false,
+  "rights_status": "pending_owner_review_not_release_cleared",
+  "runtime_ready": false,
+  "sdf_purpose": "parser-only; never launch",
+  "station_dispatch": "disabled"
+}
