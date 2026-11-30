@@ -86,7 +86,11 @@ OUT="$(mktemp -d)"
 PYTHONPATH="$PWD/src/mr_robot_description" "$MECH" \
   src/mr_robot_description/scripts/generate_review_fixtures.py --output "$OUT/mech"
 (cd "$OUT/mech" && sha256sum -c --quiet SHA256SUMS && sha256sum SHA256SUMS)
-ROB_MECH_FIXTURES="$OUT/mech" PYTHONPATH="$PWD/src/mr_robot_control" \
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+  "$SHARED" -m mr_robot_art.handoff --repo-root "$PWD" --output "$OUT/art"
+sha256sum "$OUT/art/manifest.json"
+ROB_MECH_FIXTURES="$OUT/mech" ROB_ART_FIXTURES="$OUT/art" \
+  PYTHONPATH="$PWD/src/mr_robot_control:$PWD/src/mr_robot_interfaces" \
   "$SHARED" -m pytest -q src/mr_robot_control/tests
 "$SHARED" -m ruff check src/mr_robot_control
 PYTHON="$SHARED" bash scripts/check_foundation.sh
@@ -119,3 +123,62 @@ and failure evidence. Coordinate Role 05 calibration/payload and Role 06 frame/p
 alignment. ROB-01C separate runtime candidate requires Master approval before any
 motion; MECH-I03 remains open. No physical machine, no actual contact, no execution
 records, no dynamics pass, no V-02/03/04/07 closure, no independent merge or Wave C.
+
+## ROB-01B1 — Nominal sampled path feasibility
+
+Increment baseline: owner commit `f704015d5b1f7e31b791e38d077bafcc464b8261`,
+verified tree `1d9adc076e08fc00efa2ea8e14dd995ac9b60bfe`. Owner verified
+315 robotics tests, 60 foundation tests, 48 contract checks, both approved
+Python 3.14.4 environments, mechanical manifest and Ruff before committing.
+
+`path_feasibility.load_canvas` consumes the same verified private kinematics
+file and obtains canvas dimensions and world frame from it. `load_review_stroke`
+accepts only the exact Wave A ART-01 manifest (SHA-256
+`81dd44b452949b9f6e9c53e188c24d61e8a833d191ca3221e6f66dea106ce35a`),
+checks the selected plan/source bytes and shared V1 validator, matches preset,
+orientation, dimensions and plan ID to the manifest, and preserves the selected
+stroke's ordered centered SI points. It is a private fixture adapter, not a
+runtime art-plan binding, tool authorization or command handler.
+
+`targets` builds a nominal tool pose with +X toward the surface (-canvas Z),
++Y along canvas X and +Z along -canvas Y. The roll choice is a proposed offline
+setting. Positive normal offset is lift. Ordered input vertices and closed
+polylines are preserved, without clamping or contact stroke splitting. An
+approach and retract at each end use a proposed 0.05 m nominal offset. Every
+segment is linearly subdivided with proposed maximum spacing 0.01 m; the first
+surface endpoint is labelled contact intent. Labels do not assert actual contact.
+Reject invalid points, duplicate consecutive points, nonpositive parameters and
+excessive resource requests (4096 total samples, 32 distinct carriage indices).
+
+`assess` uses caller-supplied finite rail indices within authority limits; index
+spacing is not a new geometry authority. Each index is evaluated independently,
+nearest to the reference carriage first, lower signed coordinate on ties. At
+fixed index, greedy reference-nearest IK chooses regular solutions subject to a
+proposed 0.15 rad maximum direct adjacent joint displacement. No wrapping across
+limits; first sample is an independent IK seed, NOT validated from reference pose.
+All tested indices are reported, including partial samples, first failed sample
+index and diagnostic reason. The first complete sample sequence is selected; a
+failure of the greedy search or finite index grid is NOT proof of infeasibility.
+Exact singular samples are rejected; near-singularity conditioning is not bounded.
+No exhaustive branch graph, inter-sample joint interpolation guarantee, velocity,
+acceleration, time law, swept collision validation, safe initial pose, actual tool
+binding or inter-stroke transit. `OFFLINE_SAMPLED_ONLY` is never a motion permit.
+
+B1 uses small-canvas synthetic paths and one accepted closed raster stroke.
+Independent ICD-001 mapping tests cover both small-canvas orientations and five
+tilts. The 10 cm horizontal test stroke is sampled at five trial rail indices
+(-1.30, -0.65, 0, +0.65, +1.30 m). The accepted small landscape vertical raster
+stroke contains 35 ordered input points, 143 approach/contact/retract targets
+at default settings; all three trial rail indices (-0.65, 0, +0.65 m) solve the
+sample sequence. These are nominal sampled IK results, not continuous reach,
+clearance, execution or coverage evidence. Tests explicitly exercise unreachable
+and singular targets, excessive angular steps, invalid inputs, stale art bytes,
+wrong canvas bindings and selection of an alternate index after a failed search.
+
+B2 must consume accepted collision proxies, document exact versus conservative
+checks, expose unresolved pairs and propose narrowly scoped intentional interfaces
+for Master review. B3 must validate entry/retract/rail travel/inter-stroke paths
+before broad coverage. No rail movement is emitted by B1. No new dependency,
+shared authority change, dynamic SDF launch or actual execution/deposition record.
+MECH-I03 and all runtime gates remain open. Offline sample spacing is NOT the
+0.25 mm actual contact gap requirement or a replacement for CDR-001 tolerances.
