@@ -23,14 +23,20 @@ schema-valid untrusted contact stream into the material producer.
   contact ID when no active contact exists. Unrelated end records cannot
   clear or replace a known fault identity. An identified active contact keeps
   its identity even across a discontinuity. Without an active identity, a
-  missing sequence or declared discontinuity makes fault scope unidentified.
-  Subsequent ordinary ends cannot clear an unidentified fault.
+  missing sequence or declared discontinuity adds an unidentified recovery
+  obligation. R2 preserves an existing identified pre-active fault alongside
+  that obligation. A matching clean end clears only the known obligation;
+  the unidentified one remains latched. Subsequent ordinary ends cannot clear
+  an unidentified fault. Existing active-contact discontinuities remain bound
+  to the active identity.
 - For unidentified scope only, the trusted offline adapter may explicitly call
   `ingest(released_end, recover_unidentified=True)` after independently
   establishing release and a safe local boundary. This requires a consecutive
   sequence, nonregressing timestamp, correct episode/tool/surface, world-to-tip
   pose frames, no measured contact, no contact intent and no fault. The flag
-  cannot bypass a known fault identity or clear an active contact. An invalid
+  cannot bypass a known fault identity or clear an active contact. If both
+  obligations exist, first consume a matching clean end without the flag, then
+  a separate consecutive released end with the flag. An invalid
   explicit request raises `ContractError` before consuming that sample. The
   adapter must preserve raw evidence and retain the explicit recovery action
   for replay; the flag is subsystem-local, not a new interchange field or

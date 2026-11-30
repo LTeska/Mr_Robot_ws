@@ -172,6 +172,7 @@ class Deposition:
         self._used: set[str] = set()
         self._faulted = False
         self._fault_contact: str | None = None
+        self._fault_unidentified = False
         self._diagnostics: list[Record] = []
 
     @property
@@ -182,9 +183,10 @@ class Deposition:
         self._previous = None
         if not self._faulted:
             self._fault_contact = self._active or (None if unidentified else sample.get("contact_id"))
-        elif unidentified and self._active is None:
-            # New missing evidence makes a pre-active fault's scope uncertain.
-            self._fault_contact = None
+        if unidentified and self._active is None:
+            # Additional uncertainty is a separate obligation, never a replacement
+            # for a previously identified fault.
+            self._fault_unidentified = True
         self._faulted = True
         if "contact_id" in sample:
             self._used.add(sample["contact_id"])
@@ -222,8 +224,8 @@ class Deposition:
                     sample["actual_tcp_pose"]["frame_id"] == "world" and
                     sample["actual_tcp_pose"]["child_frame_id"] == "tool_tip")
         if recover_unidentified:
-            require(self._faulted and self._fault_contact is None and not gap and
-                    released and not sample.get("fault"),
+            require(self._faulted and self._fault_unidentified and self._fault_contact is None
+                    and not gap and released and not sample.get("fault"),
                     "unidentified recovery requires explicit clean released end", "CONTACT_FAULT")
         self._last_sequence, self._last_ns = seq, ns
         if gap:
@@ -236,8 +238,11 @@ class Deposition:
                     (self._faulted and self._fault_contact != cid and not recover_unidentified)):
                 self._fault(sample, "CONTACT_FAULT", "invalid or unrelated contact end")
             elif not sample.get("fault") and not gap:
-                self._active, self._previous, self._faulted = None, None, False
+                self._active, self._previous = None, None
                 self._fault_contact = None
+                if recover_unidentified:
+                    self._fault_unidentified = False
+                self._faulted = self._fault_unidentified
             self._used.add(cid)
             return None
         if not sample["contact_valid"]:

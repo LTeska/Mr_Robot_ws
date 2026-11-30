@@ -173,6 +173,7 @@ class ContactEvaluator:
         pose(canvas_world, "world", "canvas")
         c = self._calibration
         p = self.profile
+        stop = min(p.max_travel_m, self._joint["upper"]) if self._joint else p.max_travel_m
         local = inverse_rotate(canvas_world["rotation_xyzw"], subtract(
             actual_tcp_world["translation_m"], canvas_world["translation_m"]))
         measured = measured_surface_id is not None
@@ -213,7 +214,7 @@ class ContactEvaluator:
                 fault = ("CONTACT_FAULT", "unexpected compliance joint identity")
             elif "axial_deflection_m" not in tool_state:
                 fault = ("DATA_GAP", "missing deflection")
-            elif not 0 <= tool_state["axial_deflection_m"] < p.max_travel_m:
+            elif not 0 <= tool_state["axial_deflection_m"] < stop:
                 fault = ("LIMIT", "compliance limit or bottom-out")
             elif self._joint is not None and (
                     tool_state["joints"][0]["position"] != tool_state["axial_deflection_m"]):

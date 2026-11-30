@@ -293,13 +293,62 @@ def test_gap_before_active_requires_explicit_recovery(engine, validator, surface
     assert engine.diagnostics == replay.diagnostics
 
 
-def test_new_discontinuity_makes_pre_active_fault_unidentified(engine):
+@pytest.mark.parametrize("source", ["discontinuity", "sequence_gap"])
+def test_pre_active_fault_survives_additional_uncertainty(engine, validator, surface, source):
+    replay = Deposition(validator, surface, tool_id="fixture-pen")
+
+    def ingest(record, flag=False):
+        before = deepcopy(record)
+        result = engine.ingest(record, recover_unidentified=flag)
+        assert result == replay.ingest(record, recover_unidentified=flag)
+        assert record == before
+        assert engine.state.events == replay.state.events
+        assert engine.diagnostics == replay.diagnostics
+        return result
+
+    assert ingest(sample(0, phase="begin"))
+    ingest(sample(1, phase="end", valid=False))
+    prefix = engine.state.events
+    ingest(sample(2, phase="begin", cid="failed", valid=False, measured_contact=True))
+    if source == "discontinuity":
+        record = dict(schema_version="1.0.0", kind="discontinuity", episode_id="fixture",
+                      sequence=0, timestamp_ns=8_000_001, end_ns=12_000_000,
+                      stream_id="contact", reason="gap")
+        for consumer in (engine, replay):
+            consumer.discontinuity(record)
+        seq = 3
+    else:
+        ingest(sample(4, phase="end", valid=False, cid="failed"))  # gap cannot recover
+        seq = 5
+    for cid in ("unrelated", "failed"):
+        for consumer in (engine, replay):
+            with pytest.raises(ContractError):
+                consumer.ingest(sample(seq, phase="end", valid=False, cid=cid),
+                                recover_unidentified=True)
+            assert consumer.state.events == prefix
+    ingest(sample(seq, phase="end", valid=False, cid="unrelated"))
+    assert ingest(sample(seq+1, phase="begin", cid="blocked")) is None
+    ingest(sample(seq+2, phase="end", valid=False, cid="failed"))
+    assert ingest(sample(seq+3, phase="begin", cid="still_blocked")) is None
+    assert engine.state.events == prefix
+    ingest(sample(seq+4, phase="end", valid=False, cid="release"), True)
+    assert engine.state.events == prefix
+    assert ingest(sample(seq+5, phase="begin", cid="fresh"))
+    assert engine.state.events[:-1] == prefix
+
+
+def test_repeated_uncertainty_cannot_erase_known_obligation(engine):
     engine.ingest(sample(0, phase="begin", cid="failed", valid=False, measured_contact=True))
-    engine.discontinuity(dict(schema_version="1.0.0", kind="discontinuity", episode_id="fixture",
-                              sequence=0, timestamp_ns=1, end_ns=4_000_000,
-                              stream_id="contact", reason="gap"))
+    for seq in (0, 1):
+        engine.discontinuity(dict(schema_version="1.0.0", kind="discontinuity",
+                                  episode_id="fixture", sequence=seq, timestamp_ns=seq, end_ns=seq,
+                                  stream_id="contact", reason="gap"))
+    with pytest.raises(ContractError):
+        engine.ingest(sample(1, phase="end", valid=False, cid="release"),
+                      recover_unidentified=True)
     engine.ingest(sample(1, phase="end", valid=False, cid="failed"))
     assert engine.ingest(sample(2, phase="begin", cid="blocked")) is None
-    engine.ingest(sample(3, phase="end", valid=False, cid="release"), recover_unidentified=True)
+    engine.ingest(sample(3, phase="end", valid=False, cid="release"),
+                  recover_unidentified=True)
     assert engine.ingest(sample(4, phase="begin", cid="fresh"))
-    assert len(engine.state.events) == 1
+    assert [e["source_sequences"] for e in engine.state.events] == [[4]]

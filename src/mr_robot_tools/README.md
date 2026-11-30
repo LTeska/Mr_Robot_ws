@@ -1,10 +1,10 @@
-# Tools — TOOL-01A / TOOL-01A-R1 offline increment
+# Tools — TOOL-01A / R1 / R2 offline increments
 
 Baseline DOC-006 (`85f903ad0a9d2814da6cafd03f0f29ff253e9c24`), interchange 1.0.0.
 This package is a **synthetic offline fixture**, not an approved runtime tool or
 calibration procedure. No simulator, planned strokes, ROS, Blender or new
 third-party dependency. See `TOOL-01A-handoff.md` for historical evidence and `TOOL-01A-R1-handoff.md`
-for the corrective increment.
+for the first corrective increment; see `TOOL-01A-R2-handoff.md` for R2.
 
 ## API and boundaries
 
@@ -40,8 +40,10 @@ for the corrective increment.
 limits: 6 mm travel (full compression treated as bottom-out for deposition),
 0.2–1.0 N steady band, 2° axis/normal alignment. R1 intersects the fixed trial
 limits with any declared `force_band_N` (inclusive), and a declared
-`pen_compliance` prismatic joint's inclusive lower/upper position and absolute
-velocity limit. A declared joint requires exactly one matching joint measurement
+`pen_compliance` prismatic joint's lower position and absolute velocity limit.
+R2 excludes the effective mechanical compression stop from valid deposition:
+`0 <= delta < min(0.006, declared_upper)` when a joint is declared, otherwise
+`0 <= delta < 0.006`. The declared lower bound is still inclusive. A declared joint requires exactly one matching joint measurement
 whose position equals measured axial deflection. The legacy no-joint fixture
 requires an empty joint list and separate axial deflection. Undeclared or
 inconsistent joints cannot deposit. Definitions are copied into the evaluator
@@ -86,4 +88,4 @@ interchange definition artifacts in `geometry/` are verified by
 returned calibration is nominal only. `plane_clearance(delta, angle_deg)`
 provides analytic infinite-plane evidence, and `eligible_nib_pair(...)` is a
 synthetic pair/point eligibility screen only, not a runtime contact adapter or
-collision exemption. All existing R1 limits and fault handling still apply.
+collision exemption. All current R2 limits and fault handling apply.

@@ -267,7 +267,7 @@ def test_compliance_binding_and_trial_intersection(validator, calibration, defin
     elif case == "undeclared":
         definition["active_joint_defs"] = []
     elif case == "valid":
-        joint["upper"] = .003
+        joint["upper"] = .004
         measurement["velocity"] = -.1
         definition["force_band_N"] = [.6, .6]
     evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
@@ -286,7 +286,7 @@ def test_declared_limits_preserve_prefix_and_binding(validator, calibration, def
 
     definition["force_band_N"] = [.2, .6]
     definition["active_joint_defs"] = [dict(name="pen_compliance", kind="prismatic",
-                                            lower=0, upper=.003, velocity_limit=.1)]
+                                            lower=0, upper=.0035, velocity_limit=.1)]
     observation["tool_state"]["joints"] = [dict(name="pen_compliance", kind="prismatic",
                                                 position=.003, velocity=0)]
     evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
@@ -305,4 +305,46 @@ def test_declared_limits_preserve_prefix_and_binding(validator, calibration, def
     observation["tool_state"]["axial_deflection_m"] = .004
     result = evaluator.classify(**observation)
     assert not result["contact_valid"] and result["fault"]["code"] == "LIMIT"
-    assert result["fault"]["message"] == "declared compliance joint limit"
+    assert result["fault"]["message"] == "compliance limit or bottom-out"
+
+
+@pytest.mark.parametrize("upper", [.003, .006, .010, None])
+@pytest.mark.parametrize("offset", [-.0001, 0, .0001])
+def test_effective_compression_stop(validator, calibration, definition, observation, upper, offset):
+    from mr_robot_materials import Deposition, Surface
+
+    if upper is not None:
+        definition["active_joint_defs"] = [dict(name="pen_compliance", kind="prismatic",
+                                                lower=0, upper=upper, velocity_limit=.1)]
+    evaluator = ContactEvaluator(validator, calibration, definition, surface_id="canvas",
+                                width_m=.4, height_m=.3)
+    engine = Deposition(validator, Surface("fixture", "canvas", .4, .3), tool_id="fixture-pen")
+
+    def set_deflection(delta):
+        state = observation["tool_state"]
+        state["axial_deflection_m"] = delta
+        # Supply independent synthetic poses even for out-of-travel observations.
+        state["actual_mount_tcp"] = pose("tool_mount", "tool_tip", [.22-delta, 0, 0])
+        observation["mount_world"]["translation_m"][2] = 1+.22-delta
+        if upper is not None:
+            state["joints"] = [dict(name="pen_compliance", kind="prismatic",
+                                    position=delta, velocity=0)]
+
+    set_deflection(.002)
+    assert engine.ingest(evaluator.classify(**observation))
+    prefix = engine.state.events
+    observation.update(sequence=1, timestamp_ns=8_000_000, phase="sample")
+    observation["tool_state"].update(sequence=1, timestamp_ns=8_000_000)
+    stop = min(.006, upper) if upper is not None else .006
+    set_deflection(stop + offset)
+    before = deepcopy(observation)
+    result = evaluator.classify(**observation)
+    assert observation == before
+    assert result["contact_valid"] == (offset < 0)
+    if offset < 0:
+        assert engine.ingest(result)
+        assert engine.state.events[:-1] == prefix
+    else:
+        assert result["fault"]["code"] == "LIMIT"
+        assert engine.ingest(result) is None
+        assert engine.state.events == prefix
