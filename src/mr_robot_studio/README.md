@@ -127,3 +127,77 @@ Ruff unavailable in review environment; target lint and Python 3.14.4 verificati
 pending. Native Gazebo/Blender import, camera review, mount and runtime bindings
 remain open. No dynamic launch. Next STUDIO-01C camera/visibility review, then
 STUDIO-01D compatibility and handoff. V-02/06/08/11 remain open.
+
+## STUDIO-01C — nominal camera optics and sampled geometric review
+
+Owner-reported base `0c8bd0696bfe43893cd1dce4672f2d4b283a7474`, reconstructed
+exact tree `a179ccbbe0734038f13102751eb1ad7d885c3791`. BART reported 82 studio,
+60 foundation, 48 contract checks, Ruff and byte-identical visual bundle
+regeneration on approved Python 3.14.4; clean STUDIO-01B commit.
+
+```bash
+export PYTHONPATH="$PWD/src/mr_robot_studio:$PWD/src/mr_robot_interfaces"
+PY="$HOME/.venvs/mr_robot_develop/bin/python"
+OUT=$(mktemp -d)
+"$PY" -m mr_robot_studio.cameras --repo-root "$PWD" --output "$OUT/cameras"
+diff -r assets/studio/camera-review-v1 "$OUT/cameras"
+"$PY" -m pytest -q src/mr_robot_studio/tests
+"$PY" -m ruff check src/mr_robot_studio
+```
+
+Private `mr-robot-studio-camera-review/1` report, not interchange or runtime
+configuration. Pins exact MR-01, ICD-001, frame register, mechanical proxy and
+kinematics source bytes, visual manifest and synthetic pose fixture; verifies
+all 26 visual payload sizes and hashes. Uses accepted fixed anchor translations,
+no new mechanical authority. Provisional pinhole model: horizontal sensor fit,
+36 mm width, 16:9 aspect, 24/35/32 mm focal lengths (wide/detail/overhead),
+0.05/30 m clip distances, centered principal point, zero distortion. Wide aims
+at world (5.6, 3.7, 1.35) m; detail and overhead aim at configured canvas center.
+World +Z up hint except overhead +Y. Active optical-to-world rotation columns
+are right/down/forward; Blender-to-world columns are right/up/backward. Both
+are proper rotations. NDC x right, y down, range [-1,1]; not pixel-center
+coordinates. Blender import must use explicit sensor fit and focal units in mm,
+clip distances in m and the supplied Blender rotation, not reapply axis changes.
+No vertical framing profile, render job, frame sample or timestamp is fabricated.
+
+Fifty static configurations (five presets, two orientations, five angles),
+150 views: corner frustum checks plus 25 interior cell-center rays each. Report
+separates non-front, sample outside frustum, static obstruction, robot obstruction
+and clear counts; when static and robot block the same ray, static takes priority
+and both blocker IDs are retained. These are sample counts, not area fractions or
+pixel visibility guarantees. Box tests exclude the target endpoint (1e-8 of the
+segment). Room/fixture boxes from configured blockout; no front wall/ceiling.
+Styled visual mesh exists only for flat masterwork landscape; other geometries
+are blockout-based. Camera settings are review proposals; actual lens/lighting,
+visual appeal, continuous camera coverage and native rendering remain unverified.
+
+The synthetic fixture contains three *ideal FK only* snapshots from the accepted
+Role 02 `load_geometry`, `arm_edges` and `world_poses` helpers, evaluated locally
+with sandbox PyYAML (not a shared or new target dependency). Inputs: signed rail
+0, -1.3, +1.3 m; joint angles in degrees respectively [0,0,0,0,0,0],
+[15,50,-95,0,0,0], [-15,60,-105,0,0,0], converted to radians before calling FK.
+Extract the ten frame IDs in the fixture, store world-from-frame translations
+and active matrices rounded to 12 decimals (+0.0 to normalize negative zero).
+No motion commands, collision-approved poses, real tool calibration, execution
+records or simulated timestamps. The same three snapshots are screened against
+flat and vertical masterwork landscape for 18 mock views. Oriented enclosing
+boxes of the accepted proxies intentionally overestimate cylindrical/spherical
+visual extents; silhouette output is projected box bounds, not the visible mesh
+silhouette. Wig mount remains unverified and the gap is not repaired. Do not
+use these mock snapshots to drive the simulator or authoritative replay.
+
+Findings: static corner framing wide 50/50, detail 44/50, overhead 48/50;
+front-facing wide/detail 50/50, overhead 40/50 (all ten vertical configurations
+edge-on). All 25 samples clear in 47, 39 and 40 views respectively; these counts
+do not require all corners in frame. Mock robot occlusions and wig clipping
+are explicitly retained. Wide frames the wig envelope in all six mock views;
+detail/overhead each frame it in only two. Role 08 should treat the overhead
+anchor as unsuitable for vertical canvas and review wide/detail alternate lens
+choices and shot selection with Master before final camera approval. No anchor
+moved, and no Wave C implementation authorized.
+
+Local Python 3.13.5 evidence: 108 studio tests (26 new), 60 foundation, 48
+reference contract checks, documentation integrity and regeneration passed.
+Ruff unavailable locally; BART target Python and Ruff pending. No Blender or
+Gazebo launches. Next STUDIO-01D static native compatibility/handoff subject to
+platform and architecture gates. V-02/06/08/11 remain open.
