@@ -1,0 +1,199 @@
+# Mr. Robot Artistic Engine — ART-01B
+
+Baseline: DOC-005, `a75ab390bab622e88eb7ee60ede38345c8386263`.
+Interchange 1.0.0; ICD-001 and ICD-003. Owner: Role 04.
+Controlled geometry rev 0.6.0 SHA-256 at this baseline:
+`700c29e31b9155336e60f7488ddb282e731ce1b4c75c16df829ffdab7050ddef`.
+This digest is baseline evidence, not a separate runtime geometry authority.
+
+## Scope
+
+`PixelCenterMapping` implements an immutable centered, uniform, nonrotated
+fit of the entire raster pixel footprint onto explicit active canvas dimensions
+in metres. For width/height `nx, ny`, and active surface `W, H`,
+`s = min(W/nx, H/ny)` and `[a,b,c,d,e,f]` is
+`[s,0,-s*(nx-1)/2,0,-s,s*(ny-1)/2]`. Row zero maps toward positive v.
+The exact affine is applied to integer source indices and exported by
+`to_record()` in the schema's `image_mapping` shape. This is a planner policy,
+not a new ICD rule. Invalid inputs and out-of-bounds points raise the shared
+`ContractError` with `INVALID_INPUT`; no silent clipping.
+
+The mapper does not select or verify a physical canvas; the later plan producer
+must verify geometry against the shared authority and obtain active dimensions
+from its configuration. Tests exercise the documented preset dimensions as
+fixtures only. There is no image decoder, contour generation, lettering, plan
+publication, motion, actual ink, or simulator integration in this increment.
+No third-party art assets or academic implementation code are used.
+
+## Reproduction on BART
+
+No new dependencies or editable installs. Use the existing shared foundation
+interpreter with worktree-local Python import paths (do not source ROS).
+
+```bash
+cd ~/Mr_Robot_worktrees/art
+source ~/.venvs/mr_robot_develop/bin/activate
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+  python -m pytest -q src/mr_robot_art/tests
+python -m ruff check src/mr_robot_art
+PYTHON="$VIRTUAL_ENV/bin/python" bash scripts/check_foundation.sh
+```
+
+Local tests cover the reference art_plan affine, asymmetric orientation, nine
+canvas size/format combinations, three image orientations, singleton axes,
+malformed dimensions/indices, numeric underflow, and repeatable serialization.
+The reference plan mutation is a mock schema/semantic test only; placeholder
+source hash is not publication provenance. Floating-point comparison tolerances
+in tests are numerical test assertions, not new mechanical acceptance limits.
+Root pytest/package registration remains Role 11's responsibility.
+
+Sandbox evidence: Python 3.13.5, pytest 9.0.2, jsonschema 4.26.0; 77 mapping
+cases passed, 60 foundation tests passed, 22 positive + 21 negative + 5
+cross-record/arithmetic checks passed; documentation manifest 146/146 verified.
+Ruff unavailable in sandbox; owner must run approved Ruff and all tests on BART.
+This increment does not close ART-01 or any V1 release gate.
+
+## ART-01C — Binary raster contour planning
+
+Preceding owner-verified commit: `75a7aa153b467f3e03332ae4b51d3b34dc7bec89`
+(ART-01B). BART evidence: 77 art tests, 60 foundation tests, 48 contract checks,
+Ruff and clean worktree after commit.
+
+`plan_binary_contours(rows, canvas_width_m, canvas_height_m)` accepts a nonempty
+rectangular tuple/list of strings (`1` foreground, `0` background; top row first).
+The immutable `RasterContours` result contains the mapper, version
+`binary-contour-0.1.0`, and ordered closed paths of `(u_m, v_m)` points.
+Each path is one intended contact stroke; transitions between paths require a
+lift by downstream execution. This is not a complete interchange record.
+
+The algorithm traces the 0.5 isovalue by marching squares with zero-valued
+virtual exterior samples. Diagonal foreground samples remain disconnected at
+ambiguous cells (four-connected foreground). Every crossing is represented on
+an exact doubled-integer grid, each cycle starts at its smallest (row, column)
+vertex, and its first neighbor is the lexicographically smaller choice. Cycles
+are sorted by their start, not by estimated travel time. No winding/fill meaning
+is assigned. Half-integer contour vertices are not pixel centers: the same
+ideal centered uniform affine is evaluated with exact rational dimension ratios
+and rounded once to float, avoiding boundary overshoot due to cancellation in
+rounded coefficients. The exported pixel-center coefficients remain unchanged;
+re-evaluation of those rounded coefficients at a contour vertex can differ by
+floating-point roundoff. This is a numerical implementation choice, not a new
+contract tolerance. No clipping or invented offsets are applied.
+
+Blank, malformed, oversized (>262144 pixels), or numerically collapsed rasters
+are rejected with INVALID_INPUT. An inconsistent contour graph is INTERNAL.
+An isolated foreground pixel gives a four-segment diamond outline, not a dot
+or point-only mark; no pressure effects are implied. The contour planner does
+not support arbitrary open vector paths, grayscale, anti-aliasing, image file
+decoding, fill, thinning, smoothing, simplification or lettering. Small-scale
+contours may be infeasible for the simulated robot; no claim of feasibility is
+made. No stroke is split to make it feasible. The size cap and topology rules
+are versioned local planner policies, not architecture or mechanical limits.
+
+Reproduce with the same commands above. Tests cover known contours, holes,
+orientation, disjoint cycles, diagonal ambiguity, all approved canvas format
+fixtures, malformed input, numeric collapse, fault injection, a mock interchange
+record and deterministic serialization across Python processes. One exhaustive
+test checks the crossing oracle on all 511 nonblank 3x3 rasters. The reference
+fixture adaptation is not publishable provenance. Full source decoding, real
+artifact hashes, controlled canvas selection, tool/medium compatibility and
+complete art_plan generation remain future ART-01 work. No new dependencies,
+no historical academic code, no actual ink or simulator calls.
+
+## ART-01D — Basic geometric lettering
+
+Preceding owner-verified commit: `55c139fb83ab971d3d618dad09091856f2c8deb5`
+(ART-01C). BART evidence: 146 art tests, 60 foundation tests, 48 contract checks,
+Ruff and clean worktree after commit.
+
+`plan_lettering(text, canvas_width_m, canvas_height_m)` returns immutable
+`LetteringStrokes` (active dimensions, ordered canvas-local paths, and version
+`geometric-lettering-0.1.0`). It uses original 4 x 6 integer-cell polylines,
+with character advance 6 and line advance 9. Supported repertoire is A–Z,
+0–9, `. , ! ? - : '` plus ASCII space and LF. Each line is centered within
+its nominal width and the whole text block fits uniformly into the explicit
+canvas dimensions. For longest line length N and L lines, the nominal block
+is (6N-2) x (9L-3). Explicit whitespace consumes layout area, including blank
+lines and leading/trailing spaces; no automatic wrapping, normalization,
+rotation, clipping or case conversion. Y is inverted into canvas-local +v.
+The centered fit uses exact rational dimension ratios and rounds coordinates
+once to floats. Distinct logical vertices may not collapse to one coordinate;
+shared glyph junctions and closed paths are intentionally allowed. All strokes
+are ordered by line, character and glyph path; lift between paths. Punctuation
+marks use short intentional line segments, not point-only marks.
+
+Blank, malformed, unsupported, nonfinite, numerically collapsed, or oversized
+text/dimensions are INVALID_INPUT. Local text limits: 4096 characters including
+whitespace and 128 lines; these are implementation limits, not ICD limits.
+Malformed internal glyph geometry is INTERNAL. No external fonts, dependencies,
+source publication or simulated motion. Fit is a nominal cell-box fit, not
+optical centering, typographic kerning or a minimum executable glyph size.
+Lettering does not use a raster affine; ICD-003 permits `source_kind=lettering`
+without `image_mapping`. The mock interchange test uses the reference fixture's
+placeholder artifact identity; real artifact provenance and tool/geometry
+compatibility are still required for ART-01E. Reproduce with the commands above.
+
+## ART-01E — V1 plan assembly
+
+`build_art_plan` accepts an explicit repository `Validator`, artifact bundle root,
+`SourceApproval(path, sha256, bytes, source_kind, approved)`, episode/canvas IDs,
+canvas preset and orientation, expected geometry hash, a validated `tool_definition`,
+medium ID, positive nominal speed in m/s, and optional autonomy level (default 1).
+It returns a new `art_plan` dictionary validated with `validate_v1_request`.
+Use the shared `canonical_bytes` for persistence. No I/O writes or motion occur.
+
+Source approval is a trusted caller assertion tied to exact bytes and source kind;
+not a license check or authenticated credential. The caller must keep approval
+and license evidence separately and preserve the bundle source unchanged.
+Raster source format is ASCII rectangular 0/1 rows separated by LF, with optional
+single terminal LF; lettering is exact ASCII text including spaces/newlines.
+Neither format is a general-purpose image decoder. No silent text normalization.
+Size limits follow the underlying planners (including raster line separators).
+
+Canvas dimensions come from the exact DOC-005 geometry authority, not copied
+constants. The narrow preset-block reader is hash-gated and is NOT a general YAML
+parser. Changed geometry requires review and a new supported digest. Canvas ID
+is caller-assigned; active canvas identity and tilt remain runtime obligations.
+The tool definition must declare `draw` and the `black_ink` medium (fixture wire
+IDs, pending role 05 integration). The caller supplies the selected/preinstalled
+tool; this layer checks declared compatibility, not actual attachment/calibration,
+tool geometry artifact contents, motion feasibility or deposition. Nominal speed
+is supplied explicitly; no feasible speed is inferred or promised.
+
+Plan identity is SHA-256 of canonical JSON containing assembly version, geometry
+hash, tool definition and all output fields except plan_id; strokes are numbered
+in deterministic plan-local order. No seed is needed. The schema has no geometry
+hash or authorization field: preserve those inputs in the episode context.
+The record itself contains the exact source path, byte count and hash; consumers
+must revalidate the artifact before use. Repeated input produces identical bytes
+in the reference Python environment. Revisions are not silently substituted.
+
+Tests use original synthetic source bytes and the shared reference tool definition
+(mock, not a live tool; its geometry artifact is a placeholder). No new dependencies.
+ART-01F will provide persisted example bundles and handoff evidence.
+
+## ART-01F: portable synthetic fixture handoff
+
+From the repository root, using the approved shared interpreter (no new installs):
+
+```bash
+source ~/.venvs/mr_robot_develop/bin/activate
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+  python -m mr_robot_art.handoff --repo-root "$PWD" \
+  --output "$HOME/Mr_Robot_ART01F_fixtures"
+```
+
+Choose a new output directory for every run; the generator refuses an existing
+one. The directory contains five original synthetic sources, twenty canonical
+`art_plan` records, twenty SVG planned-only previews, a mock tool definition and
+nonphysical placeholder geometry, and a local completion manifest. The manifest
+is not an interchange record. It binds artifact paths and hashes to each case,
+records the approved geometry identity, and describes synthetic approval scope.
+A missing completion manifest means generation did not finish successfully.
+The reference commit in the manifest identifies ART-01E, not a live Git query.
+
+Preview line widths are display-only; the previews do not represent contact,
+actual ink, feasibility or calibrated rendering. No tool geometry, speed,
+attachment, source publication rights or execution has been accepted by this
+fixture generation. See [ART-01 handoff](ART-01-handoff.md) for evidence and
+remaining integration gates. Do not commit generated bundles.
