@@ -76,3 +76,14 @@ python -m ruff check src/mr_robot_tools src/mr_robot_materials
 No editable installs, PyYAML or shared configuration changes. Explicit test
 paths are required because root pytest discovers foundation only. The combined
 suite includes a cross-package synthetic contact-to-checkpoint test.
+
+## TOOL-01B offline removable pen candidate
+
+See [TOOL-01B handoff](TOOL-01B-handoff.md) for exact geometry, mass ledger,
+ROB-I04 contact policy and downstream coordination. The private geometry and
+interchange definition artifacts in `geometry/` are verified by
+`mr_robot_tools.pen_candidate.load_candidate(validator, repo_root)`; the
+returned calibration is nominal only. `plane_clearance(delta, angle_deg)`
+provides analytic infinite-plane evidence, and `eligible_nib_pair(...)` is a
+synthetic pair/point eligibility screen only, not a runtime contact adapter or
+collision exemption. All existing R1 limits and fault handling still apply.
