@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 ROBOTICS_REGISTRY = ROOT / "config/regression-robotics.json"
-ROBOTICS_SUBTREE = "4da1c0978cec7a8e28f5ea88d735f047164d910f"
+ROBOTICS_SUBTREE = "93a4086b2307a59f264687493804a616b35ea1c7"
 ROBOTICS_SUITE = {"name": "robotics", "environment": "shared",
-                  "tests": "src/mr_robot_control/tests", "minimum": 477,
+                  "tests": "src/mr_robot_control/tests", "minimum": 669,
                   "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"],
                   "lint": ["src/mr_robot_control"]}
 TOOLS_REGISTRY = ROOT / "config/regression-tools.json"
@@ -47,7 +47,7 @@ def test_paths(suite):
 
 
 REQUIRED = {
-    "foundation": ("shared", "tests", 168),
+    "foundation": ("shared", "tests", 171),
     "art": ("art", "src/mr_robot_art/tests", 352),
     "personality": ("shared", "src/mr_robot_personality/tests", 44),
     "mechanical": ("mechanical", "src/mr_robot_description/tests", 270),
@@ -149,14 +149,16 @@ def validate_registry(data: dict, files: set[str], root: Path = ROOT) -> list[di
 
 
 def load_registry(robotics: bool, tools: bool = False) -> dict:
+    if robotics and not tools:
+        raise RegressionError("B3 robotics requires --tools for accepted tool artifacts and complete suite coverage")
     data = json.loads(REGISTRY.read_text())
     if any(s.get("name") in {"robotics", "tools"} for s in data["suites"]):
         raise RegressionError("domain suites must be registered only through explicit profiles")
     if robotics:
         profile = json.loads(ROBOTICS_REGISTRY.read_text())
         if profile != {
-            "component_commit": "6f2a1fb2e912180054a0754ca2661be2316f14ea",
-            "component_tree": "2f77259edca6b64d0d27e08f1be6d8a5e7df4955",
+            "component_commit": "bdc24b38f183b202380162a1de61eb9b6b78d903",
+            "component_tree": "4c16411985209215bfd7812ad82c6b8f819ca77a",
             "control_subtree": ROBOTICS_SUBTREE,
             "suite": ROBOTICS_SUITE,
         }:
@@ -412,12 +414,17 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
         if robotics:
             verified = all((f"{kind} fixture verification", "PASS") in results
                            for kind in ("mechanical", "art"))
-            if verified:
+            if verified and all((name, "PASS") in results for name in
+                                ("reference contracts", "tools pytest", "tools Ruff", "tools compatibility")):
                 fixture_env = {"ROB_MECH_FIXTURES": str(output / "mechanical"),
-                               "ROB_ART_FIXTURES": str(output / "art")}
+                               "ROB_ART_FIXTURES": str(output / "art"),
+                               "ROB_TOOL_ARTIFACTS": str(ROOT / "src/mr_robot_tools/geometry")}
                 run_suite(ROBOTICS_SUITE, fixture_env)
-                step("robotics compatibility", [shared, "scripts/check_robotics_compatibility.py"],
-                     imports=ROBOTICS_SUITE["imports"], fixture_env=fixture_env)
+                if all((name, "PASS") in results for name in ("robotics pytest", "robotics Ruff")):
+                    step("robotics compatibility", [shared, "scripts/check_robotics_compatibility.py"],
+                         imports=ROBOTICS_SUITE["imports"], fixture_env=fixture_env)
+                else:
+                    results.append(("robotics compatibility", "BLOCKED"))
             else:
                 for name in ("robotics pytest", "robotics Ruff", "robotics compatibility"):
                     results.append((name, "BLOCKED"))

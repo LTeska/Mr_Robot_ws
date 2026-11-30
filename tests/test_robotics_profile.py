@@ -14,10 +14,10 @@ SPEC.loader.exec_module(runner)
 
 def test_robotics_profile_registration():
     base = runner.load_registry(False)
-    full = runner.load_registry(True)
-    assert full['suites'][:-1] == base['suites']
-    assert full['suites'][-1] == runner.ROBOTICS_SUITE
-    assert full['suites'][-1]['minimum'] == 477
+    full = runner.load_registry(True, True)
+    assert full['suites'][:-2] == base['suites']
+    assert full['suites'][-2] == runner.ROBOTICS_SUITE
+    assert full['suites'][-2]['minimum'] == 669
 
 
 @pytest.mark.parametrize('key', ['component_commit', 'component_tree', 'control_subtree', 'suite'])
@@ -28,7 +28,7 @@ def test_changed_profile_rejected(tmp_path, monkeypatch, key):
     path.write_text(json.dumps(data))
     monkeypatch.setattr(runner, 'ROBOTICS_REGISTRY', path)
     with pytest.raises(runner.RegressionError, match='accepted source'):
-        runner.load_registry(True)
+        runner.load_registry(True, True)
 
 
 @pytest.mark.parametrize('failure', [None, 'branch', 'dirty', 'subtree'])
@@ -51,22 +51,26 @@ def test_source_guard(monkeypatch, failure):
         runner.verify_robotics_source()
 
 
-@pytest.mark.parametrize('failure', [None, 'mechanical', 'art', 'robotics'])
+@pytest.mark.parametrize('failure', [None, 'mechanical', 'art', 'robotics', 'tools', 'tools compatibility'])
 def test_robotics_fixture_gate(monkeypatch, tmp_path, failure):
-    suites = runner.load_registry(True)['suites']
+    suites = runner.load_registry(True, True)['suites']
     monkeypatch.setattr(runner, 'discover_tests', lambda: set())
     monkeypatch.setattr(runner, 'validate_registry', lambda *args: suites)
     monkeypatch.setattr(runner, 'verify_robotics_source', lambda: None)
+    monkeypatch.setattr(runner, 'verify_tools_source', lambda: None)
     monkeypatch.setattr(runner, 'probe', lambda exe, role: {'prefix': str(tmp_path / role)})
     monkeypatch.setattr(runner, 'verify_authority', lambda: None)
     monkeypatch.setattr(runner.subprocess, 'check_output', lambda *a, **k: 'head')
     monkeypatch.setenv('ROB_MECH_FIXTURES', '/untrusted/mech')
     monkeypatch.setenv('ROB_ART_FIXTURES', '/untrusted/art')
+    monkeypatch.setenv('ROB_TOOL_ARTIFACTS', '/untrusted/tool')
     calls = []
 
     def run(command, **kwargs):
         calls.append((command, kwargs.get('env', {})))
         if 'scripts/verify_regression_fixtures.py' in command and command[-2] == failure:
+            raise subprocess.CalledProcessError(1, command)
+        if failure == 'tools compatibility' and 'scripts/check_tools_compatibility.py' in command:
             raise subprocess.CalledProcessError(1, command)
         if '--worker' in command and command[-1] == failure:
             raise subprocess.CalledProcessError(1, command)
@@ -74,23 +78,31 @@ def test_robotics_fixture_gate(monkeypatch, tmp_path, failure):
     monkeypatch.setattr(runner.subprocess, 'run', run)
     if failure:
         with pytest.raises(runner.RegressionError):
-            runner.run_all('shared', 'mech', 'art', robotics=True)
+            runner.run_all('shared', 'mech', 'art', robotics=True, tools=True)
     else:
-        runner.run_all('shared', 'mech', 'art', robotics=True)
+        runner.run_all('shared', 'mech', 'art', robotics=True, tools=True)
     workers = [(c, e) for c, e in calls if '--worker' in c and c[-1] == 'robotics']
     compat = [(c, e) for c, e in calls if 'scripts/check_robotics_compatibility.py' in c]
-    if failure in {'mechanical', 'art'}:
+    if failure in {'mechanical', 'art', 'tools', 'tools compatibility'}:
         assert not workers and not compat
     else:
-        assert len(workers) == len(compat) == 1
+        assert len(workers) == 1
+        assert len(compat) == int(failure != 'robotics')
         c, env = workers[0]
         assert c[0] == 'shared' and '--robotics' in c
         assert env['ROB_MECH_FIXTURES'].endswith('/mechanical')
         assert env['ROB_ART_FIXTURES'].endswith('/art')
         assert env['ROB_MECH_FIXTURES'] != '/untrusted/mech'
-        assert env == compat[0][1]
+        assert env['ROB_TOOL_ARTIFACTS'] == str(ROOT / 'src/mr_robot_tools/geometry')
+        if compat:
+            assert env == compat[0][1]
         worker_index = calls.index(workers[0])
         assert all(i < worker_index for i, (cmd, _) in enumerate(calls)
                    if 'scripts/verify_regression_fixtures.py' in cmd)
-    assert all('ROB_MECH_FIXTURES' not in env for c, env in calls
+    assert all('ROB_MECH_FIXTURES' not in env and 'ROB_TOOL_ARTIFACTS' not in env for c, env in calls
                if (c, env) not in workers + compat)
+
+
+def test_b3_requires_tools_profile():
+    with pytest.raises(runner.RegressionError, match="requires --tools"):
+        runner.load_registry(True)

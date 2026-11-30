@@ -1,6 +1,6 @@
 {
-  "component_commit": "6f2a1fb2e912180054a0754ca2661be2316f14ea",
-  "component_tree": "2f77259edca6b64d0d27e08f1be6d8a5e7df4955",
-  "control_subtree": "4da1c0978cec7a8e28f5ea88d735f047164d910f",
-  "suite": {"name": "robotics", "environment": "shared", "tests": "src/mr_robot_control/tests", "minimum": 477, "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"], "lint": ["src/mr_robot_control"]}
+  "component_commit": "bdc24b38f183b202380162a1de61eb9b6b78d903",
+  "component_tree": "4c16411985209215bfd7812ad82c6b8f819ca77a",
+  "control_subtree": "93a4086b2307a59f264687493804a616b35ea1c7",
+  "suite": {"name": "robotics", "environment": "shared", "tests": "src/mr_robot_control/tests", "minimum": 669, "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"], "lint": ["src/mr_robot_control"]}
 }
