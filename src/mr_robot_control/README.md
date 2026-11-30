@@ -430,3 +430,55 @@ bound. All other uncertain cases remain rejected. No mass ledger or SDF changes.
 COL-DEC-002/003 phase-specific eligibility and COL-DEC-004 final mechanical
 predicate bounds are separate pending implementation. This increment is not
 integrated policy acceptance and does not close ROB-I04.
+
+### ROB-01B3.2M — COL-DEC-004 candidate review (not executable allowances)
+
+External review inputs must be the exact Role 02 recommendation and bindings
+JSON (SHA-256 constants in `mechanical_interfaces.py`). Set
+`ROB_MECH_POLICY_INPUTS` to their directory for tests. The accepted 50 fixture
+bindings are verified against the canonical mechanical loader, complete manifest
+bytes, selected sidecars, raw proxy definitions, frame edges and configuration.
+The optional TOOL-01B adapter verifies its two exact artifact hashes separately.
+No candidate data is copied into canonical geometry or used to relax clearance.
+
+`review_mechanical_configuration(repo, fixtures, name, inputs, coordinates,
+phase=..., tool_artifacts=...)` retains the original B3.1 or B3.2T review object
+and all its pair results; `candidate(pair)` gives an exact unordered pair lookup.
+Seven coordinates apply to the original inventory, eight to the replacement.
+`review_mechanical_segment` retains the original swept pair results. Only its
+fixed-fixture affine coordinate law is represented; no caller-provided arbitrary
+transform, motion callback, or policy list is accepted. For fixed and spherical
+interfaces ancestor motion cancels and the local intersection sets are invariant;
+rail patch extents are affine in s and contained over the endpoint interval.
+Compression does not change the 21 mechanical relationships. No deferred or
+replacement internal tool interface inherits a candidate disposition.
+
+The 14 overlap and seven boundary identities have explicit local-set derivations:
+box/sphere cap, coaxial cylinder/sphere, box/box intersection, affine rail patch,
+and exact rational clipping of the canvas-edge patch against rail X/Z limits.
+Rational values are strings representing the exact binary64 input values in the
+existing loader, not rounded decimal values. Sphere constraints and cylinder
+radial constraints are retained with axial bounds; the canvas patch retains its
+vertices in (v,n), with its separate lateral interval. These are analytical
+local-model derivations, not interval-rounded world FK or a general collision
+solver. Spherical invariance assumes the accepted analytical rotation law; the
+canvas patch uses the exact stored affine coefficients. No sample point is
+used as proof of the complete permitted set.
+
+A separate conservative literal-decimal containment test evaluates the Role 02
+nominal bounds (H and canvas coefficients taken from the bound fixture). Sphere
+containment uses a sufficient entire-ball inclusion test, and patch containment
+uses all polygon vertices. `SOURCE_*_SET_DERIVED_REVIEW_ONLY` records topology
+and source-set derivation, not predicate acceptance. `candidate_disposition`
+requires both expected topology and nominal containment; otherwise unresolved.
+For boundaries, any nonzero exact signed gap is unresolved, including minute
+binary64 discrepancies, with no diagnostic tolerance applied. The conservative
+nominal comparison can reject actual contained sets; it is not a new approved
+numerical policy. Synthetic exact-decimal cases exercise positive bounds; they
+are not canonical allowances. Master must review the source-bound versus nominal
+representation semantics before any executable allowance is enabled.
+
+All aggregate statuses are unchanged, regardless of candidate results. The five
+confirmed nonexempt interference pairs, temporary tool interfaces and all five
+new tool internal recommendations remain outside this policy. Ordinary 10 mm
+clearance and the 1e-10 m guard are unchanged. COL-I01 and ROB-I01–I06 remain open.
