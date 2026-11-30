@@ -1,0 +1,7 @@
+# Original procedural diffuse colors; no textures
+newmtl bronze
+Kd 0.55 0.33 0.15
+newmtl nib
+Kd 0.045 0.045 0.045
+newmtl pen_body
+Kd 0.1 0.2 0.22

@@ -1,0 +1,7 @@
+# Original procedural diffuse colors; no textures
+newmtl bronze
+Kd 0.55 0.33 0.15
+newmtl graphite
+Kd 0.12 0.13 0.14
+newmtl petrol_enamel
+Kd 0.075 0.23 0.25

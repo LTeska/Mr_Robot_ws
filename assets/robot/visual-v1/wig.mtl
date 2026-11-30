@@ -1,0 +1,5 @@
+# Original procedural diffuse colors; no textures
+newmtl wig_dark
+Kd 0.17 0.075 0.035
+newmtl wig_light
+Kd 0.29 0.14 0.055

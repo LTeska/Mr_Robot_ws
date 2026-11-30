@@ -62,3 +62,68 @@ Next: owner verification of this increment, then STUDIO-01B original visual
 assets within mechanical envelopes; STUDIO-01C camera checks; STUDIO-01D native
 asset compatibility and handoff. Request Master/03 review of unresolved pose
 binding before any executable station manifest; no schema modification proposed.
+
+## STUDIO-01B — original offline visual candidates
+
+Incremental base (owner-reported) `dd24ab4d8c371b0c5fb0dad28e0bbd8797d4720d`,
+verified reconstruction tree `6e6416ba1f8717cb3e951d697377f01afffaf8fd`.
+STUDIO-01A BART: Python 3.14.4, 65 studio, 60 foundation and 48 contract
+checks passed; Ruff and byte-identical regeneration passed; clean commit.
+
+```bash
+export PYTHONPATH="$PWD/src/mr_robot_studio:$PWD/src/mr_robot_interfaces"
+PY="$HOME/.venvs/mr_robot_develop/bin/python"
+OUT=$(mktemp -d)
+"$PY" -m mr_robot_studio.visuals --repo-root "$PWD" --output "$OUT/assets"
+for d in robot/visual-v1 tools/visual-v1 studio/styled-v1; do
+    diff -r "assets/$d" "$OUT/assets/$d"
+done
+"$PY" -m pytest -q src/mr_robot_studio/tests
+"$PY" -m ruff check src/mr_robot_studio
+PYTHON="$PY" bash scripts/check_foundation.sh
+```
+
+The 27-file generated bundle includes 12 frame-local OBJ/MTL component pairs,
+one world-baked studio OBJ/MTL pair and a private visual manifest with explicit
+identity mesh-to-frame bindings and SHA-256/size entries for all 26 payloads.
+It verifies exact MR-01 geometry, accepted frame-register report and mechanical
+proxy implementation bytes before generation. No YAML or mechanical environment
+is used by this generator or its shared regression suite. No new dependencies.
+
+Visual proposal: cream/petrol industrial enamel, graphite and bronze accents,
+faceted joints, tapered arm housings, brown clustered wig curls, warm plaster,
+wooden cradle and storage palette, 266 staggered floor planks. Material panels
+partition existing surfaces rather than adding raised collision geometry. The
+styled studio preserves STUDIO-01A's masterwork landscape flat sample and blank
+canvas face. Other configurations remain available as STUDIO-01A blockouts;
+styled variants and articulated canvas visual assembly are not delivered here.
+All material colors and silhouette styling are proposals, not owner-approved
+final appearance. No external source images, textures, artwork or commercial
+assets. Rights review pending. OBJ coordinates are SI, right-handed, Z-up;
+local +X is the accepted link/tool axis. Importers must not apply unrecorded
+axis conversion, scaling or transform baking. Manifest is not an interchange
+schema or runtime assembly instruction. No collision meshes, mass, joints,
+controller or runtime world are delivered. Use actual recorded transforms only.
+
+Wig: thirteen overlapping ellipsoid components, all within the accepted
+.36 x .30 x .22 m envelope. No attachment or mount geometry. The nominal
+reference offset leaves a gap between the proxy and elbow housing; do not
+hide this with an unapproved connector. The final appearance and silhouette
+require visual review. Holder and pen are temporary nominal visual candidates,
+not actual Role 05 tool geometry or calibrated TCP. Coupling is only a visual
+representation of the accepted Role 02 proxy. No physical specification changes.
+
+Review environment Python 3.13.5: 82 studio tests (17 new), 60 foundation
+and 48 reference checks passed; document manifest verified. Separate local
+review against the existing mechanical collision helper (using sandbox PyYAML,
+not a new target dependency) matched all 12 component frame/shape/dimension
+specifications at 1e-12 absolute tolerance. OBJ readback tests verify vertices
+within convex proxies at 1e-9 m serialization tolerance, face winding (except
+wig), nonzero face area, material references, nominal nib endpoint, unchanged
+canvas geometry, nonoverlapping floor partitions and reproducibility. This is
+not continuous collision clearance, solid topology or native importer evidence;
+wig lobes intentionally intersect, and surface partitions may have T-junctions.
+Ruff unavailable in review environment; target lint and Python 3.14.4 verification
+pending. Native Gazebo/Blender import, camera review, mount and runtime bindings
+remain open. No dynamic launch. Next STUDIO-01C camera/visibility review, then
+STUDIO-01D compatibility and handoff. V-02/06/08/11 remain open.

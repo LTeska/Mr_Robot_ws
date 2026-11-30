@@ -1,0 +1,17 @@
+# Original procedural diffuse colors; no textures
+newmtl blank_canvas
+Kd 0.92 0.89 0.81
+newmtl gallery_wood
+Kd 0.27 0.15 0.085
+newmtl metal
+Kd 0.24 0.27 0.28
+newmtl oak
+Kd 0.4 0.25 0.14
+newmtl oak_dark
+Kd 0.3 0.17 0.09
+newmtl oak_light
+Kd 0.49 0.32 0.19
+newmtl plaster
+Kd 0.84 0.76 0.64
+newmtl wall_warm
+Kd 0.78 0.69 0.56

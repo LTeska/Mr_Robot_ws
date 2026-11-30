@@ -1,0 +1,5 @@
+# Original procedural diffuse colors; no textures
+newmtl bronze
+Kd 0.55 0.33 0.15
+newmtl steel
+Kd 0.39 0.42 0.43
