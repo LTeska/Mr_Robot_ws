@@ -17,7 +17,7 @@ def test_robotics_profile_registration():
     full = runner.load_registry(True, True)
     assert full['suites'][:-2] == base['suites']
     assert full['suites'][-2] == runner.ROBOTICS_SUITE
-    assert full['suites'][-2]['minimum'] == 870
+    assert full['suites'][-2]['minimum'] == 979
 
 
 @pytest.mark.parametrize('key', ['component_commit', 'component_tree', 'control_subtree', 'suite'])
@@ -151,3 +151,49 @@ def test_mechanical_policy_argument_gate(robotics, has_inputs, tmp_path):
     with pytest.raises(runner.RegressionError, match='requires explicit'):
         runner.run_all('shared', 'mech', 'art', robotics=robotics, tools=robotics,
                        policy_inputs=tmp_path if has_inputs else None)
+
+
+REFERENCE_SPEC = importlib.util.spec_from_file_location(
+    'representation_reference', ROOT / 'scripts/check_representation_reference.py')
+reference = importlib.util.module_from_spec(REFERENCE_SPEC)
+REFERENCE_SPEC.loader.exec_module(reference)
+
+
+def test_representation_exact_polygon_vertices():
+    from fractions import Fraction as F
+    planes = [(F(1), F(0), F(1)), (-F(1), F(0), F(0)),
+              (F(0), F(1), F(1)), (F(0), -F(1), F(0)),
+              (F(1), F(1), F(1))]
+    assert reference.vertices(planes) == {(F(0), F(0)), (F(1), F(0)), (F(0), F(1))}
+
+
+@pytest.mark.parametrize('delta', [0., 1e-6, -1e-6])
+def test_representation_preserves_signed_boundary(delta):
+    from fractions import Fraction as F
+    from types import SimpleNamespace
+    # Synthetic independent face geometry; no claim of source-bound eligibility.
+    fixture = {'configuration': {'width_m': .4, 'height_m': .3},
+               'frame_edges': [{'child': 'canvas', 'origin': {'translation_m': [1.7, 0, 1],
+                                                             'rotation_row_major': [[0, -1, 0], [1, 0, 0], [0, 0, 1]]}}],
+               'proxy_definitions': {'foot_left': {'shape': 'box', 'center_m': [1.7, -1.2, .06],
+                                                  'size_m': [.5, .26, .12]},
+                                     'post_left': {'shape': 'box', 'center_m': [1.7, -1.2, .56+delta],
+                                                   'size_m': [.2, .14, .88]}}}
+    pair = ('foot_left', 'post_left')
+    source, nominal = reference.region(fixture, pair), reference.region(fixture, pair, nominal=True)
+    gap = source[-1][1]-source[-1][0]
+    errors = tuple(a-b for a, b in zip(source[-1], nominal[-1]))
+    row = SimpleNamespace(pair=pair, source_region=source, nominal_region=nominal, signed_gap_m=gap,
+                          face_residuals_m=errors, gap_residual_bound_m=sum(map(abs, errors)),
+                          original_topology='DISJOINT' if gap > 0 else 'VOLUMETRIC_OVERLAP' if gap < 0 else 'BOUNDARY_CONTACT',
+                          nominal_topology='BOUNDARY_CONTACT', disposition='SIGNED_RESIDUAL_CONFINED_REVIEW_ONLY'
+                          if gap else 'SOURCE_REGION_ESTABLISHED_REVIEW_ONLY')
+    expected = 'positive' if gap > 0 else 'negative' if gap < 0 else 'coincident'
+    assert reference.verify_row(fixture, row) == expected
+    row.gap_residual_bound_m += F('0.00001')
+    with pytest.raises(ValueError, match='signed residual mismatch'):
+        reference.verify_row(fixture, row)
+    row.gap_residual_bound_m = sum(map(abs, errors))
+    row.source_region = nominal if source != nominal else ((), None, None, (), ())
+    with pytest.raises(ValueError, match='region mismatch'):
+        reference.verify_row(fixture, row)

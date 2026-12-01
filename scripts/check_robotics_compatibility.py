@@ -12,6 +12,8 @@ from mr_robot_control.collision import (
     Proxy, Scene, load_scene, screen_configuration, screen_interval, screen_segment,
 )
 from mr_robot_control.collision_policy import check_world_witness, review_configuration, review_segment
+from check_representation_reference import verify_row
+from mr_robot_control.interface_representation import review_representation_configuration, review_representation_segment
 from mr_robot_control.kinematics import forward
 from mr_robot_control.mechanical_interfaces import review_mechanical_configuration, review_mechanical_segment
 from mr_robot_control.tool_geometry import (
@@ -266,6 +268,7 @@ def check_mechanical_candidates(mech, artifacts, inputs):
     require(len(bound) == len(data['fixtures']) == 50
             and set(bound) == {p.name for p in mech.glob('*.kinematics.json')}, 'fixture binding inventory')
     counts = Counter()
+    representation_counts = Counter()
     seen = set()
     seen_families = set()
     for name, f in sorted(bound.items()):
@@ -297,6 +300,17 @@ def check_mechanical_candidates(mech, artifacts, inputs):
         require(original.candidates_start == replacement.candidates_start
                 and not original.candidates_end and original.interpolation is None,
                 f'{cfg}: mechanical candidates changed under replacement')
+        represented = review_representation_configuration(ROOT, mech, name, inputs, ZERO, phase='park')
+        represented_tool = review_representation_configuration(ROOT, mech, name, inputs, (*ZERO, .003),
+                                                               phase='park', tool_artifacts=artifacts)
+        require(represented.original_review == original and represented_tool.original_review == replacement
+                and represented.start == represented_tool.start and represented.status == represented_tool.status
+                == 'CONFIGURATION_REJECTED' and not represented.end and not represented_tool.end,
+                f'{cfg}: representation changed original review')
+        require({r.pair for r in represented.start} == expected and len(represented.start) == len(expected),
+                f'{cfg}: representation inventory mismatch')
+        for row in represented.start:
+            representation_counts[verify_row(f, row)] += 1
         indexed = {c.pair: c for c in original.candidates_start}
         require(set(indexed) == expected and len(indexed) == len(original.candidates_start),
                 f'{cfg}: candidate inventory')
@@ -333,6 +347,9 @@ def check_mechanical_candidates(mech, artifacts, inputs):
     require(seen == set(reference) and seen_families == families
             and counts == {'assembly': 580, 'coincident': 210, 'positive_gap': 70, 'negative_gap': 70,
                            'original_pairs': 15760, 'replacement_pairs': 18370}, 'candidate population mismatch')
+    require(representation_counts == {'assembly': 580, 'coincident': 210, 'positive': 70, 'negative': 70},
+            'R1 representation counts')
+    print(f'REPRESENTATION PASS: {dict(representation_counts)}; all review only')
     print(f'MECHANICAL CANDIDATE PASS: 21 families / 930 unresolved instances; {dict(counts)}')
     # Independent endpoint/interior comparison for representative miniature and full inventories.
     for name in ('miniature-landscape-30.kinematics.json', 'small-landscape-90.kinematics.json'):
@@ -345,6 +362,14 @@ def check_mechanical_candidates(mech, artifacts, inputs):
         require(sweep.original == review_segment(ROOT, mech, name, lo, hi, max_depth=0)
                 and sweep.status == 'SEGMENT_REJECTED'
                 and sweep.interpolation == 'FIXED_FIXTURE_AFFINE_COORDINATES', 'fixed-fixture sweep changed')
+        rep = review_representation_segment(ROOT, mech, name, inputs, lo, hi, max_depth=0)
+        require(rep.original_review == sweep and rep.status == 'SEGMENT_REJECTED'
+                and len(rep.swept_representation) == len(sweep.candidates_start)
+                and all(v in {'SOURCE_REGION_ESTABLISHED_REVIEW_ONLY', 'SIGNED_RESIDUAL_CONFINED_REVIEW_ONLY'}
+                        for _, v in rep.swept_representation), 'R1 affine representation')
+        for rows, q in ((rep.start, lo), (rep.end, hi)):
+            for row in rows:
+                verify_row(bound[name], row, q[0])
         first = {c.pair: c for c in sweep.candidates_start}
         last = {c.pair: c for c in sweep.candidates_end}
         centre = {c.pair: c for c in middle.candidates_start}

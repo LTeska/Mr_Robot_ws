@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 ROBOTICS_REGISTRY = ROOT / "config/regression-robotics.json"
-ROBOTICS_SUBTREE = "6f23dcc59864b322e9055a56780f09b21437d79b"
+ROBOTICS_SUBTREE = "824b76278c7b3bb8f83ad29f41d97f3641581ccf"
 ROBOTICS_SUITE = {"name": "robotics", "environment": "shared",
-                  "tests": "src/mr_robot_control/tests", "minimum": 870,
+                  "tests": "src/mr_robot_control/tests", "minimum": 979,
                   "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"],
                   "lint": ["src/mr_robot_control"]}
 MECHANICAL_POLICY_HASHES = {
@@ -165,8 +165,8 @@ def load_registry(robotics: bool, tools: bool = False) -> dict:
     if robotics:
         profile = json.loads(ROBOTICS_REGISTRY.read_text())
         if profile != {
-            "component_commit": "246d20643d253827855eb31a4d61f458725118aa",
-            "component_tree": "3a26c3dbec4cf97f1f8025866737fa07fab9bb28",
+            "component_commit": "5adc40f7ffc80b21caa35eb7470161dae818a7e9",
+            "component_tree": "46cdaf10f37552d1d197feb147bde1d165d516ef",
             "control_subtree": ROBOTICS_SUBTREE,
             "suite": ROBOTICS_SUITE,
         }:

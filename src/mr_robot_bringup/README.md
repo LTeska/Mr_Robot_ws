@@ -61,9 +61,9 @@ ART-02 implementation registration is a separate reviewed increment.
 The default runner remains for the accepted standalone integration configuration.
 `bash scripts/check_regression.sh --robotics --tools --mechanical-policy-inputs DIR`
 requires a clean committed detached combined worktree with exact accepted
-ROB-01B3.2M and TOOL-01 subtrees.
+ROB-01B3.2M-R1 and TOOL-01 subtrees.
 Build under INT-DEC-P14 using owner-verified component commits and trees; retain
-combined tree identity. Do not merge domain branches. The 870 cumulative robotics
+combined tree identity. Do not merge domain branches. The 979 cumulative robotics
 cases run once, after reference contracts, both fixture verifications, Tools
 regression and Tools compatibility pass. The accepted tool artifact directory is
 supplied by the runner; inherited ROB_* overrides are removed. The checker
@@ -77,14 +77,15 @@ checks all three hashes, copies verified bytes into a fresh scratch directory,
 strips inherited ROB_* paths, and rechecks staged bytes before and after robotics.
 The checker independently verifies exact binding, 21 review-only families, 930
 instances, original results, signed gaps, and fixed-fixture affine diagnostics.
-R1 and executable candidate activation remain outside this profile.
+R1 adds independent source/nominal region and signed residual verification.
+All representation results remain review-only; executable activation and B3.3T remain excluded.
 
 ### INT-01C.2 — Tools offline profile
 
 `bash scripts/check_regression.sh --tools` requires a clean committed detached
 checkout of the accepted TOOL-01 component and Role 11 integration changes.
 `--robotics --tools --mechanical-policy-inputs DIR` additionally enables the
-exact accepted B3.2M control subtree;
+exact accepted B3.2M-R1 control subtree;
 no executable collision allowances are enabled. The Tools profile
 registers both package test roots as one 173-test minimum, with the shared
 interpreter and exact subtree/artifact identities. The independent checker runs
