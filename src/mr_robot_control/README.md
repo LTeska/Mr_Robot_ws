@@ -625,3 +625,55 @@ products of inertia, source hash mutations, replacement and inventory failures,
 and invalid coordinates. Test-only mass-arithmetic comparisons are not collision
 policy tolerances. This module does not change geometry, existing collision
 results, numerical guards, controller behavior or ROB-01C gating.
+
+### ROB-01B3.5 — Conservative nib/front-face geometric review (partial)
+
+`nib_contact.review_nib_configuration` and `review_nib_segment` add diagnostic
+records for the exact `pen_nib` / `panel_backing` pair only. They load the
+accepted kinematics/properties, tool geometry and definition via the existing
+hash-bound loaders and verify the designated contact metadata, canvas binding,
+cone apex, slider direction and backing representation. No new collision IDs,
+contact observations, or alternate geometry are accepted through these APIs.
+The original complete configuration/segment result and its status are retained;
+`other_rejected_pairs` lists every original non-designated rejected pair.
+
+For a represented placement p + R x, binary64 parameters are interpreted as
+exact rationals. The dual basis of the actual stored matrix (not its rounded
+transpose) defines the backing face and logical active plane. The exact cone
+apex and separately rounded compensated TCP are compared without snapping.
+Signed coordinates are retained; negative front-plane coordinates do not by
+themselves establish intersection with the finite backing volume. Strict
+active-rectangle interior membership is a sufficient, conservative subset.
+The complete cone lies in the outward closed half-space only if its apex and
+entire base disk satisfy the support inequality; squared comparisons avoid
+square-root rounding. A unique apex minimum excludes base/side contact. The
+alignment test uses the sufficient rational slope 349/10000 < tan(2 degrees),
+not a changed angle policy. Positive gap diagnostics require both planes and
+both apex/TCP to be strictly between zero and 10 mm in physical normal distance.
+No point comparison tolerance, penetration allowance, or clearance reduction
+is used. A synthetic exact contact positive test is not canonical eligibility.
+
+For fixed robot coordinates only, each represented slider translation component
+and actual TCP component is monotone in the compression coordinate under the
+accepted binary64 construction. Endpoint coordinate boxes (including the
+rounded interpolation endpoint) enclose all intermediate placements; exact
+linear projections and disk support establish sufficient interval confinement.
+A positive subsegment diagnostic requires the requested approach/retract phase
+and respective decreasing/increasing compression, with a sufficient
+componentwise sign proof of non-strict projected-gap monotonicity in both
+planes. Mixed signs remain unresolved. It does not prove strict monotonicity,
+connection to an exact contact endpoint, an entire transition
+from ordinary guarded clearance, or any articulated sweep. Articulated motion
+and unsupported interval construction remain unresolved with the original
+segment record preserved. Contact at a point requires exact coincidence of the
+represented apex and rounded TCP on both designated planes; positive/negative
+arithmetic residuals are not converted into contact.
+
+The full original COL-DEC-002/003 texts were not available for this increment;
+the accepted TOOL-01B metadata and supplied Master constraints establish only
+the conservative geometric subset above. Full phase-policy eligibility is
+always unresolved. The modeled `begin`/`sample` argument is not an observed
+contact event. No material deposition eligibility, force/lock/calibration or
+contact-manifold evidence, runtime authority, or executable allowance is
+established. All ordinary clearance results, 26 review-only candidates and
+five mandatory interference rejections remain unchanged. ROB-01C stays gated.
