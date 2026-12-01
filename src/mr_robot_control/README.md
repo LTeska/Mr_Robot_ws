@@ -576,3 +576,52 @@ and the supported affine joint/rail/compression law; it is not inferred from
 endpoint world pose sampling. No executable allowance, global tolerance, guard
 change, canonical geometry edit, mass-ledger integration or dynamic execution.
 The 6 mm compression endpoint is geometric only, not valid deposition authority.
+
+### ROB-01B3.4 — offline replacement mass properties
+
+`mass_properties.review_mass_properties(repo, fixtures, name, artifacts, q)`
+consumes the accepted mechanical geometry, dynamics seed, manifest and selected
+kinematics/properties sidecars plus both exact TOOL-01B artifacts. `q` is the
+existing eight-coordinate `(s, J1..J6, compression)` vector. No caller-supplied
+ledger, proxy mass, runtime state, or collision allowance is accepted.
+
+The original mechanical ledger is partitioned by exact identity and ownership:
+11 retained bodies (184.80 kg, including the 1.50 kg coupling and the three
+4 kg wrist entries), two removed temporary bodies (1.04 kg), and four new
+bodies (0.90, 0.10, 0.0398, 0.0002 kg). Decimal mass reconciliation is exact;
+ordinary binary64 calculations are used for COM and inertia. There are 15 final
+moving-mass entries, totaling 185.84 kg. Collision-only structural proxies
+are not new mass entries. Accepted masses are virtual seed assumptions, not
+measured CAD masses or validated dynamics.
+
+Each tool component uses its actual uniform primitive: solid cylinder, annulus
+(with bore), or solid cone with apex at x1. Component COM and inertia about COM
+are independently derived. The retained mechanical COM and principal inertias
+come from the exact bound sidecar (not from collision proxy dimensions).
+The review returns source-frame bodies, removed bodies, frame-group aggregates,
+world-transformed bodies, world aggregate at its COM, and the tool-only aggregate
+in attachment and mount coordinates. All tensors are 3x3 about the stated COM,
+expressed in the named frame axes, using active R I R^T rotation and the full
+parallel-axis tensor m((d dot d) I - d d^T). No inertia is about the world origin.
+
+For fixed robot coordinates, the two-group identity gives full-travel ideal
+compression laws for the tool and complete assembly: COM affine in compression,
+inertia about combined COM quadratic. If a and b are the fixed and moving group
+COMs at zero compression, u the slider axis in the reporting frame, and
+mu = M_fixed*M_moving/M_total, their separation is d = b-a+u*compression.
+The aggregate inertia is the sum of group COM inertias plus
+mu((d dot d) I - d d^T). Coefficients are derived from the zero-compression
+groups, not fitted from samples. The returned point evaluation instead uses the
+actual accepted rounded local slider and FK transformations at the requested
+coordinate. The polynomial describes the ideal fixed-robot translation, not an
+exact polynomial in rounded world placement or simultaneous joint motion.
+The formulas apply to all valid compression values, including the modeled
+6 mm geometric limit. They do not authorize deposition there.
+
+The tests cover every fixture, both joint-limit corners, intermediate and
+endpoint compression, independently integrated component moments, independent
+origin-based aggregate moments, source aggregate reconciliation, rotation,
+products of inertia, source hash mutations, replacement and inventory failures,
+and invalid coordinates. Test-only mass-arithmetic comparisons are not collision
+policy tolerances. This module does not change geometry, existing collision
+results, numerical guards, controller behavior or ROB-01C gating.
