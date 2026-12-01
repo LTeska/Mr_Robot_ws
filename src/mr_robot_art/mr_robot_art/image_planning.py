@@ -9,8 +9,10 @@ from .contours import CONTOUR_VERSION, plan_binary_contours
 from .image_ingestion import MAX_DIMENSION, MAX_PIXELS, DecodedImage, decode_approved_image
 from .mapping import PixelCenterMapping, _positive_dimension
 from .plans import SourceApproval, _canvas, _id
+from .simplification import Simplification, _simplify
 
 IMAGE_PLANNER_VERSION = "encoded-image-contour-0.1.0"
+SIMPLIFIED_IMAGE_PLANNER_VERSION = "encoded-image-contour-0.2.0"
 THRESHOLD_POLICY = "rgb-integer-luma-dark-inclusive-0.1.0"
 DEFAULT_THRESHOLD = 128
 
@@ -85,9 +87,12 @@ def build_image_art_plan(
     episode_id: str, canvas_id: str, canvas_preset: str, orientation: str,
     geometry_hash: str, tool_definition: dict, medium_id: str, speed_m_s: float,
     threshold: int = DEFAULT_THRESHOLD, autonomy_level: int = 1,
+    simplification: Simplification | None = None,
 ) -> ImagePlan:
     """Plan a trusted local PNG/JPEG, not an ASCII raster or actual tool action."""
     _threshold(threshold)
+    if simplification is not None and type(simplification) is not Simplification:
+        raise ContractError("INVALID_INPUT", "invalid simplification policy")
     if type(autonomy_level) is not int or not 1 <= autonomy_level <= 4:
         raise ContractError("INVALID_INPUT", "invalid autonomy level")
     if autonomy_level != 1:
@@ -115,8 +120,22 @@ def build_image_art_plan(
         expected = PixelCenterMapping(mask.width, mask.height, w, h)
         if result.mapping != expected or result.planner_version != CONTOUR_VERSION:
             raise ContractError("INTERNAL", "unexpected contour mapping or version")
+        paths = result.strokes
+        if not paths or any(len(path) < 4 or path[0] != path[-1]
+                            or len(set(path[:-1])) != len(path)-1 for path in paths):
+            raise ContractError("INTERNAL", "invalid input contour for image plan")
+        version = IMAGE_PLANNER_VERSION
+        evidence = None
+        if simplification is not None:
+            try:
+                paths, evidence = _simplify(result, simplification)
+            except ContractError:
+                raise
+            except Exception as exc:
+                raise ContractError("INTERNAL", "unexpected simplification failure") from exc
+            version = SIMPLIFIED_IMAGE_PLANNER_VERSION
         strokes = []
-        for index, stroke in enumerate(result.strokes, 1):
+        for index, stroke in enumerate(paths, 1):
             if len(stroke) < 4 or stroke[0] != stroke[-1] or any(
                 a == b for a, b in zip(stroke, stroke[1:])
             ):
@@ -127,16 +146,18 @@ def build_image_art_plan(
                 "speed_m_s": speed, "orientation_policy": "surface_normal",
             })
         processing = {
-            "planner_version": IMAGE_PLANNER_VERSION,
+            "planner_version": version,
             "contour_version": CONTOUR_VERSION, "geometry_hash": geometry_hash,
             "canvas_preset": canvas_preset, "canvas_orientation": orientation,
             "ingestion": image.processing_record(), "thresholding": mask.processing_record(),
             "normalized_image_mapping": expected.to_record(),
         }
+        if evidence is not None:
+            processing["simplification"] = evidence
         record = {
             "schema_version": "1.0.0", "kind": "art_plan", "episode_id": episode_id,
             "source": image.source.artifact(), "source_kind": "raster",
-            "planner_version": IMAGE_PLANNER_VERSION, "autonomy_level": 1,
+            "planner_version": version, "autonomy_level": 1,
             "canvas": {"canvas_id": canvas_id, "width_m": w, "height_m": h},
             "medium_id": medium_id, "strokes": strokes,
             "image_mapping": _source_mapping(image, expected),

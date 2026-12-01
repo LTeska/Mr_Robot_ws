@@ -316,3 +316,52 @@ with the plan; the current shared schema has no processing-configuration field.
 Reproducibility is scoped to the recorded decoder environment. No cross-codec
 version JPEG equality is promised. ART-02C/D will add bounded simplification
 and workload evidence; ART-02E/F remain gated.
+
+### ART-02C — Opt-in bounded contour simplification
+
+`build_image_art_plan(..., simplification=None)` retains the ART-02B record,
+sidecar and plan identity exactly. To opt in, import `Simplification` from
+`mr_robot_art.simplification` and pass `Simplification()` for exact collinear
+removal, or `Simplification("bounded", tolerance_m=0.001)` for additional
+certified approximate removals. Tolerance is an explicit finite number in
+metres, in [0, 2]; exact mode requires zero. This is a local planning policy,
+not a robot accuracy or feasibility requirement. No implicit tolerance is used.
+
+The simplifier consumes only the accepted binary contour planner's output.
+It preserves each closed stroke, first point, order and all retained vertex
+coordinates. Exact removal uses integer cross products on the exact binary64
+coordinate ratios, and removes only a middle vertex on the closed segment
+between its neighbours. Near-collinearity is not treated as exact. The pinned
+start can retain a redundant vertex. Rounded diagonal sequences can also
+retain vertices that would be collinear in ideal pixel coordinates.
+
+Bounded mode first performs exact removal, then considers original adjacent
+edge pairs in deterministic order. For replacement of A-B-C by A-C, squared
+distance of B to the closed segment A-C is compared exactly to the squared
+configured tolerance. The original two-edge path and chord have symmetric
+Hausdorff distance at most this distance: distance to the convex chord is
+convex along either old edge, and projection onto the chord is continuous
+and covers the chord. All other current edges must avoid the closed swept
+triangle, except for incident edges leaving it strictly at the endpoints.
+This certifies a local deformation without crossing or enclosing another
+boundary. Endpoints of accepted edits are pinned for the remainder of the
+pass, so original edge pairs do not overlap and error bounds do not accumulate.
+The original first point is always pinned, and no contour is reduced below
+three distinct vertices. Retained endpoints and convex chords stay in bounds.
+These guarantees concern the represented piecewise-linear intent, not ideal
+image geometry, nib width, physical topology or actual robot motion.
+
+Approximation is skipped above 2,048 edges after exact removal, and stops
+after 250,000 retained-edge checks; already certified edits remain valid.
+Uncertified candidates remain unchanged. These deterministic limits bound the
+quadratic stage; no wall-clock-dependent behavior or optimality is claimed.
+
+Opt-in plans use `encoded-image-contour-0.2.0`. Their processing sidecars bind
+policy, tolerance, resource limits, point counts (including closure copies),
+rejections, approximate removals, stop status and deviation evidence to the
+plan ID. The squared distance certificate is an exact rational in square
+metres, encoded as decimal numerator/denominator strings; the floating
+upper bound is the configured tolerance when a nonzero edit was accepted,
+otherwise zero. It is not an observed execution error. The sidecar remains
+local evidence; no interchange schema changes are made. Existing ART-01
+and ART-02B unsimplified records are unaffected.

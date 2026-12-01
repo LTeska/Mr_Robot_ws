@@ -36,8 +36,8 @@ def validator():
     return Validator(ROOT)
 
 
-@pytest.fixture
-def request_args(tmp_path, validator):
+@pytest.fixture(name="request_args")
+def image_request_args(tmp_path, validator):
     records = json.loads((ROOT / "docs/interfaces/fixtures/valid-records.json").read_bytes())
     return dict(validator=validator, bundle_root=tmp_path, approval=source(tmp_path),
                 episode_id="EP-image", canvas_id="canvas", canvas_preset="small",
