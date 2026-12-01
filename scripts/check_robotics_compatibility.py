@@ -13,6 +13,7 @@ from mr_robot_control.collision import (
 )
 from mr_robot_control.collision_policy import check_world_witness, review_configuration, review_segment
 from check_representation_reference import verify_row
+from check_tool_mating_reference import check_tool_mating
 from mr_robot_control.interface_representation import review_representation_configuration, review_representation_segment
 from mr_robot_control.kinematics import forward
 from mr_robot_control.mechanical_interfaces import review_mechanical_configuration, review_mechanical_segment
@@ -420,6 +421,7 @@ def main():
     check_synthetic_sweeps(check_art_and_collision(mech, art))
     check_tool_transforms(mech, artifacts)
     check_mechanical_candidates(mech, artifacts, Path(os.environ['ROB_MECH_POLICY_INPUTS']))
+    check_tool_mating(ROOT, mech, artifacts)
     print('ROBOTICS COMPATIBILITY PASS: offline only; no collision exemptions or motion authority')
 
 

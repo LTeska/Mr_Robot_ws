@@ -1,6 +1,6 @@
 {
   "suites": [
-    {"name": "foundation", "environment": "shared", "tests": "tests", "minimum": 182, "imports": ["src/mr_robot_interfaces"], "lint": ["src/mr_robot_interfaces", "tests", "scripts"]},
+    {"name": "foundation", "environment": "shared", "tests": "tests", "minimum": 186, "imports": ["src/mr_robot_interfaces"], "lint": ["src/mr_robot_interfaces", "tests", "scripts"]},
     {"name": "art", "environment": "art", "tests": "src/mr_robot_art/tests", "minimum": 352, "imports": ["src/mr_robot_art", "src/mr_robot_interfaces"], "lint": ["src/mr_robot_art"]},
     {"name": "personality", "environment": "shared", "tests": "src/mr_robot_personality/tests", "minimum": 44, "imports": ["src/mr_robot_personality", "src/mr_robot_interfaces"], "lint": ["src/mr_robot_personality"]},
     {"name": "mechanical", "environment": "mechanical", "tests": "src/mr_robot_description/tests", "minimum": 270, "imports": ["src/mr_robot_description"], "lint": ["src/mr_robot_description"]}

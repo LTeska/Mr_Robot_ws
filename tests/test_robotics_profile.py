@@ -17,7 +17,7 @@ def test_robotics_profile_registration():
     full = runner.load_registry(True, True)
     assert full['suites'][:-2] == base['suites']
     assert full['suites'][-2] == runner.ROBOTICS_SUITE
-    assert full['suites'][-2]['minimum'] == 979
+    assert full['suites'][-2]['minimum'] == 1080
 
 
 @pytest.mark.parametrize('key', ['component_commit', 'component_tree', 'control_subtree', 'suite'])
@@ -197,3 +197,28 @@ def test_representation_preserves_signed_boundary(delta):
     row.source_region = nominal if source != nominal else ((), None, None, (), ())
     with pytest.raises(ValueError, match='region mismatch'):
         reference.verify_row(fixture, row)
+
+
+MATING_SPEC = importlib.util.spec_from_file_location(
+    'tool_mating_reference', ROOT / 'scripts/check_tool_mating_reference.py')
+mating = importlib.util.module_from_spec(MATING_SPEC)
+MATING_SPEC.loader.exec_module(mating)
+
+
+@pytest.mark.parametrize('mutation', [None, 'missing', 'duplicate', 'changed'])
+def test_mating_reference_inventory(mutation):
+    from copy import deepcopy
+    record = {'fixture': 'fixture', 'label': 'case', 'original_sha256': 'a', 'review_sha256': 'b'}
+    expected = {'counts': {'records': 1}, 'records': [record]}
+    actual = deepcopy(expected)
+    if mutation == 'missing':
+        actual['records'].clear()
+    elif mutation == 'duplicate':
+        actual['records'].append(record)
+    elif mutation == 'changed':
+        actual['records'][0]['review_sha256'] = 'c'
+    if mutation:
+        with pytest.raises(ValueError, match='mating'):
+            mating.verify_records(actual, expected)
+    else:
+        mating.verify_records(actual, expected)

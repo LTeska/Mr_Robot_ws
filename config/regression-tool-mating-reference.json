@@ -1,0 +1,1521 @@
+{
+  "counts": {
+    "boundary_diagnostics": 222,
+    "mating_diagnostics": 370,
+    "original_assessments": 27336,
+    "positive_clearance_diagnostics": 148,
+    "records": 74,
+    "rejected": 74,
+    "world_endpoint_vectors": 385
+  },
+  "records": [
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-landscape-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "9810b1c4c80a4d8569c180f0f014751866977c38173fb847a32cb28b67445941",
+      "phase": "park",
+      "review_sha256": "085c4a2189816ddab3c13f6b43df272bd5da0c5ee9a6d27c0a23518d5a02cfbe",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-landscape-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "7e6014eecac4f72759d417ea274b5b3096f452c419edbc3d6d73d7dcb361e56e",
+      "phase": "park",
+      "review_sha256": "68e0307fc6f1cce837aa09ddc4b5915875bb88d21af78f6f46126dfb13bd01e7",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-landscape-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "9215b6111f2d3574c4b71904411c5355809198e89abfea400142b5e73f96874e",
+      "phase": "park",
+      "review_sha256": "a81fafdd0a5b470d7d57ff171943f6bfd0aac49fd6606c5403a9f8a4ecef19c7",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-landscape-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "763f6452743344268616b1186a242d6f81e4d65ac2ae89440c6662d7f86ae33a",
+      "phase": "park",
+      "review_sha256": "3469a4b3d48d42100d6df3775ca474e0376906f9518ce91ec81f0eedb9d9e428",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-landscape-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "56a338a53f6828f114b26868979b6af580552fa89093a1dd821de65addbfbd15",
+      "phase": "park",
+      "review_sha256": "b209a25a6c52d4cb49a12cb8f2ba29f151d617be98c7a3304b0f33d1d4802a2e",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-portrait-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "5e1609e3a8d5a71522808085b0913a7051d72a1c4078920d1a90172e50d0d38a",
+      "phase": "park",
+      "review_sha256": "181f5420eedab7b9cb1bdadce7a449a20cb3ec8fd4d2a3b9f91d9aa7afc050fd",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-portrait-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "10758dfe7e884b7d2c054091856d7a2aae6823910d5599cfca7d8fe8376e3f2e",
+      "phase": "park",
+      "review_sha256": "207266d6d7cbe2ebb9c1db536f7fe7c52b0054c1b7a843d5d2caf39fda6ea3f7",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-portrait-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "7aa353c4d2b2a34e7763e19d61e6ba508fd50841b4163b2feee0d4f09cefca9c",
+      "phase": "park",
+      "review_sha256": "9f7d56223ffebc7b549d65c7cf0df9d8554e80d2763389c4187b84f351144241",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-portrait-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "c262074f723877a7814e7b53bd6d5bf16eb2275511f030481d8739535d43dbc7",
+      "phase": "park",
+      "review_sha256": "ff3da806c32566d9ccf2715c5459a431f967a2712e8c278f885ab27eb1aafc3c",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "large-portrait-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "9420ea62e8b21aa3657169ac1d01074f1bd0834a7e4c5cd5b258dc2a45c1fea9",
+      "phase": "park",
+      "review_sha256": "2cae34946f5b573c6ff44cc2cb83a14601bdb6b25dac871fa6b8f4ea7eebafb6",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-landscape-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "1595f5e73371605b64fb1fdd90dc7c7ac9af8047ed3c6477693878d0cf5d3a31",
+      "phase": "park",
+      "review_sha256": "463f71b6effeae3856f797b345fe78dd50a84bc64f07cd3a49174b330292656b",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-landscape-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "861f77d0105674a3781858cf6e724218592d0889324f322579e98471ead8cc15",
+      "phase": "park",
+      "review_sha256": "ef4def1dfd5ec5dd1e5597a9790d5e46c2f8297fdbb83747ad126d6908c0900f",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-landscape-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "063b96e9fe98b56e8fc97788d5f9539a7b01be7dbefb3eabd9eb6f8ade61ffbe",
+      "phase": "park",
+      "review_sha256": "3d02911f13f2cffa605828aa53c6acdc137af51b6cd48a7bda7306108a3ff377",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-landscape-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "1cffa7648521e3ff7a1c5bf1675db2ef7a89fb266281dea43529426c6a0cc857",
+      "phase": "park",
+      "review_sha256": "2eb6f73f5e6919a9d17b91fccad09a603a417602a1763402d587a8a40666c498",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-landscape-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "311c9200fa5db547883e2dee07b6535bb4013e27ecdf85095162701072df9f1b",
+      "phase": "park",
+      "review_sha256": "f0cfc69f0fc04ea861065a99a482dd936a31c14b4829abffa5dfabce99411f97",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-portrait-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "fe35177e754143b814abb1d653184020a6080adaef6d3c6fc6c0226b388ef11a",
+      "phase": "park",
+      "review_sha256": "9f507639f2b7a570941efd5eba6ea7ad28d6da0f0bf2ff1bdee8c19d0aa9167b",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-portrait-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "a2653acd19ec1382f0d92574ed76222724b971fa234f265c13c3295d2b0201b7",
+      "phase": "park",
+      "review_sha256": "c249b9be1aeba1108c3757c98a03017304a739313a63e81a9de50d21dc956754",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-portrait-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "40a81ca70bc6900ba81344c000db6a692fd2feb36a44815a2b1b69b76c40ef41",
+      "phase": "park",
+      "review_sha256": "4140f80eee706109b86bada57de2fa5b0fcb6b14389d4400959f9c159a0876cc",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-portrait-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "a42a9b0290eaa8c96f6e9942be4083ca0b864bf6bfb868549a01940b1aae9b03",
+      "phase": "park",
+      "review_sha256": "7b414071678d9e4abd7fdf984bdd647be04591c269a8c126ef5998218bb1a1c2",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "masterwork-portrait-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "3ec2f14e0a20b0d4a4c9c9b302ebb60d62e0728eb1c245692138a8de5b18f5cc",
+      "phase": "park",
+      "review_sha256": "de82a08c464fd7a0011582f9b15607b12b962d27383ce3b2277db31b935e6f44",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-landscape-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "bf529062966743ad354d98d01573f67cd9db5b0151b1d7836a17d8a707a747cd",
+      "phase": "park",
+      "review_sha256": "c2b25aaf8dd821886ad9e2d1dadbf67c0aca0f66d44441113db2024f104064bb",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-landscape-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "32e6986ef4774ce301d8d5687104d64cbb3f401f2ad5476c0325af5236cfcebe",
+      "phase": "park",
+      "review_sha256": "f8fbfa3a06bd50bd72abd3da242b7122970ce51e1bc93dcf83f6be0fb647551a",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-landscape-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "e20291d045ade0c9c39bbc4c1bb1cb1b82a166cd63024fd7f6431e57318da5c2",
+      "phase": "park",
+      "review_sha256": "351f8e1f2c7adf59fa947534101531eaa007dadc059521b00f6e2a8b207545dc",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-landscape-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "1005b64dc6f7b6bbb78b092223023ff394b46d18b08fbbba5be4ae9f83ff11b0",
+      "phase": "park",
+      "review_sha256": "bf59475f8f02b787a351848005cffed9ace4c21d324e90006c28019ef15b0a03",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-landscape-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "77e02e4af15caa96a1845438ea57682e283096629f229fd1f227a84c62860c78",
+      "phase": "park",
+      "review_sha256": "3c5cf9c126390b60a7daf943059ecbfd26f233171a56017711067eb4831cf742",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-portrait-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "fab743ec14e880532b28514826e9e502185a2c4acdd721db0a6a4ecf067fcefb",
+      "phase": "park",
+      "review_sha256": "8bfc50d1099e9c3700d7a1131fc2c53f3c2a09af0c4b0679335695bb77b5bba6",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-portrait-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "41408b047dd2dd6d149ee874acad05af82894f9e81bef33980f689be6df93ad3",
+      "phase": "park",
+      "review_sha256": "6448363ce6982a3f53619c3e36eb9bd9a6378fc32e52b6b0da88c47a47cbd7ab",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-portrait-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "5e6d5cc2a59765b948d118a87d09b6615287a837a3f51e841fc009cccfac7abb",
+      "phase": "park",
+      "review_sha256": "3fb28fea0e23ef9ac004438cfe591ff1aad916b7359a8e0593fa74d2ed98bb17",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-portrait-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "666187bc1945b31504cb812bc832197094cbca6b42fd4bd6a3a452344028d611",
+      "phase": "park",
+      "review_sha256": "44d9937214e738c2c209db04d7e122a0a75d38d1513daa2633701070f272db2f",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": null,
+      "fixture": "miniature-portrait-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "265631a42d7694c198dc199c8107739164f5296949b419dc25c7b9e3b51c0c00",
+      "phase": "park",
+      "review_sha256": "5de7e57443c0d613c895016743399cc40ab81dc8751423fe3135790884b0f6df",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "0c763647b8299034f7284749550610e4c73c8b094ba3a5abde9f75626a1cca89",
+      "phase": "park",
+      "review_sha256": "ae16a50ee73a0718cf499c42749eb626c960d94eb64d4a5a1be70afe6ab6f09c",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "4c646ce52e7ff109284bb322f9b102598b5691e396b8a5ed7c0934d1ed0af77e",
+      "phase": "park",
+      "review_sha256": "d8d8831a1fb9756e5a88100a8b7d155cc772c627ab0f71e38bc85d0e45a3b4cd",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "5da3ffd7034709938bf1cc024c63aa8cd29cb5810682e5400b6080d6801aa6a1",
+      "phase": "park",
+      "review_sha256": "c0c8aa3491978680e9866d958564b97c67b0d7bc078c4240b139e10b33cb6b5b",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "986eedea98fca12eca23b7a1491818239038d4352d5e15862cc95d48fbc08eb7",
+      "phase": "park",
+      "review_sha256": "4f4351c3a00d578c4c2c696301a6c35b4367116939d60e3f2eccd02c97fd8976",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "d2404567652f86da6c84ad62428d26238e08e61b9e9e1b9e73316341f9879857",
+      "phase": "park",
+      "review_sha256": "90046289f9673677719754f4079ecbd5707215c4a45c0525afecbb68ee04eb5e",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-portrait-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "79066cf9565b2cebefba7d7be80e2f5bf52d22336b4cff7568d7df344481f2cd",
+      "phase": "park",
+      "review_sha256": "0ee53d735090cf712a3f37fd27b11be7e1d3b005bfa052b0d28b041100e72dff",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-portrait-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "a167cf50b505f3a46b557a179082470c616f4429886b33a7acd18c22eda114d1",
+      "phase": "park",
+      "review_sha256": "b6c55fa5fed9fa8cdf15f60253baacba2c9395244bb54873b6823858f7dd332e",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-portrait-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "b5035248d933547a82cf4027569053abccf1c11f516fa25eba475ad2e77dd071",
+      "phase": "park",
+      "review_sha256": "d555c6d26a50f3ce7e5d535be4318032175a3c64aca65e68ed385aefd9444103",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-portrait-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "a5b8222ef7f7d2a06c734e6625a1ace587fd324b3cdafcdcc8ca5aae96156816",
+      "phase": "park",
+      "review_sha256": "52c83e1ceba7be481485007b5ace2ceba2d9f570f006a74caadb38d02120f72e",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-portrait-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "4ee6cff28191787f87db15b947d5406af460fcd2564d1d050da5bf44b6ad6bb2",
+      "phase": "park",
+      "review_sha256": "869aadecbe90e1ec65b7b6c9d40145c7bc94806492237377037417082872e4c1",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-landscape-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "4153b65cea327c66994f49ec861d06db8d66f7cab48547da086e11d7b95ab5af",
+      "phase": "park",
+      "review_sha256": "76a3a52e29a2c751d78678273b529dfee14777ba790c8c36b04dfa8048c1441a",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-landscape-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "7645511ce75c9ee51a55c4b8d7da463ad1abc7c39ef8e7468a1e40e153281d34",
+      "phase": "park",
+      "review_sha256": "fa8e5905d51be48c4072665995dd1c3050f2479ef38b1c6025650948a5839f0f",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-landscape-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "fd9936cc1820d03020d391906527f89c7680c89b8694f5ad1e4774f759ce66b4",
+      "phase": "park",
+      "review_sha256": "83f4f07befe1570b8477c7036b1d9c75b91b0b4101e2abeda21e170c4c836e22",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-landscape-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "f0302de8b14256a0bae214ba4e33ef2cbf9e36d956c5a9ae95675ea37aadffcb",
+      "phase": "park",
+      "review_sha256": "6ab107cb7fd7603cb42f3b95a0ee81f077c14b23d595c8df27ffffaabd383824",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-landscape-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "9c9805f025e6c96756300d0ec5e2baecdc747b0b8affd12eba34fc4ad3681564",
+      "phase": "park",
+      "review_sha256": "5d32e34fabf371018bf1880fcf10d3a728dcd7a8f28cfeb97dbc423d0499f56a",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-portrait-00.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "5a8145e239bab226075dd48f12538f4c6eb647775e45b515cb5563b2868e9189",
+      "phase": "park",
+      "review_sha256": "3510d373d602994b4349ea06b7a876006c8894fdc97a716a0c4c9fd393edcb4a",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-portrait-30.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "656d7586dad565fdc842dcc0a2dabff664be4179a8a190c4bfdd24b5b388da04",
+      "phase": "park",
+      "review_sha256": "30b8d61126fe6c964409476b22fa7fe31d5e8919689c56551707d03fbad1e175",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-portrait-45.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "febec9d3fa36de8db7d93139a1d8e0d334038b27fdba01654f3e434d1ec6bac8",
+      "phase": "park",
+      "review_sha256": "dd3a48709eff865f3f80738c9a17900387925281c4c1965c80516574480a31b9",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-portrait-60.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "15653ba7e949b891267a72ce0780136ab3293753a618d4a1cd5f6df791af3a9d",
+      "phase": "park",
+      "review_sha256": "3eebf4ab77d77d20bac06346483ea7c432b6fafe6f4b367e0843a5f23df23e25",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "standard-portrait-90.kinematics.json",
+      "label": "zero",
+      "max_depth": null,
+      "original_sha256": "f5798f8304f0eaf3e697917ddac091337bdc6306a103e9fde2b81103597307e5",
+      "phase": "park",
+      "review_sha256": "0e747d6094f4b9a91c1cbb09f49d7c6ecf51142ff3779807f8b26931714b2ded",
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-0",
+      "max_depth": null,
+      "original_sha256": "49fac002d8c187014baaa0b769ccb1d88333ff13297a191392f5b5fe7182b276",
+      "phase": "approach",
+      "review_sha256": "1fc016ba64709dd1e6e61fcd88e771ce28b302d260453a812213675aef90f047",
+      "start": [
+        0.0,
+        -0.03757628934272319,
+        -1.0390519398454288,
+        2.193936440896266,
+        0.04107451277789449,
+        1.155196262598221,
+        -0.01659119197021567,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-1",
+      "max_depth": null,
+      "original_sha256": "e6ca27d7da0ccd555553c3c00201fc2e056cde7f3d0142ac359d1c693c74ee78",
+      "phase": "approach",
+      "review_sha256": "f1054beec0ce33ec71f4a1336423559020e50f98cf540937648200955d1f0322",
+      "start": [
+        0.0,
+        -0.03729613021966695,
+        -1.0353628440066374,
+        2.1863460169360245,
+        0.04083893043738091,
+        1.1512935511002336,
+        -0.016641674634169375,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-2",
+      "max_depth": null,
+      "original_sha256": "b8566e3b357bbde4b668068d3af6a3f9a47dd4997beaae8198d6c997792ace69",
+      "phase": "approach",
+      "review_sha256": "dc64818fdd878f4526ce805395910322581349d0074c93ba6afabb12ec8bc235",
+      "start": [
+        0.0,
+        -0.037020115873929886,
+        -1.0316612538090364,
+        2.178739719340165,
+        0.04060775747845478,
+        1.1473874808898976,
+        -0.016692162465378947,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-3",
+      "max_depth": null,
+      "original_sha256": "d16c8509dbc1f91b4b3ea9851917301539235630f6f2515d0e077ae46e7d4bc1",
+      "phase": "approach",
+      "review_sha256": "66a868d115d9ba6720c51d51097fc3810439f5f373d246e0d6f4afe796f1661a",
+      "start": [
+        0.0,
+        -0.0367481550429955,
+        -1.0279471579784727,
+        2.171117363606433,
+        0.04038090889757501,
+        1.143477878609274,
+        -0.01674267304326148,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-4",
+      "max_depth": null,
+      "original_sha256": "14944937bf8d22885f61f124d58d9881d90de43c1027bbda48f472de329e4497",
+      "phase": "approach",
+      "review_sha256": "a16e9b61565261c6ad44a2086513e20826d53f2da54445110d741719d51c764c",
+      "start": [
+        0.0,
+        -0.03648015912294956,
+        -1.0242205409014875,
+        2.1634787617919278,
+        0.040158302450553705,
+        1.1395645717973448,
+        -0.01679322364521636,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-5",
+      "max_depth": null,
+      "original_sha256": "f438f249de2a2125a383d70be1332679d6d6b24106fc0f0318391f74d37ad08a",
+      "phase": "contact",
+      "review_sha256": "ca726aaff441d9b79959cab2facd1c4befd89e6385df8e46e880a99432a73c80",
+      "start": [
+        0.0,
+        -0.036216042072411456,
+        -1.0204813826860173,
+        2.1558237224625416,
+        0.039939858560017756,
+        1.1356473887792138,
+        -0.016843831268552444,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-6",
+      "max_depth": null,
+      "original_sha256": "7984dd068bf5b42c9e328580d6c171b2d070f9e1d9340fae0dca589b90953d99",
+      "phase": "contact",
+      "review_sha256": "671e9e48b9c172da7ce572f8b12f0ed5a5959e61e4c3fcc1f8d6314ee0383aa9",
+      "start": [
+        0.0,
+        -0.028977393851561357,
+        -1.0206035242355525,
+        2.156073634110084,
+        0.031956105299803986,
+        1.135665350124988,
+        -0.013474202437273475,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-7",
+      "max_depth": null,
+      "original_sha256": "4413319ad9420cbacdd93cc7c9c61baea56fb234eef65a05cad7256bb0182810",
+      "phase": "contact",
+      "review_sha256": "611ea1eb421572272923a088e88612197835db47326d545a513dd90edfba8d3e",
+      "start": [
+        0.0,
+        -0.021735706841792844,
+        -1.0206985339414938,
+        2.156268038455397,
+        0.023969540981894057,
+        1.1356793310440354,
+        -0.010105148417281997,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-8",
+      "max_depth": null,
+      "original_sha256": "145c154ec877b29a9c549b80fce639209968ea28f2010c4a6a231d26a5646a9c",
+      "phase": "contact",
+      "review_sha256": "c8af5dadb818f1b4a298ae04cd3d9c95d19ea8b10d8e7179474d2af374426b51",
+      "start": [
+        0.0,
+        -0.014491739065499712,
+        -1.0207664037650432,
+        2.1564069140443207,
+        0.015980866816677805,
+        1.1356893233052319,
+        -0.006736525806185132,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-9",
+      "max_depth": null,
+      "original_sha256": "49dc516e590388d282be4fe7beed5b2f5cec9c32341363f5c4c190842939ccb9",
+      "phase": "contact",
+      "review_sha256": "3e045ca9f7171789563eb51d43e4cd1323edef9b6e4cb3f09ae93ce418b16bd3",
+      "start": [
+        0.0,
+        -0.007246249979896997,
+        -1.0208071279593052,
+        2.1564902455375656,
+        0.007990785345900604,
+        1.135695321019977,
+        -0.003368190944283644,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-10",
+      "max_depth": null,
+      "original_sha256": "8dbf57aa807bd17491763f371763b3f7e56163f18b174e071ee13a4a7eca9214",
+      "phase": "contact",
+      "review_sha256": "94e71a202e5ef3cc10bc976e5b8584da3285cf0fb992823aa465cf87c40ede6c",
+      "start": [
+        0.0,
+        0.0,
+        -1.0208207030741792,
+        2.156518023725594,
+        0.0,
+        1.135697320651415,
+        0.0,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-11",
+      "max_depth": null,
+      "original_sha256": "3e453198a66889299a1e264c81d03fc9915937f201f88ba1ebf351f02755553e",
+      "phase": "contact",
+      "review_sha256": "d24f6ba995aa91c0d3147d8a70d1491907086ccad41dc952cf4db7a4d49cda26",
+      "start": [
+        0.0,
+        0.007246249979896997,
+        -1.0208071279593052,
+        2.1564902455375656,
+        -0.007990785345900604,
+        1.135695321019977,
+        0.003368190944283644,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-12",
+      "max_depth": null,
+      "original_sha256": "f503998ac6ced21b4be130a751c374f9d40a38ba26993f9ad570a1478a7e5b93",
+      "phase": "contact",
+      "review_sha256": "18ecefc972de86d17dd83ef676e3f333dc2847682c5a9c34fe8356b5dbfd9828",
+      "start": [
+        0.0,
+        0.014491739065499712,
+        -1.0207664037650432,
+        2.1564069140443207,
+        -0.015980866816677805,
+        1.1356893233052319,
+        0.006736525806185132,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-13",
+      "max_depth": null,
+      "original_sha256": "bbc8f0584bbd3d6369d632a753d74524543c37e978844368f7e1f07c0dd50a98",
+      "phase": "contact",
+      "review_sha256": "9f60c32fe2e0b1de979216428a1087673534eec2d9675d22d27e20b222a33d74",
+      "start": [
+        0.0,
+        0.021735706841792844,
+        -1.0206985339414938,
+        2.156268038455397,
+        -0.023969540981894057,
+        1.1356793310440354,
+        0.010105148417281997,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-14",
+      "max_depth": null,
+      "original_sha256": "b03aad7248a1815375ec874ea2f04b626fb5a5fc4ad5295d5768a88724da419e",
+      "phase": "contact",
+      "review_sha256": "4d9e1552756f18a0bbf1e9c95111bd2e92e450cc443a21dc4309020fe11ae200",
+      "start": [
+        0.0,
+        0.028977393851561357,
+        -1.0206035242355525,
+        2.156073634110084,
+        -0.031956105299803986,
+        1.135665350124988,
+        0.013474202437273475,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-15",
+      "max_depth": null,
+      "original_sha256": "a8a215f178e5f1501ea4eee1160e948e772636519753db4edacc0fa08e005104",
+      "phase": "contact",
+      "review_sha256": "54143234a392bfcaa7d98b123a43260cacb263d733dbb796a40de5a97036bd47",
+      "start": [
+        0.0,
+        0.036216042072411456,
+        -1.0204813826860173,
+        2.1558237224625416,
+        -0.039939858560017756,
+        1.1356473887792138,
+        0.016843831268552444,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-16",
+      "max_depth": null,
+      "original_sha256": "2d444054c0610a011cf50100154fedf15a4923e0faa29398d992bc700a2c7998",
+      "phase": "retract",
+      "review_sha256": "e9e16fd1bd411bab33ccfd691a87b30caf721dc9f7bcaead82eb3f4573406b59",
+      "start": [
+        0.0,
+        0.03648015912294956,
+        -1.0242205409014875,
+        2.1634787617919278,
+        -0.040158302450553705,
+        1.1395645717973448,
+        0.01679322364521636,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-17",
+      "max_depth": null,
+      "original_sha256": "de734a9835dd14643905ed3c8236a602fc9f8f85be048189e52c163f74cd870c",
+      "phase": "retract",
+      "review_sha256": "18ba3013b57df04bd3b27ada4dd09d7e7f985b2388ecd1871cf659ecbdef7474",
+      "start": [
+        0.0,
+        0.0367481550429955,
+        -1.0279471579784727,
+        2.171117363606433,
+        -0.04038090889757501,
+        1.143477878609274,
+        0.01674267304326148,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-18",
+      "max_depth": null,
+      "original_sha256": "6144d944e5382eca4f08c9b6d41a05a30eb7c60142de71802b15bd03b2f0b5e1",
+      "phase": "retract",
+      "review_sha256": "c45daa1327e8d24e58e9661f02199b3f20e32c4061078c3334a43e90464d37d7",
+      "start": [
+        0.0,
+        0.037020115873929886,
+        -1.0316612538090364,
+        2.178739719340165,
+        -0.04060775747845478,
+        1.1473874808898976,
+        0.016692162465378947,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-19",
+      "max_depth": null,
+      "original_sha256": "ca8bceac236b83d4cdee702e211e51462b6d0a15cabeb9d199d57e1a77eead77",
+      "phase": "retract",
+      "review_sha256": "eb7ec3b47e4b4a1f7b9f0af057fca2c07140f18a88029a86e7301046f28d697f",
+      "start": [
+        0.0,
+        0.03729613021966695,
+        -1.0353628440066374,
+        2.1863460169360245,
+        -0.04083893043738091,
+        1.1512935511002336,
+        0.016641674634169375,
+        0.003
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": null,
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "stroke-20",
+      "max_depth": null,
+      "original_sha256": "6a2851e556cf3e75dbf3b4bd276c36f04580b19f45921c87c32cfce59732acd3",
+      "phase": "retract",
+      "review_sha256": "42ca11733066f404e7ae9de1454078fbef0b5e8b57e57519af922b84fff19dc1",
+      "start": [
+        0.0,
+        0.03757628934272319,
+        -1.0390519398454288,
+        2.193936440896266,
+        -0.04107451277789449,
+        1.155196262598221,
+        0.01659119197021567,
+        0.003
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": [
+        1.3,
+        3.141592653589793,
+        2.6179938779914944,
+        2.8797932657906435,
+        3.141592653589793,
+        2.181661564992912,
+        3.141592653589793,
+        0.006
+      ],
+      "fixture": "miniature-landscape-90.kinematics.json",
+      "label": "prepared-affine-limits",
+      "max_depth": 0,
+      "original_sha256": "8b3ecbf0eeabb845c7388180bc510a0919fe1b00f84b75223ee1ee9ccf8a68fd",
+      "phase": "park",
+      "review_sha256": "cdc59e64b59831bbb83e28bb0799b4a034b365312410d40e45715e6b8dfdc11e",
+      "start": [
+        -1.3,
+        -3.141592653589793,
+        -2.007128639793479,
+        -2.8797932657906435,
+        -3.141592653589793,
+        -2.181661564992912,
+        -3.141592653589793,
+        0.0
+      ]
+    },
+    {
+      "assessments": 378,
+      "end": [
+        1.3,
+        3.141592653589793,
+        2.6179938779914944,
+        2.8797932657906435,
+        3.141592653589793,
+        2.181661564992912,
+        3.141592653589793,
+        0.006
+      ],
+      "fixture": "small-landscape-90.kinematics.json",
+      "label": "prepared-affine-limits",
+      "max_depth": 0,
+      "original_sha256": "c180d76ea94cde4a62b45e56fbd8ad7ea1f8036c7a892a69a7b760139fd0c0a5",
+      "phase": "park",
+      "review_sha256": "b51d59abf7177a2695fa9bbdafa619eabf026933746a2e146d95fab22df72c04",
+      "start": [
+        -1.3,
+        -3.141592653589793,
+        -2.007128639793479,
+        -2.8797932657906435,
+        -3.141592653589793,
+        -2.181661564992912,
+        -3.141592653589793,
+        0.0
+      ]
+    },
+    {
+      "assessments": 325,
+      "end": [
+        1.3,
+        3.141592653589793,
+        2.6179938779914944,
+        2.8797932657906435,
+        3.141592653589793,
+        2.181661564992912,
+        3.141592653589793,
+        0.006
+      ],
+      "fixture": "miniature-landscape-00.kinematics.json",
+      "label": "historical-affine-limits-00",
+      "max_depth": 0,
+      "original_sha256": "38bf06654a55e59cf7306389fc7f71dc7bd50a0fd1deb9ecc1af51ea5330055f",
+      "phase": "park",
+      "review_sha256": "492df47b84c1c3b62d204b85a319491afef66d09b76cf36a34a2b9bd998224f3",
+      "start": [
+        -1.3,
+        -3.141592653589793,
+        -2.007128639793479,
+        -2.8797932657906435,
+        -3.141592653589793,
+        -2.181661564992912,
+        -3.141592653589793,
+        0.0
+      ]
+    }
+  ],
+  "status": "Role 11 preparation reference; 72 historical records Master-matched, original 0 degree independently recreated; 90 degree supplementary; no executable allowances"
+}
