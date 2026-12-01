@@ -677,3 +677,70 @@ contact event. No material deposition eligibility, force/lock/calibration or
 contact-manifold evidence, runtime authority, or executable allowance is
 established. All ordinary clearance results, 26 review-only candidates and
 five mandatory interference rejections remain unchanged. ROB-01C stays gated.
+
+### ROB-01B3.5 — consolidated COL-DEC-002/003 review
+
+`nib_contact` and its 106 tests retain the historical conservative partial
+checkpoint exactly. Its strict-interior, subthreshold point/subsegment
+labels are diagnostics only, not the consolidated decision semantics.
+Use `nib_policy.review_contact_policy_configuration` for the new point
+review and `review_contact_policy_segment` for a complete proposed contact
+segment or staging/contact transition. Neither replaces the original
+`tool_geometry` result or changes any pair/aggregate rejection.
+
+The point reviewer includes the **closed artwork rectangle** and excludes
+the backing margin, physical side and rear faces. Exact stored artwork
+boundaries can correspond to exact decimal boundaries only by the checked
+source-width encoding; no neighbourhood of an edge is accepted. It uses
+exact dual bases, complete cone apex/base-disk support, and rational brackets
+of tan(2 degrees). Ambiguous angle comparisons remain unresolved. Separate
+nominal decimal and stored-source attachment offsets, rounded slider
+construction, represented cone apex, rounded actual TCP, logical active
+plane and represented backing front coordinates are recorded. A positive
+or negative signed gap is not tangency. Exact stored construction and
+apex/TCP consistency are sufficient conditions, not a general residual
+allowance. An inconsistent raw intersection witness cannot become a
+candidate. All other pairs must independently meet ordinary clearance.
+
+Transitions load the exact accepted ART-01 plan, source and stroke through
+`load_review_stroke`. The first stroke point binds approach, the last
+binds retract. The 0.050 m nominal staging target and its stored encoding
+are distinct. The stage must be on the exact planned normal line and
+independently pass the complete original guarded-clearance inventory.
+The shared contact endpoint is reviewed in contact phase. The actual TCP
+must match the exact stored planned tangential coordinates; no lateral
+radius or tracking tolerance exists. Free transit and park are not
+transition phases. A positive near-surface subsegment is not a complete
+approach/retraction chain.
+
+`nib_interval` evaluates the eight-coordinate affine **real-arithmetic
+reference** with stored fixed matrices, constant constructed revolute
+matrices and ideal varying-angle trigonometry. Rational Taylor remainder
+and Lipschitz bounds, outward dyadic enclosure, and interval derivatives
+cover every cell, not just its samples. Active-region projection,
+alignment, unique apex, signed gap, normal-line, height and direction are
+recorded separately. Non-strict monotonicity plus strict derivative near
+an exact shared zero endpoint can prove reference open-interval positivity.
+The real reference is not a certified enclosure of platform libm or
+rounded FK. Both endpoint residual intervals are retained; agreement at
+endpoints does not prove continuous represented consistency. No interval
+budget or exhaustion is evidence of eligibility.
+
+The actual represented reviewer retains exact stationary and conservative
+closed fixed-robot compression proofs. A rounded path may plateau near a
+zero endpoint, so the closed enclosure does not prove strict positivity
+on the open interval. General articulated/rail rounded representation
+consistency is still unresolved, and therefore no such path is promoted.
+All eight exact and rounded affine coordinate bounds and limits are
+reported. No complete canonical approach/retraction or articulated
+contact path is established by these predicates. Unresolved is not proof
+of penetration or global infeasibility.
+
+Geometric candidate review, synthetic observation eligibility, deposition
+eligibility and runtime authority are separate. The latter three are not
+established. No contact, force, normal, released or compression
+observation is fabricated; Tools continuity and recovery remain outside
+this offline geometric reviewer. All 26 other candidates and the five
+mandatory nonexempt pairs retain their original dispositions. The ordinary
+10 mm guarded clearance, geometry, dependencies, shared schemas and dynamic
+execution gates remain unchanged.
