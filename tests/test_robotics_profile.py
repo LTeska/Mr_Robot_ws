@@ -17,7 +17,7 @@ def test_robotics_profile_registration():
     full = runner.load_registry(True, True)
     assert full['suites'][:-2] == base['suites']
     assert full['suites'][-2] == runner.ROBOTICS_SUITE
-    assert full['suites'][-2]['minimum'] == 1080
+    assert full['suites'][-2]['minimum'] == 1240
 
 
 @pytest.mark.parametrize('key', ['component_commit', 'component_tree', 'control_subtree', 'suite'])
@@ -222,3 +222,34 @@ def test_mating_reference_inventory(mutation):
             mating.verify_records(actual, expected)
     else:
         mating.verify_records(actual, expected)
+
+
+MASS_SPEC = importlib.util.spec_from_file_location(
+    'mass_reference', ROOT / 'scripts/check_mass_reference.py')
+mass_reference = importlib.util.module_from_spec(MASS_SPEC)
+MASS_SPEC.loader.exec_module(mass_reference)
+
+
+@pytest.mark.parametrize('mutation', [None, 'missing', 'duplicate', 'changed'])
+def test_mass_reference_population(mutation):
+    from copy import deepcopy
+    history = [{'fixture': 'fixture', 'pose': 'lower', 'coordinates': [0.],
+                'world_aggregate': {'mass_kg': 185.84, 'com_m': [0.], 'inertia_kg_m2': [[1.]]},
+                'payload_in_mount': {'com_m': [0.], 'inertia_kg_m2': [[1.]]},
+                'status': 'OFFLINE_MASS_PROPERTIES_ONLY'}]
+    prep = [mass_reference.project_historical(history[0])]
+    reference = {'historical': {'count': 1, 'canonical_sha256': mass_reference.canonical_digest(history)},
+                 'preparation': {'count': 1, 'canonical_sha256': mass_reference.canonical_digest(prep)},
+                 'shared': 1, 'unique': 1}
+    actual = deepcopy(history)
+    if mutation == 'missing':
+        actual.clear()
+    elif mutation == 'duplicate':
+        actual.append(actual[0])
+    elif mutation == 'changed':
+        actual[0]['world_aggregate']['mass_kg'] = 0.
+    if mutation:
+        with pytest.raises(ValueError, match='mass'):
+            mass_reference.verify_populations(actual, prep, reference)
+    else:
+        mass_reference.verify_populations(actual, prep, reference)

@@ -1,0 +1,16 @@
+{
+  "historical": {
+    "canonical_sha256": "1051ac5af9f6c3266c48cbd848dc784d738d7091ea5864005915f23e847d8718",
+    "count": 1000
+  },
+  "historical_archive_sha256": "0d3327cd80fc909dd213bc9c57129ec96a6c9114930d5fd03fafd5baf4bb35b1",
+  "historical_numerical_sha256": "3cbfef4bea4b8433b0b593abd83aa74542c3c93ed4a49210c2b160961d08177c",
+  "preparation": {
+    "canonical_sha256": "bab1c8a3838115889397142094301cecc1ed0c9c96e6ba1489057aca5b086414",
+    "count": 1000
+  },
+  "preparation_archive_sha256": "37c4b91893fced7adb43fd8dc3850884ec78747cd603eb9f11061d8f4ff87c20",
+  "preparation_numerical_sha256": "35a3cd27a67e798e70675c8b624a3c03990a54fdab60103c9602d3724ce9f22b",
+  "shared": 600,
+  "unique": 1400
+}
