@@ -71,6 +71,17 @@ PINS = {
     "art": {"jsonschema": "4.26.0", "pytest": "9.0.2", "ruff": "0.11.13",
             "setuptools": "82.0.1", "Pillow": "13.0.0"},
 }
+ART02_SUBTREE = "c00648498477ddb47d6ef4cabf0d11fa7c9c4e1f"
+ART02_SUITE = {"name": "art", "environment": "art", "tests": "src/mr_robot_art/tests",
+               "minimum": 1093, "imports": ["src/mr_robot_art", "src/mr_robot_interfaces"],
+               "lint": ["src/mr_robot_art"]}
+ART02_IDENTITIES_SHA256 = "15faa66a4c50904e18f0c18f80c8a696831c3826ecfc4389b71150aba939bc62"
+ART02_ENVIRONMENT_SHA256 = "99102e94b48cc155f8f41c702d1588b90887cb0143e0fd6dbce6daff79116b05"
+ART02_PROFILE = {"component_commit": "b381cdb060bdb3e8433f99e9b53d64ea2aa78a50",
+                 "component_tree": "958cd0c647b5bfcdd3fc59cf017b646991c13c8b",
+                 "art_subtree": ART02_SUBTREE, "suite": ART02_SUITE,
+                 "identities_sha256": ART02_IDENTITIES_SHA256,
+                 "environment_sha256": ART02_ENVIRONMENT_SHA256}
 ART_WHEEL = "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
 ART_WHEEL_SHA256 = "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d"
 AUTHORITY_HASHES = {
@@ -160,7 +171,7 @@ def validate_registry(data: dict, files: set[str], root: Path = ROOT) -> list[di
     return suites
 
 
-def load_registry(robotics: bool, tools: bool = False) -> dict:
+def load_registry(robotics: bool, tools: bool = False, art02: bool = False) -> dict:
     if robotics and not tools:
         raise RegressionError("B3 robotics requires --tools for accepted tool artifacts and complete suite coverage")
     data = json.loads(REGISTRY.read_text())
@@ -181,7 +192,44 @@ def load_registry(robotics: bool, tools: bool = False) -> dict:
         if profile != TOOLS_PROFILE:
             raise RegressionError("tools profile differs from accepted source allocation")
         data["suites"].append(profile["suite"])
+    if art02:
+        if not robotics or not tools:
+            raise RegressionError("ART-02 requires the complete C.8 robotics and tools profiles")
+        profile = json.loads((ROOT / "config/regression-art02.json").read_text())
+        if profile != ART02_PROFILE:
+            raise RegressionError("ART-02 profile differs from accepted source allocation")
+        data["suites"] = [profile["suite"] if s["name"] == "art" else s for s in data["suites"]]
     return data
+
+
+def verify_art02_source() -> None:
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+    if git("branch", "--show-current") or git("status", "--porcelain", "--untracked-files=all"):
+        raise RegressionError("ART-02 requires a clean committed detached integration worktree")
+    if git("rev-parse", "HEAD:src/mr_robot_art") != ART02_SUBTREE:
+        raise RegressionError("ART-02 source differs from accepted subtree")
+    print(f"ART-02 PROFILE art subtree: {ART02_SUBTREE}", flush=True)
+
+
+def verify_art02_environment(interpreter: str, info: dict) -> None:
+    # Metadata alone is not an archive-byte check. Neither proves native reachability.
+    verify_art_provenance(info)
+    wheel = Path(unquote(urlsplit(info["pillow_origin"]["url"]).path))
+    if not wheel.is_file() or hashlib.sha256(wheel.read_bytes()).hexdigest() != ART_WHEEL_SHA256:
+        raise RegressionError("ART-02 original approved wheel bytes unavailable or changed")
+    inventory = subprocess.check_output([interpreter, "-I", "-m", "pip", "freeze", "--all"],
+                                        cwd=ROOT, env=clean_env())
+    if hashlib.sha256(inventory).hexdigest() != ART02_ENVIRONMENT_SHA256:
+        raise RegressionError("ART-02 qualified installed package inventory differs")
+    print(f"ART-02 ENVIRONMENT PASS: approved wheel bytes {ART_WHEEL_SHA256}; qualified inventory", flush=True)
+
+
+def verify_art02_identities(nodes: set[str]) -> None:
+    raw = ("\n".join(sorted(nodes)) + "\n").encode()
+    if len(nodes) != 1093 or hashlib.sha256(raw).hexdigest() != ART02_IDENTITIES_SHA256:
+        raise RegressionError("ART-02 exact test identities differ")
 
 
 def verify_tools_source() -> None:
@@ -357,27 +405,34 @@ class StrictResults:
                                   f"missing calls={sorted(self.collected - self.passed)}")
 
 
-def run_worker(name: str, robotics: bool = False, tools: bool = False) -> None:
+def run_worker(name: str, robotics: bool = False, tools: bool = False, art02: bool = False) -> None:
     import pytest
 
     files = discover_tests()
-    suites = validate_registry(load_registry(robotics, tools), files)
+    suites = validate_registry(load_registry(robotics, tools, art02), files)
     suite = next(s for s in suites if s["name"] == name)
     expected = {f for f in files if any(Path(f).is_relative_to(Path(p)) for p in test_paths(suite))}
+    if art02 and name == "art":
+        verify_art02_source()
+        verify_art02_environment(sys.executable, probe(sys.executable, "art"))
     plugin = StrictResults()
     status = pytest.main(["-q", "--strict-markers", *test_paths(suite)], plugins=[plugin])
     if status != 0:
         raise RegressionError(f"pytest exit {status} for {name}")
     plugin.verify(expected, suite["minimum"])
+    if art02 and name == "art":
+        verify_art02_identities(plugin.passed)
     print(f"STRICT PASS {name}: {len(plugin.passed)} tests, {len(expected)} files", flush=True)
 
 
 def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tools: bool = False,
-            policy_inputs: Path | None = None) -> None:
+            policy_inputs: Path | None = None, art02: bool = False) -> None:
     if robotics != (policy_inputs is not None):
         raise RegressionError("--robotics requires explicit --mechanical-policy-inputs, and vice versa")
     files = discover_tests()
-    suites = validate_registry(load_registry(robotics, tools), files)
+    suites = validate_registry(load_registry(robotics, tools, art02), files)
+    if art02:
+        verify_art02_source()
     if tools:
         verify_tools_source()
     if robotics:
@@ -404,6 +459,8 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
     infos = {role: probe(exe, role) for role, exe in interpreters.items()}
     if len({Path(info["prefix"]).resolve() for info in infos.values()}) != len(interpreters):
         raise RegressionError("shared, mechanical and art environments must be distinct")
+    if art02:
+        verify_art02_environment(art, infos["art"])
     for role, exe in interpreters.items():
         step(f"{role} pip check", [exe, "-m", "pip", "check"])
     if any(status == "FAIL" for _, status in results):
@@ -413,7 +470,8 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
     if results[-1][1] == "FAIL":
         raise RegressionError("documentation integrity failed; contract and package checks BLOCKED")
     step("reference contracts", [shared, "docs/interfaces/validate_contracts.py"])
-    profile_args = (["--robotics"] if robotics else []) + (["--tools"] if tools else [])
+    profile_args = ((["--robotics"] if robotics else []) + (["--tools"] if tools else [])
+                    + (["--art02"] if art02 else []))
 
     def run_suite(suite, fixture_env=None):
         exe = interpreters[suite["environment"]]
@@ -444,6 +502,19 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
                                                      kind, str(output / kind)])
             else:
                 results.append((f"{kind} fixture verification", "BLOCKED"))
+        if art02:
+            if all((name, "PASS") in results for name in ("art pytest", "art Ruff", "art fixture verification")):
+                step("art02 fixture generation", [art, "-m", "mr_robot_art.image_handoff", "--repo-root", str(ROOT),
+                                                  "--output", str(output / "art02")],
+                     imports=ART02_SUITE["imports"])
+                if results[-1][1] == "PASS":
+                    step("art02 fixture verification", [shared, "scripts/verify_regression_fixtures.py",
+                                                         "art02", str(output / "art02")])
+                else:
+                    results.append(("art02 fixture verification", "BLOCKED"))
+            else:
+                results.extend((name, "BLOCKED") for name in
+                               ("art02 fixture generation", "art02 fixture verification"))
         if tools:
             if all((name, "PASS") in results for name in
                    ("reference contracts", "mechanical fixture verification")):
@@ -485,6 +556,9 @@ def run_all(shared: str, mechanical: str, art: str, robotics: bool = False, tool
         verify_tools_source()
     if robotics:
         verify_robotics_source()
+    if art02:
+        verify_art02_source()
+        verify_art02_environment(art, probe(art, "art"))
     print(("INT-01C TOOLS OFFLINE REGRESSION PASSED (runtime not included)" if tools else
            "INT-01C ROBOTICS OFFLINE REGRESSION PASSED (runtime not included)" if robotics
            else "INT-01B.1 OFFLINE REGRESSION PASSED (runtime not included)"), flush=True)
@@ -497,14 +571,15 @@ def main() -> int:
     parser.add_argument("--art")
     parser.add_argument("--robotics", action="store_true")
     parser.add_argument("--tools", action="store_true")
+    parser.add_argument("--art02", action="store_true")
     parser.add_argument("--mechanical-policy-inputs", type=Path)
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         if args.worker:
-            run_worker(args.worker, args.robotics, args.tools)
+            run_worker(args.worker, args.robotics, args.tools, args.art02)
         elif args.shared and args.mechanical and args.art:
-            run_all(args.shared, args.mechanical, args.art, args.robotics, args.tools, args.mechanical_policy_inputs)
+            run_all(args.shared, args.mechanical, args.art, args.robotics, args.tools, args.mechanical_policy_inputs, args.art02)
         else:
             parser.error("all three approved interpreters are required")
     except (RegressionError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:

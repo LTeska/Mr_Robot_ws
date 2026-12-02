@@ -111,3 +111,18 @@ authorization boundary, not a runtime adapter. Mass verification is arithmetic
 against accepted mechanical ledgers and tool geometry; no integrated dynamics or
 replacement collision certification is asserted. Material checkpoints restore
 only material state; replay requires the ordered observations and recovery actions.
+
+### INT-01C.9 — ART-02 controlled offline profile
+
+Use `scripts/check_regression.sh --robotics --tools --mechanical-policy-inputs DIR --art02`
+only in the exact detached combined composition. The standalone integration
+checkout continues to register ART-01. The explicit profile replaces (does not
+add a second copy of) the artistic suite with the exact 1,093 accepted identities.
+The qualified Python 3.14.4 artistic interpreter, recorded installed inventory,
+PEP 610 metadata and original approved Pillow 13.0.0 wheel bytes must match.
+No install or fallback is performed. Both fixture generators run in separate
+scratch directories, preserving the 48 ART-01 and 127 ART-02 files and their
+original manifest metadata. Only ART-01 fixtures feed inherited robotics checks.
+ART-02 evidence is synthetic planned geometry only. SEC-ART-001/002 remain open;
+no external acquisition, audience input, network-facing decoding, production
+security clearance, execution, ART-02E/F or R3 migration is authorized.

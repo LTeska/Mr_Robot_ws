@@ -16,8 +16,8 @@ args=("$@")
 while (($#)); do
     option="$1"
     shift
-    if [[ ( "$option" != --robotics && "$option" != --tools && "$option" != --mechanical-policy-inputs ) || "$seen" == *" $option "* ]]; then
-        printf 'Usage: %s [--robotics --tools --mechanical-policy-inputs DIR] [--tools]\n' "$0" >&2
+    if [[ ( "$option" != --robotics && "$option" != --tools && "$option" != --art02 && "$option" != --mechanical-policy-inputs ) || "$seen" == *" $option "* ]]; then
+        printf 'Usage: %s [--robotics --tools --mechanical-policy-inputs DIR] [--tools] [--art02]\n' "$0" >&2
         exit 2
     fi
     seen+="$option "

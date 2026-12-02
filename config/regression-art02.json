@@ -1,0 +1,20 @@
+{
+  "component_commit": "b381cdb060bdb3e8433f99e9b53d64ea2aa78a50",
+  "component_tree": "958cd0c647b5bfcdd3fc59cf017b646991c13c8b",
+  "art_subtree": "c00648498477ddb47d6ef4cabf0d11fa7c9c4e1f",
+  "suite": {
+    "name": "art",
+    "environment": "art",
+    "tests": "src/mr_robot_art/tests",
+    "minimum": 1093,
+    "imports": [
+      "src/mr_robot_art",
+      "src/mr_robot_interfaces"
+    ],
+    "lint": [
+      "src/mr_robot_art"
+    ]
+  },
+  "identities_sha256": "15faa66a4c50904e18f0c18f80c8a696831c3826ecfc4389b71150aba939bc62",
+  "environment_sha256": "99102e94b48cc155f8f41c702d1588b90887cb0143e0fd6dbce6daff79116b05"
+}

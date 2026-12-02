@@ -9,6 +9,9 @@ MECHANICAL_HASH = "0c7305736b17ec996a153cfec29af75a7b5c920789251c0295839106f209f
 ART_HASH = "81dd44b452949b9f6e9c53e188c24d61e8a833d191ca3221e6f66dea106ce35a"
 
 
+ART02_HASH = "6fefea4fadf17458b6ddd3bfbae08b4eef46ead60c44f9f9d2b3b8b175b0cfc4"
+
+
 class FixtureError(ValueError):
     """Fixture evidence is incomplete or differs from the accepted baseline."""
 
@@ -80,13 +83,31 @@ def verify_art(root: Path) -> None:
     print(f"FIXTURE PASS art: 48 files / 20 planning cases; manifest.json {ART_HASH}")
 
 
+def verify_art02(root: Path) -> None:
+    files = inventory(root)
+    manifest = json.loads(checked_bytes(root, "manifest.json", ART02_HASH, files))
+    if (manifest["fixture_reference_commit"] != "5f5da075cd8f63937481224544e92f5f5b1aee29"
+            or len(manifest["cases"]) != 30 or len(manifest["sources"]) != 4):
+        raise FixtureError("ART-02 historical authority or population mismatch")
+    refs = [manifest["mock_tool"], manifest["mock_geometry"], *manifest["sources"]]
+    for case in manifest["cases"]:
+        refs.extend(case[key] for key in ("source", "plan", "preview", "processing", "workload"))
+    expected = {ref["path"] for ref in refs} | {"manifest.json"}
+    if len(expected) != 127:
+        raise FixtureError("expected 127 ART-02 bundle files")
+    exact_inventory(files, expected)
+    for ref in refs:
+        checked_bytes(root, ref["path"], ref["sha256"], files, ref["bytes"])
+    print(f"FIXTURE PASS art02: 127 files / 30 planning cases; manifest.json {ART02_HASH}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("mechanical", "art"))
+    parser.add_argument("kind", choices=("mechanical", "art", "art02"))
     parser.add_argument("bundle", type=Path)
     args = parser.parse_args()
     try:
-        {"mechanical": verify_mechanical, "art": verify_art}[args.kind](args.bundle)
+        {"mechanical": verify_mechanical, "art": verify_art, "art02": verify_art02}[args.kind](args.bundle)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"FIXTURE FAIL {args.kind}: {exc}")
         return 1
