@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config/regression-suites.json"
 ROBOTICS_REGISTRY = ROOT / "config/regression-robotics.json"
-ROBOTICS_SUBTREE = "ff2408cad25a4f4612897d78b2c35bffe690eba6"
+ROBOTICS_SUBTREE = "5db0e0a4345268a1494b71395017d1a07c598cbb"
 ROBOTICS_SUITE = {"name": "robotics", "environment": "shared",
-                  "tests": "src/mr_robot_control/tests", "minimum": 1240,
+                  "tests": "src/mr_robot_control/tests", "minimum": 1464,
                   "imports": ["src/mr_robot_control", "src/mr_robot_interfaces"],
                   "lint": ["src/mr_robot_control"]}
 MECHANICAL_POLICY_HASHES = {
@@ -26,6 +26,10 @@ MECHANICAL_POLICY_HASHES = {
         "68b1817a2f565f1e929763d10c5dde64be3dc884bcfcdf94aeded856e4c210c1",
     "INT-01C-COL-I02-signed-gap-reference.json":
         "938bcd158aa37d4f71427c7c9ab79e0b318a1bf55fcd2cd1738eab6570cfa309",
+    "ROB-01B3.5-partial-review.zip":
+        "bd12b7ecc4e097bacf3bad954e711349ff1e93f6e53bab8f9537a29eb41e5dfa",
+    "ROB-01B3.5-consolidated-review.zip":
+        "62ea5e6491afcba129f6681b7bab06c171c56f753c546034103dbc6557cd0311",
 }
 TOOLS_REGISTRY = ROOT / "config/regression-tools.json"
 TOOLS_SUBTREES = {"src/mr_robot_tools": "349d79dbf7784f653ed29062a2ba9b1cf532e65c",
@@ -165,8 +169,8 @@ def load_registry(robotics: bool, tools: bool = False) -> dict:
     if robotics:
         profile = json.loads(ROBOTICS_REGISTRY.read_text())
         if profile != {
-            "component_commit": "0be87a1e60c8d4d87fa5a14349626a1b1ca3e03e",
-            "component_tree": "c8a7befa962faea7a07516d53d87a5cb383f4f29",
+            "component_commit": "38d7c96f48c50798e294aa1a3e345da2dfbefae3",
+            "component_tree": "0a673f392cd1f73fcc48ec1760fa5428a504a776",
             "control_subtree": ROBOTICS_SUBTREE,
             "suite": ROBOTICS_SUITE,
         }:

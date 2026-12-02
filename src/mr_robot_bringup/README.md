@@ -61,9 +61,9 @@ ART-02 implementation registration is a separate reviewed increment.
 The default runner remains for the accepted standalone integration configuration.
 `bash scripts/check_regression.sh --robotics --tools --mechanical-policy-inputs DIR`
 requires a clean committed detached combined worktree with exact accepted
-ROB-01B3.4 and TOOL-01 subtrees.
+ROB-01B3.5 consolidated and TOOL-01 subtrees.
 Build under INT-DEC-P14 using owner-verified component commits and trees; retain
-combined tree identity. Do not merge domain branches. The 1240 cumulative robotics
+combined tree identity. Do not merge domain branches. The 1464 cumulative robotics
 cases run once, after reference contracts, both fixture verifications, Tools
 regression and Tools compatibility pass. The accepted tool artifact directory is
 supplied by the runner; inherited ROB_* overrides are removed. The checker
@@ -72,8 +72,9 @@ replacement 18,370 logical pairs, raw retained classifications, supplemental
 witnesses, modeled TCP and compression sweep. No executable interface allowances,
 measured contact or runtime authorization are provided.
 DIR must be outside the checkout and contain the exact Role 02 recommendation,
-binding JSON and independent Role 11 COL-I02 signed-gap reference. The runner
-checks all three hashes, copies verified bytes into a fresh scratch directory,
+binding JSON and independent Role 11 COL-I02 signed-gap reference, plus the
+original partial and consolidated B3.5 review ZIPs. The runner
+checks all five hashes, copies verified bytes into a fresh scratch directory,
 strips inherited ROB_* paths, and rechecks staged bytes before and after robotics.
 The checker independently verifies exact binding, 21 review-only families, 930
 instances, original results, signed gaps, and fixed-fixture affine diagnostics.
@@ -87,15 +88,20 @@ B3.4 adds independent mass-property checks over 1400 unique states, with separat
 bound full historical (1000) and preparation (1000) record digests and 600
 shared comparisons. Checks include all 15 entries (185.84 kg), independent
 source FK, component moments, aggregate inertia and fixed-robot compression laws.
-Native dynamics and B3.5 remain excluded. Arithmetic comparisons confer no
-collision permission or dynamic authority.
+B3.5 adds independent exact point geometry and live full diagnostic replay
+against both original partial and consolidated archives: 188 historical points,
+four sweeps, six planned transitions and 12 planned endpoints. All 71,516
+historical and 2,268 planned assessments, and all 198 rejections, are preserved.
+R1/R2 are supplementary evidence; no R3 or ART-02 source is included.
+Native dynamics remain excluded. Arithmetic comparisons confer no collision
+permission or dynamic authority.
 
 ### INT-01C.2 — Tools offline profile
 
 `bash scripts/check_regression.sh --tools` requires a clean committed detached
 checkout of the accepted TOOL-01 component and Role 11 integration changes.
 `--robotics --tools --mechanical-policy-inputs DIR` additionally enables the
-exact accepted corrected B3.4 control subtree;
+exact accepted consolidated B3.5 control subtree;
 no executable collision allowances are enabled. The Tools profile
 registers both package test roots as one 173-test minimum, with the shared
 interpreter and exact subtree/artifact identities. The independent checker runs

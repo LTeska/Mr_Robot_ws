@@ -17,7 +17,7 @@ def test_robotics_profile_registration():
     full = runner.load_registry(True, True)
     assert full['suites'][:-2] == base['suites']
     assert full['suites'][-2] == runner.ROBOTICS_SUITE
-    assert full['suites'][-2]['minimum'] == 1240
+    assert full['suites'][-2]['minimum'] == 1464
 
 
 @pytest.mark.parametrize('key', ['component_commit', 'component_tree', 'control_subtree', 'suite'])
@@ -253,3 +253,32 @@ def test_mass_reference_population(mutation):
             mass_reference.verify_populations(actual, prep, reference)
     else:
         mass_reference.verify_populations(actual, prep, reference)
+
+
+NIB_SPEC = importlib.util.spec_from_file_location(
+    'nib_reference', ROOT / 'scripts/check_nib_reference.py')
+nib_reference = importlib.util.module_from_spec(NIB_SPEC)
+NIB_SPEC.loader.exec_module(nib_reference)
+
+
+@pytest.mark.parametrize('mutation', [None, 'missing', 'duplicate', 'changed'])
+def test_nib_reference_population(mutation):
+    expected = [{'index': 0, 'status': 'CONFIGURATION_REJECTED'},
+                {'index': 1, 'status': 'SEGMENT_REJECTED'}]
+    actual = [dict(row) for row in expected]
+    if mutation == 'missing':
+        actual.pop()
+    elif mutation == 'duplicate':
+        actual[1] = dict(actual[0])
+    elif mutation == 'changed':
+        actual[1]['status'] = 'SEGMENT_ACCEPTED'
+
+    def verify():
+        nib_reference.verify_population(actual, 2, lambda row: row['index'])
+        nib_reference.verify_result(actual, expected)
+
+    if mutation:
+        with pytest.raises(ValueError, match='nib'):
+            verify()
+    else:
+        verify()
