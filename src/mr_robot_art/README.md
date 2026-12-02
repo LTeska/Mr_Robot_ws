@@ -365,3 +365,67 @@ upper bound is the configured tolerance when a nonzero edit was accepted,
 otherwise zero. It is not an observed execution error. The sidecar remains
 local evidence; no interchange schema changes are made. Existing ART-01
 and ART-02B unsimplified records are unaffected.
+
+### ART-02D — Workload evidence and synthetic image handoff
+
+`mr_robot_art.workload.measure_image_plan` returns a local evidence dictionary,
+not an interchange record. Supply the existing `ImagePlan`, the exact selected
+`tool_definition`, the repository `Validator`, bundle directory and trusted
+`SourceApproval` (not a hash-derived authorization). It replays the complete
+image plan and processing sidecar, then rechecks the source and threshold mask.
+Stale, altered or rehashed false evidence is rejected. The replay adds an
+additional planning pass and bounded source decode; it is an offline evidence
+operation, not a runtime scheduling requirement. The input records and their
+identities are unchanged.
+
+```python
+from mr_robot_art.workload import measure_image_plan
+
+metrics = measure_image_plan(
+    validator=validator, bundle_root=bundle_root, approval=approval,
+    result=result, tool_definition=tool_definition,
+)
+```
+
+The `encoded-image-workload-0.1.0` evidence binds the canonical plan, processing
+and selected tool SHA-256 values, source artifact, and plan ID. It includes
+encoded/normalized dimensions, foreground pixel count/fraction, contour and
+stroke counts, original/exact/output point counts (including closure copies),
+point reduction, contact segments, inter-stroke transfer count, planned contact
+distance, straight-line canvas-local transfer estimate, nominal contact-only
+duration, simplification certificate, and actual retained-edge checks. Disabled
+simplification reports unchanged counts (the exact stage was not run).
+A transfer is counted between every adjacent pair of strokes, even if its
+canvas-local distance is zero. Contact length sums Euclidean segments within
+strokes, never connecting strokes. Nominal duration sums stroke lengths divided
+by their requested speeds. Nonfinite workload values fail explicitly; no
+invented acceleration, lift height, robot joint movement or travel speed is used.
+Distances/durations use represented binary64 coordinates and `math.fsum`, not
+exact geometric lengths. These are estimates of artistic workload, not motion
+feasibility, collision clearance, calibration or execution time guarantees.
+
+Generate a new trusted synthetic bundle outside the Git worktree:
+
+```bash
+PYTHONPATH="$PWD/src/mr_robot_art:$PWD/src/mr_robot_interfaces" \
+    python -m mr_robot_art.image_handoff --repo-root "$PWD" \
+    --output "$HOME/Mr_Robot_ART02D_fixtures"
+```
+
+Use the qualified Artistic Engine interpreter. The separate bundle contains 30
+cases (five canvas presets, two orientations, three simplification modes), four
+original PNG/JPEG fixtures, mock tool and placeholder, plan JSON, processing JSON,
+workload JSON, planned-only SVGs and a final checksum manifest (127 files).
+Each preset/orientation group uses the same approved source across modes; the
+bounded demonstration tolerance is 0.02 m, not a production recommendation.
+Sources include transparency, asymmetric EXIF orientations, a reflected image,
+holes and boundary contact. A fixed encoder/decoder environment is required for
+byte-for-byte regeneration (including encoder-produced JPEG and PNG bytes).
+No existing destination is overwritten; failed runs do not write a completion
+manifest. The original ART-01 generator and fixture semantics are untouched.
+The manifest references the committed ART-02C starting configuration; the owner
+must bind the final ART-02D commit and BART manifest hash in acceptance evidence.
+
+The trusted-local/offline restrictions and SEC-ART-001/002 remain controlling.
+No actual tool binding, executed artwork comparison, live simulation or external
+image acquisition is authorized. See `ART-02-handoff.md` for the handoff boundary.
